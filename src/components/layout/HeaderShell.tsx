@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { createContext, type ReactNode, useContext, useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 
@@ -26,11 +27,27 @@ const DIRECTION_DELTA = 6;
  * 3. Scrolling backward / up (`scrollY > 40`): Appears with dark black glass blur.
  */
 export function HeaderShell({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
   const [navState, setNavState] = useState<NavState>({
     hidden: false,
     surface: "transparent",
   });
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  // Reset header visibility & surface on route change when at the top of the new page
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => {
+      setMobileMenuOpen(false);
+      if (window.scrollY <= HERO_THRESHOLD) {
+        setNavState((prev) =>
+          prev.hidden === false && prev.surface === "transparent"
+            ? prev
+            : { hidden: false, surface: "transparent" },
+        );
+      }
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [pathname]);
 
   useEffect(() => {
     let lastScrollY = Math.max(0, window.scrollY);

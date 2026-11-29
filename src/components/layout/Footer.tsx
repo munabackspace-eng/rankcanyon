@@ -23,19 +23,22 @@ export function Footer() {
   return (
     <footer className="w-full bg-black pt-16 pb-12 text-white sm:pt-20 sm:pb-14">
       <Container>
-        {/* Top multi-column layout: Brand summary on left + 4 link columns on right */}
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
-          {/* Left column: Logo, concise mission copy & minimal social icons */}
-          <div className="lg:col-span-4 lg:pr-10">
-            <Logo tone="dark" size="lg" />
+        {/* Top 4-column desktop grid matching exact proportional column widths & equalized bottom baseline */}
+        <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-[1.85fr_1fr_1fr] lg:grid-cols-[minmax(0,2.25fr)_minmax(0,1.75fr)_minmax(0,0.75fr)_auto] lg:items-stretch lg:gap-10 xl:gap-14">
+          {/* Left column: Wide brand column (~40% width) with 4-line copy & bottom-aligned socials */}
+          <div className="col-span-2 flex flex-col sm:col-span-3 lg:col-span-1 lg:justify-between lg:pr-4">
+            <div>
+              <Logo tone="dark" size="lg" />
 
-            <p className="mt-5 max-w-sm text-base leading-relaxed text-white">
-              The full-funnel growth partner brands use to scale profitably on Amazon,
-              from first product launch to category leadership.
-            </p>
+              <p className="mt-5 text-lg leading-[1.65] text-white/95 sm:text-[1.125rem] lg:text-[1.15rem]">
+                The full-funnel marketplace growth partner brands trust to scale
+                profitably across Amazon, Walmart, eBay, Shopify, TikTok Shop, and Etsy —
+                from product launch to category leadership.
+              </p>
+            </div>
 
             <ul
-              className="mt-6 flex flex-wrap items-center gap-4"
+              className="mt-6 flex flex-wrap items-center gap-5 lg:mt-auto lg:pt-5"
               aria-label="Social media"
             >
               {socials.map(({ label, href, icon: Icon }) => (
@@ -47,45 +50,47 @@ export function Footer() {
                     aria-label={`${SITE.name} on ${label}`}
                     className="inline-flex items-center justify-center text-white transition-colors duration-200 hover:text-brand-400"
                   >
-                    <Icon className="size-5" />
+                    <Icon className="size-6" />
                   </a>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Right columns: Services, Company, Resources, Solutions */}
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-8">
-            {footerNav.map((group) => (
-              <nav key={group.title} aria-label={group.title}>
-                <h2 className="font-display text-lg font-extrabold text-white [-webkit-text-stroke:0.25px_currentColor]">
-                  {group.title}
-                </h2>
+          {/* Nav columns: Wide Services (~31% width) + Company + edge-aligned Resources */}
+          {footerNav.map((group, idx) => (
+            <nav
+              key={group.title}
+              aria-label={group.title}
+              className={idx === 0 ? "col-span-2 sm:col-span-1" : undefined}
+            >
+              <h2 className="font-display text-lg font-extrabold text-white [-webkit-text-stroke:0.25px_currentColor]">
+                {group.title}
+              </h2>
 
-                <ul className="mt-4 space-y-3">
-                  {group.links.map((link) => {
-                    const isHash = link.href.startsWith("#");
-                    const linkClass =
-                      "inline-block text-base text-white transition-colors duration-200 hover:text-brand-400";
+              <ul className="mt-4 space-y-3">
+                {group.links.map((link) => {
+                  const isHash = link.href.startsWith("#");
+                  const linkClass =
+                    "inline-block text-base text-white transition-colors duration-200 hover:text-brand-400";
 
-                    return (
-                      <li key={link.label}>
-                        {isHash ? (
-                          <a href={link.href} className={linkClass}>
-                            {link.label}
-                          </a>
-                        ) : (
-                          <Link href={link.href} className={linkClass}>
-                            {link.label}
-                          </Link>
-                        )}
-                      </li>
-                    );
-                  })}
-                </ul>
-              </nav>
-            ))}
-          </div>
+                  return (
+                    <li key={link.label}>
+                      {isHash ? (
+                        <a href={link.href} className={linkClass}>
+                          {link.label}
+                        </a>
+                      ) : (
+                        <Link href={link.href} prefetch={true} className={linkClass}>
+                          {link.label}
+                        </Link>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
+          ))}
         </div>
 
         {/* Bottom hairline divider + copyright (left) & legal links (right) */}

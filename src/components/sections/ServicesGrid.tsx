@@ -27,9 +27,8 @@ const capabilityStripPrimary = [
   "Marketplace PPC & Advertising Management",
   "Organic Ranking & Sales Growth",
   "Product Launch & Growth",
-  "Product Image & Creative Design",
+  "Product Photography, Video & UGC Production",
   "A+ Content & Brand Store Design",
-  "Product Video Production",
 ];
 
 const capabilityStripSecondary = [
@@ -51,10 +50,10 @@ function ServiceCards({
   onDark?: boolean;
 }) {
   return (
-    <ul className="mt-14 grid gap-7 lg:grid-cols-2">
+    <ul className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
       {services.map((service, i) => (
         <li key={service.slug} className="flex">
-          <Reveal delay={(i % 2) * 0.08} className="flex w-full">
+          <Reveal delay={(i % 3) * 0.06} className="flex w-full">
             <article
               className={cn(
                 "group relative flex w-full flex-col justify-between gap-6 rounded-3xl border border-navy-950/10 bg-background p-6 transition-all duration-300 hover:-translate-y-1 sm:p-8",

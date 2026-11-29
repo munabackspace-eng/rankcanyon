@@ -23,8 +23,10 @@ import {
   PpcInteractiveConsole,
 } from "@/components/sections/service-detail/PpcHeroVisual";
 import { BreadcrumbSchema } from "@/components/shared/BreadcrumbSchema";
+import { InteractiveSpotlightList } from "@/components/shared/InteractiveSpotlightList";
 import { MarketplaceBrandLogo } from "@/components/shared/MarketplaceBrandLogos";
 import { Reveal } from "@/components/shared/Reveal";
+import { ServiceHeroMarquee } from "@/components/shared/ServiceHeroMarquee";
 import { ButtonLink } from "@/components/ui/Button";
 import { marketplacePpcPageData } from "@/data/marketplace-ppc";
 import { cn } from "@/lib/utils";
@@ -95,21 +97,10 @@ export function MarketplacePpcPage() {
               </ButtonLink>
             </div>
 
-            <div className="mt-9 w-full">
-              <p className="font-display text-xs font-extrabold tracking-[0.12em] text-navy-600 uppercase">
-                {data.hero.supportedLabel}
-              </p>
-              <ul
-                aria-label={data.hero.supportedLabel}
-                className="mt-3.5 flex flex-wrap items-center justify-center gap-2.5 lg:justify-start"
-              >
-                {data.hero.supportedMarketplaces.map((platform) => (
-                  <li key={platform}>
-                    <MarketplaceBrandLogo platform={platform} />
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <ServiceHeroMarquee
+              items={data.hero.supportedMarketplaces}
+              ariaLabel={data.hero.supportedLabel}
+            />
           </div>
 
           <div className="min-w-0 lg:col-span-5">
@@ -266,41 +257,17 @@ export function MarketplacePpcPage() {
           </Reveal>
 
           <Reveal delay={0.06}>
-            <ul className="mt-12 grid grid-cols-1 border-t border-navy-950/12 sm:mt-14 sm:grid-cols-2 lg:grid-cols-4">
-              {data.includedSection.cards.map((card, idx) => {
+            <InteractiveSpotlightList
+              items={data.includedSection.cards.map((card, idx) => {
                 const Icon = INCLUDED_ICONS[card.iconKey];
-                const num = String(idx + 1).padStart(2, "0");
-                return (
-                  <li
-                    key={card.title}
-                    className={cn(
-                      "group relative flex flex-col border-b border-navy-950/12 px-1 py-7 transition-colors duration-200 hover:bg-ice/45 sm:px-6 sm:py-8",
-                      idx % 2 === 0 && "sm:border-r sm:border-navy-950/12",
-                      idx % 4 !== 3 ? "lg:border-r lg:border-navy-950/12" : "lg:border-r-0",
-                    )}
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-0 -top-px h-[2px] origin-left scale-x-0 bg-brand-500 transition-transform duration-300 group-hover:scale-x-100"
-                    />
-                    <div className="flex items-center justify-between gap-3">
-                      <span className="inline-flex size-10 items-center justify-center rounded-full bg-ice text-brand-600 transition-colors duration-200 group-hover:bg-brand-500 group-hover:text-white">
-                        <Icon aria-hidden="true" className="size-4.5" />
-                      </span>
-                      <span className="font-display text-xs font-extrabold tracking-widest text-brand-500/80">
-                        {num}
-                      </span>
-                    </div>
-                    <h3 className="mt-5 font-display text-lg leading-snug font-extrabold text-navy-950">
-                      {card.title}
-                    </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-muted">
-                      {card.description}
-                    </p>
-                  </li>
-                );
+                return {
+                  number: String(idx + 1).padStart(2, "0"),
+                  title: card.title,
+                  description: card.description,
+                  icon: <Icon aria-hidden="true" className="size-5" />,
+                };
               })}
-            </ul>
+            />
           </Reveal>
         </Container>
       </section>

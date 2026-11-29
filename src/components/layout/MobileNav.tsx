@@ -108,6 +108,7 @@ export function MobileNav({ items, cta }: MobileNavProps) {
                       ) : (
                         <Link
                           href={item.href}
+                          prefetch={true}
                           onClick={close}
                           aria-current={
                             isActivePath(pathname, item.href) ? "page" : undefined
@@ -130,6 +131,7 @@ export function MobileNav({ items, cta }: MobileNavProps) {
                 <div className="mt-5 flex flex-col gap-2.5 border-t border-white/10 pt-5 sm:flex-row sm:items-center">
                   <Link
                     href={cta.href}
+                    prefetch={true}
                     onClick={close}
                     className={buttonStyles({ size: "lg", className: "w-full flex-1" })}
                   >
@@ -183,6 +185,7 @@ function MobileAccordion({
         <li>
           <Link
             href={item.href}
+            prefetch={true}
             onClick={onNavigate}
             className="block rounded-xl px-3 py-2 text-sm font-semibold text-brand-400 hover:text-brand-300"
           >
@@ -193,6 +196,7 @@ function MobileAccordion({
           <li key={child.href}>
             <Link
               href={child.href}
+              prefetch={true}
               onClick={onNavigate}
               aria-current={pathname === child.href ? "page" : undefined}
               className={cn(

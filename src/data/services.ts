@@ -1,5 +1,4 @@
 import {
-  Clapperboard,
   Image as ImageIcon,
   LayoutGrid,
   Megaphone,
@@ -246,62 +245,62 @@ export const services: Service[] = [
     ],
   },
   {
-    slug: "product-image-creative-design",
-    title: "Product Image & Creative Design",
-    shortTitle: "Product Creative",
+    slug: "product-photography-video-ugc-production",
+    title: "Product Photography, Video & UGC Production",
+    shortTitle: "Photography, Video & UGC",
     icon: ImageIcon,
     summary:
-      "Make your products stand out with professional, conversion-focused visuals. From main product images and feature-rich infographics to lifestyle photography and comparison graphics, we create compelling designs that capture attention and help shoppers make confident buying decisions.",
+      "On a marketplace, your images do the selling before shoppers read a word. RankCanyon designs main images, infographics, lifestyle images, listing videos and UGC content for Amazon, Walmart, Shopify and TikTok Shop, all built to each platform's rules and focused on one goal: more clicks and more sales.",
     metaDescription:
-      "Amazon product photography, main image optimization, mobile infographics and conversion-tested image stacks built to boost CTR and detail-page sales.",
+      "Marketplace product photography, 7-image listing sets, 3D rendering, listing videos and UGC creator content for Amazon, Walmart, Shopify and TikTok Shop.",
     overview: [
-      "Over 70% of marketplace shopping happens on mobile, where shoppers swipe your image stack long before reading a single bullet point. Your main image wins the click; your gallery closes the sale.",
-      "Our creative studio designs crisp, benefit-driven image stacks — main hero renders, callout infographics, comparison visuals and lifestyle scenes — pre-tested with Prime shoppers before launch.",
+      "Your product images are your sales pitch. On a marketplace, shoppers decide in seconds whether to click and whether to buy, and average visuals mean lost sales.",
+      "RankCanyon designs conversion-focused main images, infographics, lifestyle images, listing videos and UGC content built to Amazon, Walmart, Shopify and TikTok Shop rules, sized for mobile shoppers, and delivered with full commercial rights.",
     ],
     features: [
       {
-        title: "CTR-engineered main images",
+        title: "7-image conversion stacks",
         description:
-          "Compliant packaging badges, angle optimization and visual pop tested to outperform category competitors in search results.",
+          "White-background hero images, mobile-readable infographics, lifestyle scenes, dimension guides and comparison charts.",
       },
       {
-        title: "Mobile-first infographic stack",
+        title: "Listing & demo videos",
         description:
-          "Thumb-stopping typography, macro callouts and dimension guides readable at mobile thumbnail scale.",
+          "Scripted, edited and captioned product videos for detail pages and Sponsored Brands campaigns.",
       },
       {
-        title: "Studio, 3D & lifestyle scenes",
+        title: "UGC & vertical short-form",
         description:
-          "Photorealistic 3D rendering and art-directed lifestyle imagery tailored to your target buyer persona.",
+          "Creator-led videos and scroll-stopping vertical edits formatted for TikTok Shop, Reels and Shorts.",
       },
       {
-        title: "Pre-live Prime shopper testing",
+        title: "3D rendering & retouching",
         description:
-          "Rapid poll validation and live Manage Your Experiments testing so every creative refresh is backed by data.",
+          "Photorealistic 3D product renders from CAD or reference photos, plus studio retouching and platform sizing.",
       },
     ],
     outcomes: [
-      { value: "+34%", label: "Main-image CTR improvement" },
-      { value: "+24%", label: "Gallery-driven CVR lift" },
-      { value: "10 days", label: "Typical full-stack turnaround" },
+      { value: "7-Slot", label: "Planned conversion image stack" },
+      { value: "100%", label: "Platform rule compliant" },
+      { value: "Full", label: "Commercial usage rights" },
     ],
     deliverables: [
-      "Visual category teardown & creative brief",
-      "2–3 CTR-tested main image concepts",
-      "Full 7-slot mobile-optimized gallery & infographics",
-      "Prime shopper pre-test scorecard & insights",
-      "Editable source files & marketplace-ready exports",
+      "Competitor creative review & image-by-image plan",
+      "Compliant main hero image, infographics & lifestyle scenes",
+      "3D product rendering or studio retouching",
+      "Scripted listing, demo & vertical UGC videos",
+      "Platform-ready exports with full commercial rights",
     ],
     faqs: [
       {
-        question: "Can you work with our existing photos or create new renders?",
+        question: "How much do Amazon listing images cost?",
         answer:
-          "Both. We can transform existing studio assets, produce photorealistic 3D renders or coordinate custom studio and lifestyle shoots.",
+          "Individual images start at $40 for a main image and $50 for an infographic. A full 7-image listing set starts at $350 per product.",
       },
       {
-        question: "How do you validate that a new main image will beat our control?",
+        question: "Do I own the images and videos?",
         answer:
-          "We audience-test main image variants with Prime shoppers before upload, then confirm conversion and revenue lift inside Amazon Manage Your Experiments.",
+          "Yes. You get full commercial rights to use every final file on any marketplace, website, ad or social channel.",
       },
     ],
   },
@@ -311,117 +310,57 @@ export const services: Service[] = [
     shortTitle: "A+ & Brand Stores",
     icon: Store,
     summary:
-      "Enhance your brand presence with professionally designed A+ Content and Amazon Brand Stores. We create engaging layouts, product comparison charts, and branded storefronts that showcase your products, communicate value, and encourage more purchases.",
+      "Your A+ Content and Brand Store are where shoppers decide whether to trust your brand. RankCanyon designs Basic and Premium A+ Content, Brand Story modules and Amazon Brand Stores that tell your story, answer questions and lead shoppers to buy.",
     metaDescription:
-      "Amazon A+ Content, Premium A+ modules, Brand Story carousels and custom multi-page Brand Storefronts built to boost conversion rate and basket size.",
+      "Amazon Basic and Premium A+ Content, Brand Story carousels, custom multi-page Brand Stores, Walmart Rich Media and Shopify landing pages.",
     overview: [
-      "Below the fold is where hesitant shoppers decide whether to trust your brand or click back to a cheaper rival. Generic templates waste that real estate; custom storytelling turns it into a conversion engine.",
-      "We architect cohesive Brand Stories, interactive Premium A+ layouts and multi-page Amazon Brand Stores that cross-sell your catalog and serve as high-converting landing pages for Sponsored Brands and DSP.",
+      "New to A+ Content? You don't need to learn it. We handle everything: the layout, the copy, the design and the upload. All you see is a product page that does a better job of selling.",
+      "Every module and Brand Store page is mobile-first, built to Amazon's rules, and delivered with full commercial rights.",
     ],
     features: [
       {
-        title: "A+ & Premium A+ layouts",
+        title: "Basic & Premium A+ Content",
         description:
-          "Full-width interactive hotspots, Q&A accordions, video loops and visual storytelling modules.",
+          "Full-width visuals, video modules, interactive hotspots, carousels and clickable comparison charts.",
       },
       {
-        title: "Cross-sell comparison matrices",
+        title: "Brand Story carousels",
         description:
-          "Interactive product comparison tables that keep shoppers inside your ecosystem and lift units per order.",
+          "Scrolling brand modules that introduce your range, build trust and cross-link shoppers to your Store.",
       },
       {
-        title: "Multi-page Brand Storefronts",
+        title: "Multi-page Brand Stores",
         description:
-          "Custom navigation, collection sub-pages and deal hubs engineered for Sponsored Brands & external traffic.",
+          "Custom homepages, category navigation and traffic-ready landing pages for Sponsored Brands ads.",
       },
       {
-        title: "Brand Story carousel",
+        title: "Copywriting & Seller Central upload",
         description:
-          "Above-A+ scrolling brand showcase connecting your mission and flagship catalog lines.",
+          "Keyword-aware module copy, alt text, formatting and direct upload through to Amazon approval.",
       },
     ],
     outcomes: [
-      { value: "+27%", label: "Average CVR lift with Premium A+" },
-      { value: "+19%", label: "Higher Storefront AOV" },
-      { value: "2 wks", label: "Concept-to-publish delivery" },
+      { value: "Up to 20%", label: "Sales lift reported by Amazon for Premium A+" },
+      { value: "100%", label: "Mobile-first & guideline compliant" },
+      { value: "Done-for-you", label: "Direct upload & approval support" },
     ],
     deliverables: [
-      "Conversion UX wireframe & module strategy",
-      "Custom A+ or Premium A+ visual & copy build",
-      "Brand Story carousel design & ASIN cross-link setup",
-      "Multi-page desktop & mobile Brand Storefront",
-      "Seller/Vendor Central upload, alt-text SEO & QA",
+      "Module-by-module A+ plan or Brand Store sitemap",
+      "Benefit-driven copywriting & keyword alt text",
+      "Custom Basic/Premium A+ graphics & comparison charts",
+      "Desktop & mobile multi-page Amazon Brand Store",
+      "Direct upload to A+ Content Manager through approval",
     ],
     faqs: [
       {
-        question: "Do you include keyword-rich alt-text behind A+ images?",
+        question: "How much does A+ Content cost?",
         answer:
-          "Every single A+ and Brand Store image banner is uploaded with researched backend alt-text and crawlable copy modules to support organic visibility.",
+          "Basic A+ Content starts at $150 per product, Premium A+ at $350 per product, and Amazon Brand Store design at $500.",
       },
       {
-        question: "Can you unlock and build Premium A+ Content?",
+        question: "Do you upload the content for me?",
         answer:
-          "Yes. We help eligible brands qualify for Premium A+ via Brand Story deployment and design full-width interactive video, hotspot and carousel modules.",
-      },
-    ],
-  },
-  {
-    slug: "product-video-production",
-    title: "Product Video Production",
-    shortTitle: "Video Production",
-    icon: Clapperboard,
-    summary:
-      "Bring your products to life with engaging, professionally produced videos. From Sponsored Brands videos and product demonstration clips to lifestyle videos and Streaming TV creatives, we create compelling content that captures attention and showcases your products.",
-    metaDescription:
-      "Amazon product video production: Sponsored Brands Video ads, PDP explainer demos, UGC-style creatives and Streaming TV / DSP video built to convert.",
-    overview: [
-      "Video now dominates Amazon search results, product galleries and Prime Video ad inventory. Shoppers watching a product video convert at dramatically higher rates — provided the first three seconds stop the scroll.",
-      "We script, shoot, animate and edit sound-off-friendly marketplace videos engineered specifically for Sponsored Brands Video CTR, detail-page dwell time and Streaming TV recall.",
-    ],
-    features: [
-      {
-        title: "Sponsored Brands Video ads",
-        description:
-          "3-second visual hooks, bold captions and rapid benefit callouts built to win high-intent search placements.",
-      },
-      {
-        title: "PDP explainer & demo videos",
-        description:
-          "Crisp 45–60 second product walkthroughs demonstrating setup, scale, quality and real-world results.",
-      },
-      {
-        title: "UGC & lifestyle cuts",
-        description:
-          "Authentic creator-led demonstrations and problem-solution hooks tested across multiple aspect ratios.",
-      },
-      {
-        title: "Streaming TV & DSP cuts",
-        description:
-          "Broadcast-ready 15s and 30s spots formatted for Prime Video, Fire TV and off-Amazon programmatic reach.",
-      },
-    ],
-    outcomes: [
-      { value: "+42%", label: "Sponsored Brands Video CTR" },
-      { value: "2.1x", label: "Shopper conversion with video" },
-      { value: "3 variants", label: "Hook cuts delivered per shoot" },
-    ],
-    deliverables: [
-      "Scriptwriting, storyboard & 3-second hook variants",
-      "Studio, lifestyle or motion-graphics production",
-      "Sound-off captions, callout graphics & color grading",
-      "16:9, 9:16 and 1:1 marketplace-compliant exports",
-      "Ad-console & PDP video slot upload + performance QA",
-    ],
-    faqs: [
-      {
-        question: "Are your videos optimized for muted autoplay in Amazon search?",
-        answer:
-          "100%. Every Sponsored Brands and gallery video is designed sound-off first with high-contrast motion callouts and crystal-clear captions, plus full sound design when unmuted.",
-      },
-      {
-        question: "Do you deliver multiple hook variations for ad testing?",
-        answer:
-          "Yes — we deliver multiple opening 3-second hook cuts per video so our PPC team can A/B test click-through and ROAS in live Sponsored Brands campaigns.",
+          "Yes. With access to your Seller Central account, we upload your A+ Content or Store and follow it through to Amazon's approval.",
       },
     ],
   },

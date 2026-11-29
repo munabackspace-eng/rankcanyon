@@ -1,36 +1,70 @@
 "use client";
 
 import { Pause, Play } from "lucide-react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export function TestimonialVideoCard() {
+  const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [isPlaying, setIsPlaying] = useState(true);
+  const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const userPausedRef = useRef(false);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+
+        if (entry.isIntersecting) {
+          setShouldLoadVideo(true);
+          if (!userPausedRef.current) {
+            void videoRef.current?.play().catch(() => {});
+          }
+        } else {
+          videoRef.current?.pause();
+        }
+      },
+      { rootMargin: "350px 0px" },
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const togglePlayback = () => {
+    setShouldLoadVideo(true);
     const video = videoRef.current;
     if (!video) return;
 
     if (video.paused) {
-      void video.play();
+      userPausedRef.current = false;
+      void video.play().catch(() => {});
       setIsPlaying(true);
     } else {
+      userPausedRef.current = true;
       video.pause();
       setIsPlaying(false);
     }
   };
 
   return (
-    <div className="group relative aspect-video w-full overflow-hidden rounded-[1.75rem] border-2 border-[#111113] bg-navy-950 shadow-[7px_8px_0_0_#111113] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[9px_10px_0_0_#111113] lg:aspect-auto lg:h-full lg:min-h-[23.5rem]">
+    <div
+      ref={containerRef}
+      className="group relative aspect-video w-full overflow-hidden rounded-[1.75rem] border-2 border-[#111113] bg-navy-950 shadow-[7px_8px_0_0_#111113] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[9px_10px_0_0_#111113] lg:aspect-auto lg:h-full lg:min-h-[23.5rem]"
+    >
       <video
         ref={videoRef}
-        src="/videos/client-stories.mp4"
+        src={shouldLoadVideo ? "/videos/client-stories.mp4" : undefined}
         poster="/images/testimonials/video-poster.jpg"
-        autoPlay
+        autoPlay={shouldLoadVideo}
         loop
         muted
         playsInline
-        preload="metadata"
+        preload="none"
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
         className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"

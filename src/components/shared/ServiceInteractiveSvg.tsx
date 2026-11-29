@@ -20,12 +20,10 @@ function renderCleanVisual(slug: string) {
       return <OrganicSeoVisualSvg />;
     case "product-launch-growth":
       return <ProductLaunchVisualSvg />;
-    case "product-image-creative-design":
+    case "product-photography-video-ugc-production":
       return <CreativeGalleryVisualSvg />;
     case "a-plus-content-brand-store":
       return <BrandStoreVisualSvg />;
-    case "product-video-production":
-      return <VideoStudioVisualSvg />;
     default:
       return <AccountOpsVisualSvg />;
   }
@@ -311,16 +309,17 @@ function CreativeGalleryVisualSvg() {
         +34% CTR Main
       </text>
 
-      {/* Right Infographic & Lifestyle Thumbnails */}
-      <rect x="158" y="22" width="100" height="58" rx="10" fill="#F4F4F4" />
-      <circle cx="176" cy="42" r="7" fill="#2AABE2" />
-      <rect x="190" y="36" width="54" height="6" rx="3" fill="#232020" />
-      <rect x="190" y="47" width="42" height="5" rx="2.5" fill="#232020" fillOpacity="0.3" />
-      <rect x="169" y="62" width="76" height="8" rx="4" fill="#2AABE2" fillOpacity="0.25" />
+      {/* Right Video & UGC Reel Frame */}
+      <rect x="158" y="22" width="100" height="62" rx="10" fill="#111113" />
+      <circle cx="208" cy="53" r="14" fill="#2AABE2" />
+      <path d="M205 47.5L214 53L205 58.5V47.5Z" fill="#FFFFFF" />
+      <text x="208" y="77" textAnchor="middle" fill="#A3DBF2" fontSize="7.5" fontWeight="800">
+        VIDEO · UGC · 3D
+      </text>
 
-      <rect x="158" y="88" width="100" height="58" rx="10" fill="#F4F4F4" />
-      <rect x="170" y="100" width="34" height="34" rx="7" fill="#FFFFFF" />
-      <rect x="212" y="100" width="34" height="34" rx="7" fill="#EBF5FB" stroke="#2AABE2" />
+      <rect x="158" y="92" width="100" height="54" rx="10" fill="#F4F4F4" />
+      <rect x="170" y="102" width="34" height="34" rx="7" fill="#FFFFFF" />
+      <rect x="212" y="102" width="34" height="34" rx="7" fill="#EBF5FB" stroke="#2AABE2" />
     </svg>
   );
 }
@@ -362,36 +361,6 @@ function BrandStoreVisualSvg() {
           <rect x={x + 12} y="135" width="32" height="5" rx="2.5" fill="#2AABE2" />
         </g>
       ))}
-    </svg>
-  );
-}
-
-function VideoStudioVisualSvg() {
-  return (
-    <svg
-      viewBox="0 0 280 168"
-      fill="none"
-      shapeRendering="geometricPrecision"
-      aria-hidden="true"
-      className="size-full select-none"
-    >
-      <rect x="8" y="8" width="264" height="152" rx="14" fill="#FFFFFF" />
-
-      {/* Widescreen Video Stage */}
-      <rect x="22" y="20" width="236" height="98" rx="12" fill="#111113" />
-      <circle cx="140" cy="69" r="24" fill="#2AABE2" fillOpacity="0.22" />
-      <circle cx="140" cy="69" r="17" fill="#2AABE2" />
-      <path d="M136.5 61.5L148.5 69L136.5 76.5V61.5Z" fill="#FFFFFF" />
-
-      <rect x="34" y="30" width="66" height="18" rx="9" fill="#FFFFFF" fillOpacity="0.14" />
-      <text x="67" y="42" textAnchor="middle" fill="#FFFFFF" fontSize="8.5" fontWeight="800">
-        4K · STV · SBV
-      </text>
-
-      {/* Scrubber & Waveform */}
-      <rect x="22" y="128" width="236" height="18" rx="9" fill="#F4F4F4" />
-      <rect x="28" y="134" width="136" height="6" rx="3" fill="#2AABE2" />
-      <circle cx="164" cy="137" r="5.5" fill="#111113" stroke="#FFFFFF" strokeWidth="1.5" />
     </svg>
   );
 }

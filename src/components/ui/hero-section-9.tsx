@@ -488,7 +488,7 @@ function AmazonServiceSvgStage() {
     <m.div
       className="relative mx-auto h-[430px] w-full max-w-[36rem] sm:h-[490px] lg:h-[510px] lg:max-w-none"
       variants={containerVariants}
-      initial="hidden"
+      initial={false}
       animate="visible"
     >
       {/* SVG 1 (Top-Center): Amazon PPC & TACoS Engine */}
@@ -598,7 +598,7 @@ const HeroSection = ({
           <m.div
             className="flex min-w-0 flex-col items-center text-center lg:col-span-7 lg:items-start lg:pr-4 lg:text-left xl:pr-6"
             variants={containerVariants}
-            initial="hidden"
+            initial={false}
             animate="visible"
           >
             <m.h1

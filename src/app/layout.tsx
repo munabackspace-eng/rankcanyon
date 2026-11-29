@@ -84,7 +84,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={jakarta.variable}>
+    <html lang="en" data-scroll-behavior="smooth" className={jakarta.variable}>
       {/* suppressHydrationWarning: browser extensions (e.g. ColorZilla) inject attributes on <body> */}
       <body className="flex min-h-dvh flex-col" suppressHydrationWarning>
         <a

@@ -11,10 +11,14 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
-  // Cache Components: static-first rendering model (prerender by default).
-  cacheComponents: true,
-  partialPrefetching: true,
   poweredByHeader: false,
+  experimental: {
+    staleTimes: {
+      dynamic: 300,
+      static: 300,
+    },
+    optimizePackageImports: ["lucide-react", "framer-motion"],
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     // Add remote hosts here when real imagery (CMS/CDN) is introduced.
@@ -46,6 +50,16 @@ const nextConfig: NextConfig = {
       {
         source: "/services/listing-optimization-seo",
         destination: "/services/organic-ranking-sales-growth",
+        permanent: true,
+      },
+      {
+        source: "/services/product-image-creative-design",
+        destination: "/services/product-photography-video-ugc-production",
+        permanent: true,
+      },
+      {
+        source: "/services/product-video-production",
+        destination: "/services/product-photography-video-ugc-production",
         permanent: true,
       },
     ];

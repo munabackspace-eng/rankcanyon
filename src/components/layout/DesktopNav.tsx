@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, m } from "framer-motion";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
@@ -13,6 +13,29 @@ const linkBase =
 
 export function DesktopNav({ items }: { items: NavItem[] }) {
   const pathname = usePathname();
+  const router = useRouter();
+
+  // Warm hidden dropdown routes during browser idle time after initial load
+  useEffect(() => {
+    const childHrefs = items.flatMap(
+      (item) => item.children?.map((child) => child.href) ?? [],
+    );
+    if (childHrefs.length === 0) return;
+
+    const warmRoutes = () => {
+      for (const href of childHrefs) {
+        router.prefetch(href);
+      }
+    };
+
+    if ("requestIdleCallback" in window) {
+      const idleId = window.requestIdleCallback(warmRoutes, { timeout: 2000 });
+      return () => window.cancelIdleCallback(idleId);
+    }
+
+    const timerId = globalThis.setTimeout(warmRoutes, 900);
+    return () => globalThis.clearTimeout(timerId);
+  }, [items, router]);
 
   return (
     <nav aria-label="Main" className="hidden lg:block">
@@ -24,6 +47,7 @@ export function DesktopNav({ items }: { items: NavItem[] }) {
             ) : (
               <Link
                 href={item.href}
+                prefetch={true}
                 aria-current={isActivePath(pathname, item.href) ? "page" : undefined}
                 className={cn(
                   linkBase,
@@ -117,6 +141,7 @@ function NavDropdown({ item, active }: { item: NavItem; active: boolean }) {
                   <li key={child.href}>
                     <Link
                       href={child.href}
+                      prefetch={true}
                       onClick={() => setOpen(false)}
                       className="group block rounded-2xl px-4 py-3 transition-colors hover:bg-white/8 focus-visible:bg-white/8"
                     >
@@ -129,6 +154,7 @@ function NavDropdown({ item, active }: { item: NavItem; active: boolean }) {
               </ul>
               <Link
                 href={item.href}
+                prefetch={true}
                 onClick={() => setOpen(false)}
                 className="flex items-center justify-between border-t border-white/10 bg-black/35 px-6 py-3.5 font-display text-sm font-bold text-white transition-colors hover:text-brand-400"
               >

@@ -31,6 +31,7 @@ export function Logo({ className, tone = "adaptive", size = "default" }: LogoPro
   return (
     <Link
       href="/"
+      prefetch={true}
       aria-label={`${SITE.name} home`}
       className={cn("relative inline-flex shrink-0 items-center", sizeClass, className)}
     >
@@ -51,7 +52,7 @@ export function Logo({ className, tone = "adaptive", size = "default" }: LogoPro
             aria-hidden="true"
             width={LOGO_WIDTH}
             height={LOGO_HEIGHT}
-            preload
+            loading="eager"
             sizes={sizesAttr}
             className="pointer-events-none absolute inset-0 h-full w-auto object-contain opacity-0 transition-opacity duration-300 group-data-[surface=glass]/header:opacity-100"
           />

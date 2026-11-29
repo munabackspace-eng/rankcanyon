@@ -1,5 +1,5 @@
 // import { BeforeAfterShowcase } from "@/components/sections/BeforeAfterShowcase";
-import { AgencyProofStats } from "@/components/sections/AgencyProofStats";
+// import { AgencyProofStats } from "@/components/sections/AgencyProofStats";
 import { BlogInsightsSection } from "@/components/sections/BlogInsightsSection";
 import { CaseStudiesTeaser } from "@/components/sections/CaseStudiesTeaser";
 import { FaqSection } from "@/components/sections/FaqSection";

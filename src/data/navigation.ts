@@ -30,10 +30,8 @@ export const footerNav: FooterGroup[] = [
     links: [
       { label: "About", href: "/about" },
       { label: "Pricing", href: "/pricing" },
-      { label: "Careers", href: "#careers" },
-      { label: "Blog", href: "/blog" },
-      { label: "Press", href: "#press" },
-      { label: "Partners", href: "#partners" },
+      { label: "Careers", href: "/careers" },
+      { label: "Partners", href: "/partners" },
       { label: "Contact", href: "/contact" },
     ],
   },
@@ -41,24 +39,10 @@ export const footerNav: FooterGroup[] = [
     title: "Resources",
     links: [
       { label: "Case Studies", href: "/case-studies" },
-      { label: "Guides", href: "#guides" },
-      { label: "Playbooks", href: "#playbooks" },
-      { label: "Podcasts", href: "#podcasts" },
-      { label: "Creatives", href: "#creatives" },
-      { label: "TACoS Calculator", href: "#tacos-calculator" },
+      { label: "Guides", href: "/guides" },
       { label: "Free Audit", href: "/contact" },
-    ],
-  },
-  {
-    title: "Solutions",
-    links: [
-      { label: "1P Vendor Central", href: "#vendor-central" },
-      { label: "3P Seller Central", href: "#seller-central" },
-      { label: "Walmart Marketplace", href: "#walmart-marketplace" },
-      { label: "TikTok Shop", href: "#tiktok-shop" },
-      { label: "Target Plus", href: "#target-plus" },
-      { label: "Brand Launch", href: "/services/product-launch-growth" },
-      { label: "Global Expansion", href: "#global-expansion" },
+      { label: "Blog", href: "/blog" },
+      { label: "Press", href: "/press" },
     ],
   },
 ];
@@ -66,7 +50,6 @@ export const footerNav: FooterGroup[] = [
 export const footerLegalLinks: NavLink[] = [
   { label: "Privacy", href: "/privacy" },
   { label: "Terms", href: "/terms" },
-  { label: "Security", href: "#security" },
-  { label: "Cookies", href: "#cookies" },
-  { label: "Licenses", href: "#licenses" },
+  { label: "Security", href: "/security" },
+  { label: "Cookies", href: "/cookies" },
 ];

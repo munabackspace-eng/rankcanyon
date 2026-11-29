@@ -1,14 +1,16 @@
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/layout/Container";
-import { FinalCta } from "@/components/sections/FinalCta";
 import { BlogContent } from "@/components/shared/BlogContent";
 import { BreadcrumbSchema } from "@/components/shared/BreadcrumbSchema";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { PostCard } from "@/components/shared/PostCard";
-import { Section } from "@/components/ui/Section";
+import { ButtonLink } from "@/components/ui/Button";
 import { blogPosts, getPostBySlug, getSortedPosts } from "@/data/blog-posts";
-import { SITE } from "@/lib/constants";
+import { PRIMARY_CTA, SITE } from "@/lib/constants";
 import { buildMetadata } from "@/lib/seo";
 import { formatDate } from "@/lib/utils";
 
@@ -60,56 +62,145 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
   return (
     <>
       <article>
-        <header className="border-b border-border bg-spotlight pt-[calc(var(--header-height)+3.5rem)] pb-16 sm:pb-20">
-          <Container size="narrow">
-            <BreadcrumbSchema
-              items={[
-                { name: "Blog", href: "/blog" },
-                { name: post.title, href: `/blog/${post.slug}` },
-              ]}
-            />
-            <h1 className="text-3xl leading-tight font-bold text-navy-950 sm:text-5xl">
-              {post.title}
-            </h1>
-            <p className="mt-5 text-lg text-muted sm:text-xl">{post.excerpt}</p>
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted">
-              <span>
-                By <strong className="text-navy-950">{post.author.name}</strong>,{" "}
-                {post.author.role}
-              </span>
-              <span>{post.category}</span>
-              <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
-              <span>{post.readingTime}</span>
+        {/* Editorial Article Header on Ice */}
+        <header className="bg-ice pt-[calc(var(--header-height)+2.25rem)] pb-14 sm:pt-[calc(var(--header-height)+3rem)] sm:pb-18">
+          <Container>
+            <div className="mx-auto max-w-4xl">
+              <BreadcrumbSchema
+                items={[
+                  { name: "Blog", href: "/blog" },
+                  { name: post.title, href: `/blog/${post.slug}` },
+                ]}
+              />
+
+              <Link
+                href="/blog"
+                className="inline-flex items-center gap-2 font-display text-xs font-extrabold text-brand-700 transition-colors hover:text-navy-950 sm:text-sm"
+              >
+                <ArrowLeft aria-hidden="true" className="size-4" />
+                All articles
+              </Link>
+
+              <div className="mt-5 flex flex-wrap items-center gap-3 text-xs sm:text-sm">
+                <span className="rounded-full bg-background px-3.5 py-1 font-display font-extrabold text-brand-700 shadow-2xs">
+                  {post.category}
+                </span>
+                <time dateTime={post.publishedAt} className="font-medium text-muted">
+                  {formatDate(post.publishedAt)}
+                </time>
+                <span aria-hidden="true" className="text-navy-300">
+                  ·
+                </span>
+                <span className="font-medium text-muted">{post.readingTime}</span>
+              </div>
+
+              <h1 className="mt-4 text-3xl leading-[1.12] font-extrabold tracking-tight text-pretty text-navy-950 sm:text-5xl lg:text-[3.2rem]">
+                {post.title}
+              </h1>
+
+              <p className="mt-5 text-base leading-relaxed text-muted sm:text-xl">
+                {post.excerpt}
+              </p>
+
+              <div className="mt-7 flex items-center gap-3.5 border-t border-navy-950/10 pt-6">
+                {post.author.avatar && (
+                  <span className="relative size-11 shrink-0 overflow-hidden rounded-full border border-navy-950/10 bg-background">
+                    <Image
+                      src={post.author.avatar}
+                      alt={post.author.name}
+                      fill
+                      sizes="44px"
+                      className="object-cover"
+                    />
+                  </span>
+                )}
+                <div className="text-sm">
+                  <p className="font-display font-extrabold text-navy-950">
+                    {post.author.name}
+                  </p>
+                  <p className="text-muted">{post.author.role}</p>
+                </div>
+              </div>
             </div>
           </Container>
         </header>
 
-        <Container size="narrow" className="py-16 sm:py-20">
-          <div className="max-w-prose">
-            <BlogContent blocks={post.content} />
-          </div>
-        </Container>
+        {/* Body + Inline Audit Sidebar */}
+        <section className="w-full bg-background py-14 sm:py-20">
+          <Container>
+            <div className="mx-auto max-w-4xl">
+              {post.coverImage && (
+                <div className="relative mb-12 aspect-[16/9] w-full overflow-hidden rounded-3xl border border-navy-950/10 bg-surface shadow-[0_20px_50px_-18px_rgba(18,41,64,0.16)]">
+                  <Image
+                    src={post.coverImage}
+                    alt={post.title}
+                    fill
+                    preload
+                    sizes="(min-width: 1024px) 896px, 100vw"
+                    className="object-cover"
+                  />
+                </div>
+              )}
+
+              <div className="mx-auto max-w-prose">
+                <BlogContent blocks={post.content} />
+
+                <div className="mt-14 rounded-3xl border border-white/10 bg-black p-7 text-white sm:p-9">
+                  <h2 className="font-display text-2xl font-extrabold text-white sm:text-3xl">
+                    Want a Second Set of Eyes{" "}
+                    <span className="text-brand-400">on Your Account?</span>
+                  </h2>
+                  <p className="mt-2.5 text-sm leading-relaxed text-white/80 sm:text-base">
+                    Our specialists audit ad spend, keyword indexing, and mobile listing
+                    conversion every business day. Request a free review tailored to your
+                    catalog.
+                  </p>
+                  <div className="mt-6">
+                    <ButtonLink href={PRIMARY_CTA.href} size="lg">
+                      {PRIMARY_CTA.label}
+                      <ArrowRight aria-hidden="true" />
+                    </ButtonLink>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </Container>
+        </section>
       </article>
 
       {related.length > 0 && (
-        <Section tone="ice" aria-labelledby="related-posts-heading">
-          <h2
-            id="related-posts-heading"
-            className="text-2xl font-bold text-navy-950 sm:text-3xl"
-          >
-            Keep reading
-          </h2>
-          <ul className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {related.map((item) => (
-              <li key={item.slug}>
-                <PostCard post={item} headingLevel="h3" />
-              </li>
-            ))}
-          </ul>
-        </Section>
+        <section
+          aria-labelledby="related-posts-heading"
+          className="w-full bg-ice py-16 sm:py-22"
+        >
+          <Container>
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <h2
+                id="related-posts-heading"
+                className="text-3xl font-extrabold text-navy-950 sm:text-4xl"
+              >
+                More From the <span className="text-brand-500">Rank</span>Canyon Team
+              </h2>
+              <Link
+                href="/blog"
+                className="inline-flex items-center gap-1.5 font-display text-sm font-extrabold text-brand-600 hover:text-navy-950"
+              >
+                View all articles
+                <ArrowRight aria-hidden="true" className="size-4" />
+              </Link>
+            </div>
+
+            <ul className="mt-10 grid items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {related.map((item) => (
+                <li key={item.slug} className="flex">
+                  <PostCard post={item} headingLevel="h3" />
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </section>
       )}
 
-      <FinalCta />
       <JsonLd data={articleJsonLd} />
     </>
   );

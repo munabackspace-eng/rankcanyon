@@ -4,6 +4,7 @@ import {
   Check,
   Crosshair,
   FileText,
+  Layers,
   Megaphone,
   Star,
   Tag,
@@ -16,8 +17,9 @@ import {
   LaunchHeroStage,
 } from "@/components/sections/service-detail/ServiceDetailVisuals";
 import { BreadcrumbSchema } from "@/components/shared/BreadcrumbSchema";
-import { MarketplaceBrandLogo } from "@/components/shared/MarketplaceBrandLogos";
+import { InteractiveSpotlightList } from "@/components/shared/InteractiveSpotlightList";
 import { Reveal } from "@/components/shared/Reveal";
+import { ServiceHeroMarquee } from "@/components/shared/ServiceHeroMarquee";
 import { ButtonLink } from "@/components/ui/Button";
 import { productLaunchPageData } from "@/data/product-launch";
 import { SITE } from "@/lib/constants";
@@ -31,6 +33,15 @@ const PLAYBOOK_ICONS = {
   chart: BarChart3,
   radar: Crosshair,
 } as const;
+
+const PROCESS_STEP_ICONS = [
+  Crosshair,
+  FileText,
+  Layers,
+  Star,
+  Megaphone,
+  BarChart3,
+] as const;
 
 function ComparisonValueBadge({
   value,
@@ -118,21 +129,10 @@ export function ProductLaunchPage() {
               </ButtonLink>
             </div>
 
-            <div className="mt-9 w-full">
-              <p className="font-display text-xs font-extrabold tracking-[0.12em] text-navy-600 uppercase">
-                {data.hero.supportedLabel}
-              </p>
-              <ul
-                aria-label={data.hero.supportedLabel}
-                className="mt-3.5 flex flex-wrap items-center justify-center gap-2.5 lg:justify-start"
-              >
-                {data.hero.supportedMarketplaces.map((platform) => (
-                  <li key={platform}>
-                    <MarketplaceBrandLogo platform={platform} />
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <ServiceHeroMarquee
+              items={data.hero.supportedMarketplaces}
+              ariaLabel={data.hero.supportedLabel}
+            />
           </div>
 
           <div className="min-w-0 lg:col-span-5">
@@ -420,34 +420,17 @@ export function ProductLaunchPage() {
           </Reveal>
 
           <Reveal delay={0.06}>
-            <ol className="mt-12 grid grid-cols-1 border-t border-navy-950/14 sm:mt-14 sm:grid-cols-2 lg:grid-cols-3">
-              {data.processSection.steps.map((step, idx) => (
-                <li
-                  key={step.number}
-                  className={cn(
-                    "group relative flex flex-col border-b border-navy-950/14 px-1 py-7 transition-colors duration-200 hover:bg-background/60 sm:px-7 sm:py-9",
-                    idx % 2 === 0 && "sm:border-r sm:border-navy-950/14",
-                    idx % 3 !== 2
-                      ? "lg:border-r lg:border-navy-950/14"
-                      : "lg:border-r-0",
-                  )}
-                >
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 -top-px h-[2px] origin-left scale-x-0 bg-brand-500 transition-transform duration-300 group-hover:scale-x-100"
-                  />
-                  <span className="font-display text-3xl leading-none font-extrabold text-brand-500 sm:text-4xl">
-                    {step.number}
-                  </span>
-                  <h3 className="mt-4 font-display text-xl leading-snug font-extrabold text-navy-950">
-                    {step.title}
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-navy-800/85 sm:text-[15px]">
-                    {step.description}
-                  </p>
-                </li>
-              ))}
-            </ol>
+            <InteractiveSpotlightList
+              items={data.processSection.steps.map((step, idx) => {
+                const Icon = PROCESS_STEP_ICONS[idx] ?? Crosshair;
+                return {
+                  number: step.number,
+                  title: step.title,
+                  description: step.description,
+                  icon: <Icon aria-hidden="true" className="size-5" />,
+                };
+              })}
+            />
           </Reveal>
         </Container>
       </section>

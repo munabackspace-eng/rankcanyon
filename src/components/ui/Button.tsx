@@ -67,6 +67,22 @@ export function Button({
 type ButtonLinkProps = ComponentProps<typeof Link> & StyleProps;
 
 /** A link styled as a button. Uses next/link for prefetching + client navigation. */
-export function ButtonLink({ variant, size, className, ...props }: ButtonLinkProps) {
-  return <Link className={buttonStyles({ variant, size, className })} {...props} />;
+export function ButtonLink({
+  variant,
+  size,
+  className,
+  prefetch,
+  href,
+  ...props
+}: ButtonLinkProps) {
+  const resolvedPrefetch =
+    prefetch ?? (typeof href === "string" && href.startsWith("/") ? true : undefined);
+  return (
+    <Link
+      href={href}
+      prefetch={resolvedPrefetch}
+      className={buttonStyles({ variant, size, className })}
+      {...props}
+    />
+  );
 }
