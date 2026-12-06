@@ -19,7 +19,7 @@ export const metadata = buildMetadata({
 
 const portfolioBenchmarks = [
   { value: "-34%", label: "Average ACoS reduction across audited ad accounts" },
-  { value: "3.8×", label: "Average portfolio return on ad spend" },
+  { value: "4.2×", label: "Average portfolio return on ad spend" },
   { value: "+31%", label: "Typical conversion lift from 7-image + A+ rebuilds" },
   { value: "90 Days", label: "Structured launch-to-page-one tracking window" },
 ] as const;
@@ -110,7 +110,9 @@ export default function CaseStudiesPage() {
                                 isDarkVisual ? "text-white/70" : "text-navy-600",
                               )}
                             >
-                              {study.marketplace} · {study.timeframe}
+                              {study.timeframe
+                                ? `${study.marketplace} · ${study.timeframe}`
+                                : study.marketplace}
                             </span>
                           </div>
 

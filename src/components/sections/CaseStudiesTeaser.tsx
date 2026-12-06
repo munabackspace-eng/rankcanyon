@@ -13,17 +13,25 @@ type CaseStudiesTeaserProps = {
   items?: CaseStudy[];
 };
 
-type BrandId = "staples" | "owkar" | "native" | "levoit";
-
 type StatDirection = "up" | "down";
+
+type FeaturedStat = {
+  label: string;
+  trend?: StatDirection;
+  /** Animated count-up number with optional prefix/suffix (e.g. +63%, $300K+). */
+  value?: number;
+  prefix?: string;
+  suffix?: string;
+  /** Static display text for non-numeric stats (e.g. 66% → 27%). */
+  text?: string;
+};
 
 type FeaturedCaseSlide = {
   slug: string;
-  brandId: BrandId;
   shortBrand: string;
   bannerQuote: string;
-  statPrimary: { value: number; unit: string; label: string; trend: StatDirection };
-  statSecondary: { value: number; unit: string; label: string; trend: StatDirection };
+  statPrimary: FeaturedStat;
+  statSecondary: FeaturedStat;
   fullQuote: string;
   productImage: string;
   productWidth: number;
@@ -35,86 +43,112 @@ type FeaturedCaseSlide = {
 
 const featuredSlides: FeaturedCaseSlide[] = [
   {
-    slug: "kitchenware-tacos-turnaround",
-    brandId: "staples",
-    shortBrand: "STAPLES",
-    bannerQuote: "“RankCanyon helped us take our brand to the next level!”",
-    statPrimary: { value: 68, unit: "%", label: "Increase in Sales", trend: "up" },
-    statSecondary: { value: 42, unit: "%", label: "Organic Sales Growth", trend: "up" },
+    slug: "beauty-omnichannel-expansion",
+    shortBrand: "OWKAR",
+    bannerQuote:
+      "“Sales are growing, and we’re seeing better control over our advertising costs.”",
+    statPrimary: {
+      prefix: "+",
+      value: 63,
+      suffix: "%",
+      label: "Increase in Total Revenue",
+      trend: "up",
+    },
+    statSecondary: { text: "66% → 27%", label: "ACoS Improvement", trend: "down" },
     fullQuote:
-      "“RankCanyon helped us improve our marketplace presence and identify new growth opportunities. Their team brought the right strategies, better organization, and a clear direction to our e-commerce operations. We’ve seen a real difference in how our brand is growing.”",
+      "“RankCanyon helped us restructure our advertising campaigns and improve our product visibility. By focusing on relevant search terms and optimizing our campaigns, we’ve been able to grow sales while making our advertising more efficient.”",
     productImage: "/images/case-studies/kindred-product.png",
     productWidth: 957,
     productHeight: 584,
-    productAlt: "Staples marketplace growth product showcase",
+    productAlt: "OWKAR marketplace growth product showcase",
     productClassName: "w-[22rem] -rotate-[15deg] xl:w-[25.5rem]",
     mobileProductClassName: "w-[15.5rem] -rotate-[13deg] sm:w-[18.5rem]",
   },
   {
-    slug: "outdoor-category-leadership",
-    brandId: "owkar",
-    shortBrand: "OWKAR",
-    bannerQuote: "“Our sales have grown, and our business is more profitable!”",
-    statPrimary: { value: 87, unit: "%", label: "Increase in Revenue", trend: "up" },
-    statSecondary: { value: 32, unit: "%", label: "ACoS Reduction", trend: "down" },
+    slug: "kitchenware-tacos-turnaround",
+    shortBrand: "SPRING STEP",
+    bannerQuote:
+      "“RankCanyon understands our business and has helped us make smarter decisions.”",
+    statPrimary: {
+      prefix: "+",
+      value: 32,
+      suffix: "%",
+      label: "Increase in Net Profit",
+      trend: "up",
+    },
+    statSecondary: {
+      prefix: "+",
+      value: 18,
+      suffix: " pts",
+      label: "Organic Sales Share",
+      trend: "up",
+    },
     fullQuote:
-      "“RankCanyon helped us improve our advertising performance and optimize our product listings. We’ve seen stronger sales, better control over advertising costs, and improved profitability. Their strategic approach has made a real difference.”",
+      "“Working with RankCanyon has been a valuable experience for our brand. Their team is proactive, data-driven, and focused on what truly matters to our business. We appreciate their consistent support, clear communication, and commitment.”",
     productImage: "/images/case-studies/atlas-product.png",
     productWidth: 361,
     productHeight: 966,
-    productAlt: "OWKAR marketplace growth product showcase",
+    productAlt: "Spring Step marketplace growth product showcase",
     productClassName: "w-[8.75rem] -rotate-[26deg] xl:w-[9.75rem]",
     mobileProductClassName: "w-[5.75rem] -rotate-[24deg] sm:w-[6.5rem]",
   },
   {
-    slug: "beauty-eu-expansion",
-    brandId: "native",
-    shortBrand: "NATIVE",
-    bannerQuote: "“We’ve seen a real difference since partnering with RankCanyon!”",
-    statPrimary: { value: 54, unit: "%", label: "Increase in Sales", trend: "up" },
-    statSecondary: { value: 29, unit: "%", label: "Conversion Rate Growth", trend: "up" },
+    slug: "sleep-conversion-lift",
+    shortBrand: "PROHEALTH",
+    bannerQuote:
+      "“Our brand is getting noticed by the right customers, and our listings are converting better than ever.”",
+    statPrimary: {
+      prefix: "+",
+      value: 157,
+      suffix: "%",
+      label: "Click-Through Rate (CTR)",
+      trend: "up",
+    },
+    statSecondary: {
+      prefix: "+",
+      value: 71,
+      suffix: "%",
+      label: "Conversion Rate (CVR)",
+      trend: "up",
+    },
     fullQuote:
-      "“Working with RankCanyon has made managing our e-commerce operations much easier. Their team understands our goals, communicates clearly, and consistently looks for ways to improve our performance. It’s great to have a reliable growth partner.”",
+      "“RankCanyon helped us improve the way our products are presented to customers. Their content optimization strategy made our listings more engaging and relevant, helping us improve click-through and conversion rates. Their attention to detail has made a meaningful difference to our brand’s growth.”",
     productImage: "/images/case-studies/glow-product.png",
     productWidth: 376,
     productHeight: 836,
-    productAlt: "Native personal care product showcase",
+    productAlt: "ProHealth health product showcase",
     productClassName: "w-[9.25rem] -rotate-[24deg] xl:w-[10.25rem]",
     mobileProductClassName: "w-[6.25rem] -rotate-[22deg] sm:w-[7rem]",
   },
   {
-    slug: "sleep-conversion-lift",
-    brandId: "levoit",
-    shortBrand: "LEVOIT",
-    bannerQuote: "“We’ve achieved better results with a much clearer strategy!”",
+    slug: "outdoor-category-leadership",
+    shortBrand: "TEC TEC TEC",
+    bannerQuote:
+      "“RankCanyon helped us turn our top products into category leaders and build a stronger foundation for growth.”",
     statPrimary: {
-      value: 73,
-      unit: "%",
-      label: "Increase in Organic Sales",
+      value: 3,
+      suffix: " Products",
+      label: "Ranked Among Top 3 Best Sellers",
+    },
+    statSecondary: {
+      prefix: "$",
+      value: 300,
+      suffix: "K+",
+      label: "Monthly Revenue from Top Products",
       trend: "up",
     },
-    statSecondary: { value: 38, unit: "%", label: "ACoS Reduction", trend: "down" },
     fullQuote:
-      "“RankCanyon helped us bring more structure to our e-commerce strategy. From advertising optimization to listing improvements, their team helped us make smarter decisions and focus on the opportunities that matter most for our growth.”",
+      "“RankCanyon has helped us strengthen our product visibility, improve performance, and position three of our products among the top best sellers in their categories. These products now generate over $300K in monthly revenue, while our other products continue to maintain strong conversion rates.”",
     productImage: "/images/case-studies/solace-product.png",
     productWidth: 967,
     productHeight: 616,
-    productAlt: "Levoit home product showcase",
+    productAlt: "Tec Tec Tec top-selling product showcase",
     productClassName: "w-[21.5rem] -rotate-[15deg] xl:w-[24.5rem]",
     mobileProductClassName: "w-[15rem] -rotate-[13deg] sm:w-[18rem]",
   },
 ];
 
-function BrandLogoMark({ brandId }: { brandId: BrandId }) {
-  const label =
-    brandId === "staples"
-      ? "STAPLES"
-      : brandId === "owkar"
-        ? "OWKAR"
-        : brandId === "native"
-          ? "NATIVE"
-          : "LEVOIT";
-
+function BrandLogoMark({ label }: { label: string }) {
   return (
     <div className="inline-flex items-start font-display text-navy-950">
       <span className="text-[1.65rem] leading-none font-extrabold tracking-tight uppercase sm:text-[1.9rem]">
@@ -190,6 +224,51 @@ function AnimatedStatNumber({
   return <>{reducedMotion ? target : displayValue}</>;
 }
 
+function FeaturedStatItem({
+  stat,
+  statKey,
+  active,
+  reducedMotion,
+}: {
+  stat: FeaturedStat;
+  statKey: string;
+  active: boolean;
+  reducedMotion: boolean;
+}) {
+  const displayLength =
+    stat.text?.length ??
+    `${stat.prefix ?? ""}${stat.value ?? ""}${stat.suffix ?? ""}`.length;
+  const isLong = displayLength > 6;
+
+  return (
+    <div>
+      <dd
+        className={cn(
+          "font-display leading-none font-extrabold tracking-tight whitespace-nowrap text-navy-950 tabular-nums",
+          isLong ? "text-[1.85rem] sm:text-[2.1rem]" : "text-[2.45rem] sm:text-[2.85rem]",
+        )}
+      >
+        {stat.text ?? (
+          <>
+            {stat.prefix}
+            <AnimatedStatNumber
+              key={statKey}
+              target={stat.value ?? 0}
+              active={active}
+              reducedMotion={reducedMotion}
+            />
+            {stat.suffix}
+          </>
+        )}
+        {stat.trend && <StatTrendArrow direction={stat.trend} />}
+      </dd>
+      <dt className="mt-2 font-sans text-xs font-semibold text-muted sm:text-[13px]">
+        {stat.label}
+      </dt>
+    </div>
+  );
+}
+
 export function CaseStudiesTeaser(_props?: CaseStudiesTeaserProps) {
   const [index, setIndex] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
@@ -249,7 +328,7 @@ export function CaseStudiesTeaser(_props?: CaseStudiesTeaserProps) {
                           {slide.shortBrand}
                         </span>
                       </p>
-                      <h2 className="mt-2.5 text-[1.75rem] leading-[1.16] font-bold tracking-[-0.02em] text-white sm:text-[2.15rem] lg:text-[2.4rem]">
+                      <h2 className="mt-2.5 text-[1.6rem] leading-[1.18] font-bold tracking-[-0.02em] text-white sm:text-[1.95rem] lg:text-[2.05rem]">
                         {slide.bannerQuote}
                       </h2>
                     </m.div>
@@ -310,7 +389,7 @@ export function CaseStudiesTeaser(_props?: CaseStudiesTeaserProps) {
               </div>
 
               {/* Desktop floating angled product cutout straddling bottom-left edge of banner */}
-              <div className="mt-5 -ml-8 hidden h-[18.5rem] items-center justify-start lg:flex xl:-ml-12">
+              <div className="mt-3 -ml-8 hidden h-[16rem] items-center justify-start lg:flex xl:-ml-12">
                 <AnimatePresence mode="wait" initial={false}>
                   <m.div
                     key={slide.slug}
@@ -396,41 +475,22 @@ export function CaseStudiesTeaser(_props?: CaseStudiesTeaserProps) {
                     transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                   >
                     {/* Geometric brand wordmark */}
-                    <BrandLogoMark brandId={slide.brandId} />
+                    <BrandLogoMark label={slide.shortBrand} />
 
                     {/* Animated count-up KPI row */}
-                    <dl className="mt-6 grid max-w-[22rem] grid-cols-2 gap-6 sm:gap-8">
-                      <div>
-                        <dd className="font-display text-[2.45rem] leading-none font-extrabold tracking-tight text-navy-950 tabular-nums sm:text-[2.85rem]">
-                          <AnimatedStatNumber
-                            key={`${slide.slug}-primary`}
-                            target={slide.statPrimary.value}
-                            active={isInView}
-                            reducedMotion={prefersReducedMotion}
-                          />
-                          <span>{slide.statPrimary.unit}</span>
-                          <StatTrendArrow direction={slide.statPrimary.trend} />
-                        </dd>
-                        <dt className="mt-2 font-sans text-xs font-semibold text-muted sm:text-[13px]">
-                          {slide.statPrimary.label}
-                        </dt>
-                      </div>
-
-                      <div>
-                        <dd className="font-display text-[2.45rem] leading-none font-extrabold tracking-tight text-navy-950 tabular-nums sm:text-[2.85rem]">
-                          <AnimatedStatNumber
-                            key={`${slide.slug}-secondary`}
-                            target={slide.statSecondary.value}
-                            active={isInView}
-                            reducedMotion={prefersReducedMotion}
-                          />
-                          <span>{slide.statSecondary.unit}</span>
-                          <StatTrendArrow direction={slide.statSecondary.trend} />
-                        </dd>
-                        <dt className="mt-2 font-sans text-xs font-semibold text-muted sm:text-[13px]">
-                          {slide.statSecondary.label}
-                        </dt>
-                      </div>
+                    <dl className="mt-6 grid grid-cols-2 gap-6 sm:gap-8">
+                      <FeaturedStatItem
+                        stat={slide.statPrimary}
+                        statKey={`${slide.slug}-primary`}
+                        active={isInView}
+                        reducedMotion={prefersReducedMotion}
+                      />
+                      <FeaturedStatItem
+                        stat={slide.statSecondary}
+                        statKey={`${slide.slug}-secondary`}
+                        active={isInView}
+                        reducedMotion={prefersReducedMotion}
+                      />
                     </dl>
 
                     <hr className="my-6 border-navy-950/[0.07]" />

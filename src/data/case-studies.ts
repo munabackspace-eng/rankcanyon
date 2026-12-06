@@ -1,7 +1,7 @@
 import type { CaseStudy } from "@/types";
 
 export type EnrichedCaseStudy = CaseStudy & {
-  timeframe: string;
+  timeframe?: string;
   marketplace: string;
   serviceLinks: { label: string; href: string }[];
 };
@@ -9,18 +9,18 @@ export type EnrichedCaseStudy = CaseStudy & {
 export const caseStudies: EnrichedCaseStudy[] = [
   {
     slug: "kitchenware-tacos-turnaround",
-    client: "Kindred Kitchen",
-    category: "Home & Kitchen",
+    client: "SPRING STEP",
+    category: "Clothing, Shoes & Jewelry",
     marketplace: "Amazon US & CA",
     timeframe: "4-Month Turnaround",
     image: "/images/case-studies/kindred-product.png",
-    headline: "Cutting TACoS from 18.4% to 11.2% while lifting total sales 62%",
+    headline: "Cutting TACoS from 26.3% to 15.9% while lifting total sales 62%",
     summary:
-      "A cookware brand was doubling ad spend every year just to hold its top-ten positions, watching net margin shrink each quarter.",
+      "A footwear brand was doubling ad spend every year just to hold its top-ten positions, watching net margin shrink each quarter.",
     challenge:
-      "Broad and auto campaigns were bidding against each other on the same high-volume search terms, while the top 14 SKUs converted poorly on mobile because dimensions and induction compatibility were buried in plain-text descriptions.",
+      "Broad and auto campaigns were bidding against each other on the same high-volume search terms, while the top 14 SKUs converted poorly on mobile because sizing, width, and fit details were buried in plain-text descriptions.",
     solution:
-      "We split campaigns by product margin tier and match type, cut wasted non-converting search terms weekly, and rebuilt the gallery infographics and comparison charts on the core SKU line so paid clicks turned into organic rank.",
+      "We split campaigns by product margin tier and match type, cut wasted non-converting search terms weekly, and rebuilt the gallery infographics and size and fit charts on the core SKU line so paid clicks turned into organic rank.",
     services: [
       "Marketplace PPC & Advertising",
       "Organic Ranking & Sales Growth",
@@ -35,7 +35,7 @@ export const caseStudies: EnrichedCaseStudy[] = [
         href: "/services/organic-ranking-sales-growth",
       },
     ],
-    highlight: { value: "-39%", label: "Blended TACoS reduction" },
+    highlight: { value: "-40%", label: "Blended TACoS reduction" },
     metrics: [
       { value: "+62%", label: "Total revenue" },
       { value: "4.9×", label: "Campaign ROAS" },
@@ -44,22 +44,22 @@ export const caseStudies: EnrichedCaseStudy[] = [
   },
   {
     slug: "outdoor-category-leadership",
-    client: "Atlas Outdoor",
-    category: "Sports & Outdoors",
+    client: "TEC TEC TEC",
+    category: "Electronics",
     marketplace: "Amazon US",
-    timeframe: "90-Day Peak Prep",
     image: "/images/case-studies/atlas-product.png",
-    headline: "Moving a challenger drinkware line to #1 in subcategory ahead of Prime Day",
+    headline:
+      "Putting three electronics gadgets in the top 3 best sellers and past $300K a month",
     summary:
-      "An insulated drinkware brand wanted to win category search terms dominated by legacy incumbents without giving away its margin on deep discounts.",
+      "A consumer electronics brand needed its core products to win crowded category searches against established names without buying rank at the expense of margin.",
     challenge:
-      "Shoppers searching non-branded terms scrolled past the main image, and over 65% of ad spend went to broad category clicks that bounced before viewing the full color and size lineup.",
+      "Ad spend was spread across broad category terms, with the hero products competing against each other for the same clicks. Listings also failed to show specs, compatibility, and use cases fast enough to convert shoppers on mobile.",
     solution:
-      "We produced Sponsored Brands Video hooks, redesigned the multi-page Amazon Brand Store for color-and-lid cross-selling, and paired exact-match ranking campaigns with DSP remarketing for detail-page visitors.",
+      "We rebuilt campaign structure around the three hero products and separated ranking campaigns from profit campaigns. We then reworked main images, A+ Content, and comparison charts around specs and compatibility, so paid clicks converted and turned into organic rank.",
     services: [
       "Marketplace PPC & Advertising",
-      "A+ Content & Brand Store Design",
-      "Photography, Video & UGC",
+      "Organic Ranking & Sales Growth",
+      "A+ Content & Listing Optimization",
     ],
     serviceLinks: [
       {
@@ -67,38 +67,38 @@ export const caseStudies: EnrichedCaseStudy[] = [
         href: "/services/marketplace-ppc-advertising-management",
       },
       {
-        label: "A+ Content & Brand Store Design",
-        href: "/services/a-plus-content-brand-store",
+        label: "Organic Ranking & Sales Growth",
+        href: "/services/organic-ranking-sales-growth",
       },
       {
-        label: "Photography, Video & UGC",
-        href: "/services/product-photography-video-ugc-production",
+        label: "A+ Content & Listing Optimization",
+        href: "/services/a-plus-content-brand-store",
       },
     ],
-    highlight: { value: "#1", label: "Subcategory best-seller rank" },
+    highlight: { value: "Top 3", label: "Best-seller rank across 3 products" },
     metrics: [
-      { value: "+138%", label: "Prime event revenue" },
-      { value: "+71%", label: "New-to-brand buyers" },
-      { value: "3.8×", label: "Full-funnel ROAS" },
+      { value: "3", label: "Products in best sellers" },
+      { value: "$300K+", label: "Monthly revenue from top products" },
+      { value: "4.3×", label: "Full-funnel ROAS" },
     ],
   },
   {
     slug: "sleep-conversion-lift",
-    client: "Solace Sleep",
-    category: "Home & Bedding",
-    marketplace: "Amazon & Walmart",
-    timeframe: "60-Day Creative Rebuild",
+    client: "PROHEALTH",
+    category: "Health & Supplements",
+    marketplace: "Amazon UK",
     image: "/images/case-studies/solace-product.png",
-    headline: "Lifting detail-page conversion 31% with a 7-image stack and Premium A+",
+    headline:
+      "Lifting click-through rate 157% and conversion 71% with a rebuilt creative stack",
     summary:
-      "A cooling bedding brand had steady search traffic, but shoppers were hesitating over fabric feel, weave depth, and mattress pocket sizing.",
+      "A UK supplement brand had steady search traffic, but shoppers scrolled past its listings to look-alike competitors and hesitated over ingredients, dosage, and quality.",
     challenge:
-      "Studio photos looked nearly identical to lower-priced microfiber competitors, and mobile shoppers couldn't read the tiny callout text inside the old gallery images.",
+      "Main images blended in with every other supplement tub on the results page, and the gallery buried key details like serving size, ingredient sourcing, and certifications in small text that mobile shoppers couldn't read.",
     solution:
-      "We planned and shot a mobile-first 7-image stack showing macro fabric texture, pocket depth measurements, and box contents, paired with Premium A+ hotspots and a cross-sell sheet comparison chart.",
+      "We redesigned the main image to stand out in search and rebuilt the gallery for mobile, with clear ingredient breakdowns, dosage and usage guidance, and trust badges. We paired it with A+ Content that answers common pre-purchase questions and a comparison chart, so more clicks turned into orders.",
     services: [
       "Photography, Video & UGC",
-      "A+ Content & Brand Store Design",
+      "A+ Content & Listing Optimisation",
     ],
     serviceLinks: [
       {
@@ -106,33 +106,33 @@ export const caseStudies: EnrichedCaseStudy[] = [
         href: "/services/product-photography-video-ugc-production",
       },
       {
-        label: "A+ Content & Brand Store Design",
+        label: "A+ Content & Listing Optimisation",
         href: "/services/a-plus-content-brand-store",
       },
     ],
-    highlight: { value: "+31%", label: "Detail-page conversion rate" },
+    highlight: { value: "+157%", label: "Click-through rate (CTR)" },
     metrics: [
-      { value: "+24%", label: "Main-image CTR" },
-      { value: "+47%", label: "Monthly sales" },
+      { value: "+71%", label: "Conversion rate" },
+      { value: "+157%", label: "Main image CTR" },
       { value: "-18%", label: "Ad cost per order" },
     ],
   },
   {
     slug: "beauty-omnichannel-expansion",
-    client: "Glow Theory",
-    category: "Beauty & Personal Care",
-    marketplace: "Amazon UK, EU & Shopify",
-    timeframe: "5-Month Rollout",
+    client: "OWKAR",
+    category: "Home & Kitchen",
+    marketplace: "Amazon US, CA & EU",
     image: "/images/case-studies/glow-product.png",
-    headline: "Expanding a US skincare catalog across five European marketplaces",
+    headline: "Expanding into 5 new marketplaces while cutting ACoS from 66% to 27%",
     summary:
-      "A clinical skincare founder wanted international marketplace revenue without hiring an internal operations and compliance team.",
+      "A brand wanted to grow beyond its core marketplace without letting ad costs eat the margin, and without building an internal operations team to do it.",
     challenge:
-      "Cosmetic documentation, VAT and FBA stock allocation, localized keyword research, and price parity with their DTC Shopify store had stalled expansion for over a year.",
+      "Nearly two-thirds of ad revenue was going back into advertising, and spend was scattered across broad, overlapping campaigns. Expansion to new marketplaces had stalled because listings, account setup, and ad structure couldn't be replicated profitably.",
     solution:
-      "Our account management and SEO teams handled compliance onboarding, native-language listing localization, FBA inbound planning, and Brand Registry sync across the UK, Germany, France, Italy, and Spain.",
+      "We restructured campaigns by intent and match type, cut wasted spend, and tied bids to margin targets. In parallel, our account management team handled onboarding, listing localization, and catalog setup across Amazon CA, UK and EU applying the same ad structure from day one.",
     services: [
       "Marketplace Account Management",
+      "Marketplace PPC & Advertising",
       "Organic Ranking & Sales Growth",
     ],
     serviceLinks: [
@@ -141,15 +141,19 @@ export const caseStudies: EnrichedCaseStudy[] = [
         href: "/services/marketplace-account-management",
       },
       {
+        label: "Marketplace PPC & Advertising",
+        href: "/services/marketplace-ppc-advertising-management",
+      },
+      {
         label: "Organic Ranking & Sales Growth",
         href: "/services/organic-ranking-sales-growth",
       },
     ],
-    highlight: { value: "34%", label: "New revenue from EU channels" },
+    highlight: { value: "+63%", label: "Increase in total revenue" },
     metrics: [
       { value: "5", label: "Marketplaces launched" },
-      { value: "2.1×", label: "Total catalog revenue" },
-      { value: "90 days", label: "To positive margin" },
+      { value: "66% → 27%", label: "ACoS improvement" },
+      { value: "+63%", label: "Total revenue" },
     ],
   },
   {

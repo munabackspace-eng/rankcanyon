@@ -4,27 +4,28 @@ import type { Faq, Metric, ProcessStep, Testimonial } from "@/types";
 export const heroMetrics: Metric[] = [
   {
     category: "Revenue Growth",
-    value: "1.7B+",
+    value: "750M+",
     label: "Revenue Generated",
     description: "Total revenue generated or managed for client brands.",
   },
   {
     category: "Advertising Performance",
-    value: "3.8×",
+    value: "4.2×",
     label: "Average ROAS",
     description: "Average return on advertising spend.",
   },
   {
-    category: "Profitability",
-    value: "-34%",
-    label: "ACoS Reduction",
-    description: "Average reduction in advertising cost of sales.",
-  },
-  {
     category: "Brand Experience",
-    value: "760+",
+    value: "350+",
     label: "Brands Supported",
     description: "Number of brands served by the agency.",
+  },
+  {
+    category: "Industry Experience",
+    value: "8+ Years",
+    label: "E-commerce Expertise",
+    description:
+      "Proven experience in marketplace growth, advertising, and account management.",
   },
 ];
 

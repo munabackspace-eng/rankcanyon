@@ -33,27 +33,28 @@ export function TrustGrowthWave({ metrics }: TrustGrowthWaveProps) {
 
   const m0 = metrics[0] ?? {
     category: "Revenue Growth",
-    value: "1.7B+",
+    value: "750M+",
     label: "Revenue Generated",
     description: "Total revenue generated or managed for client brands.",
   };
   const m1 = metrics[1] ?? {
     category: "Advertising Performance",
-    value: "3.8×",
+    value: "4.2×",
     label: "Average ROAS",
     description: "Average return on advertising spend.",
   };
   const m2 = metrics[2] ?? {
-    category: "Profitability",
-    value: "-34%",
-    label: "ACoS Reduction",
-    description: "Average reduction in advertising cost of sales.",
-  };
-  const m3 = metrics[3] ?? {
     category: "Brand Experience",
-    value: "760+",
+    value: "350+",
     label: "Brands Supported",
     description: "Number of brands served by the agency.",
+  };
+  const m3 = metrics[3] ?? {
+    category: "Industry Experience",
+    value: "8+ Years",
+    label: "E-commerce Expertise",
+    description:
+      "Proven experience in marketplace growth, advertising, and account management.",
   };
   const resolvedMetrics = [m0, m1, m2, m3];
 
@@ -533,7 +534,7 @@ export function TrustGrowthWave({ metrics }: TrustGrowthWaveProps) {
           </g>
 
           {/* ===============================================================
-           * CARD 3 (Crest 3 @ x=755, y=286): -34% Average TACoS reduction
+           * CARD 3 (Crest 3 @ x=755, y=286): 350+ Brands supported
            * ============================================================= */}
           <g
             role="button"
@@ -646,7 +647,7 @@ export function TrustGrowthWave({ metrics }: TrustGrowthWaveProps) {
                   strokeWidth="1.2"
                 />
                 <path
-                  d="M31 32H45M31 37H41M31 42H38M42 39L45 42L48 37"
+                  d="M32 28H41L45 32V44H32V28ZM41 28V32H45M35 36H42M35 40H40"
                   stroke="#2674bc"
                   strokeWidth="1.7"
                   strokeLinecap="round"
@@ -654,7 +655,7 @@ export function TrustGrowthWave({ metrics }: TrustGrowthWaveProps) {
                 />
 
                 <text x="22" y="74" fill="#2674bc" fontSize="11.5" fontWeight="700">
-                  {m2.category ?? "Profitability"}
+                  {m2.category ?? "Brand Experience"}
                 </text>
                 <text x="22" y="106" fill="#232020" fontSize="30" fontWeight="800">
                   {m2.value}
@@ -664,10 +665,10 @@ export function TrustGrowthWave({ metrics }: TrustGrowthWaveProps) {
                 </text>
                 <text x="22" y="148" fill="#575555" fontSize="11.2" fontWeight="500">
                   <tspan x="22" dy="0">
-                    Average reduction in
+                    Number of brands served
                   </tspan>
                   <tspan x="22" dy="15.5">
-                    advertising cost of sales.
+                    by the agency.
                   </tspan>
                 </text>
               </g>
@@ -675,7 +676,7 @@ export function TrustGrowthWave({ metrics }: TrustGrowthWaveProps) {
           </g>
 
           {/* ===============================================================
-           * CARD 4 (Crest 4 @ x=1045, y=222): 150+ Brands scaled
+           * CARD 4 (Crest 4 @ x=1045, y=222): 8+ Years industry experience
            * ============================================================= */}
           <g
             role="button"
@@ -702,14 +703,14 @@ export function TrustGrowthWave({ metrics }: TrustGrowthWaveProps) {
                 x1="1045"
                 y1="222"
                 x2="1045"
-                y2="192"
+                y2="200"
                 stroke={activeCard === 3 ? "#2aabe2" : "#232020"}
                 strokeWidth="2.25"
                 strokeDasharray="5 5"
               />
               <circle
                 cx="1045"
-                cy="190"
+                cy="198"
                 r="4.5"
                 fill={activeCard === 3 ? "#2aabe2" : "#232020"}
               />
@@ -736,7 +737,7 @@ export function TrustGrowthWave({ metrics }: TrustGrowthWaveProps) {
                   x="0"
                   y="0"
                   width="258"
-                  height="180"
+                  height="190"
                   rx="22"
                   fill="#ffffff"
                   stroke={activeCard === 3 ? "#2aabe2" : "#e4e7ec"}
@@ -755,8 +756,17 @@ export function TrustGrowthWave({ metrics }: TrustGrowthWaveProps) {
                   stroke="#bae4f8"
                   strokeWidth="1.2"
                 />
+                <rect
+                  x="30"
+                  y="29"
+                  width="16"
+                  height="14"
+                  rx="2.5"
+                  stroke="#2674bc"
+                  strokeWidth="1.7"
+                />
                 <path
-                  d="M32 28H41L45 32V44H32V28ZM41 28V32H45M35 36H42M35 40H40"
+                  d="M30 34H46M34 27V30M42 27V30M35 39L37.5 41L41.5 37"
                   stroke="#2674bc"
                   strokeWidth="1.7"
                   strokeLinecap="round"
@@ -764,7 +774,7 @@ export function TrustGrowthWave({ metrics }: TrustGrowthWaveProps) {
                 />
 
                 <text x="22" y="74" fill="#2674bc" fontSize="11.5" fontWeight="700">
-                  {m3.category ?? "Brand Experience"}
+                  {m3.category ?? "Industry Experience"}
                 </text>
                 <text x="22" y="106" fill="#232020" fontSize="30" fontWeight="800">
                   {m3.value}
@@ -774,10 +784,13 @@ export function TrustGrowthWave({ metrics }: TrustGrowthWaveProps) {
                 </text>
                 <text x="22" y="148" fill="#575555" fontSize="11.2" fontWeight="500">
                   <tspan x="22" dy="0">
-                    Number of brands served
+                    Proven experience in marketplace
                   </tspan>
-                  <tspan x="22" dy="15.5">
-                    by the agency.
+                  <tspan x="22" dy="14.5">
+                    growth, advertising, and account
+                  </tspan>
+                  <tspan x="22" dy="14.5">
+                    management.
                   </tspan>
                 </text>
               </g>
