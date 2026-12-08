@@ -1,10 +1,37 @@
 "use client";
 
+import Image from "next/image";
+
 type ServiceVisualProps = {
   slug: string;
 };
 
+const SERVICE_IMAGES: Record<string, { src: string; alt: string }> = {
+  "marketplace-account-management": {
+    src: "/images/services/marketplace-account-management.webp",
+    alt: "Marketplace Account Management across Amazon, Walmart, Shopify and TikTok",
+  },
+};
+
 export function ServiceInteractiveSvg({ slug }: ServiceVisualProps) {
+  const image = SERVICE_IMAGES[slug];
+
+  if (image) {
+    return (
+      <div className="relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-2xl border border-brand-500/15 bg-ice/75 p-3.5 transition-colors duration-300 group-hover:bg-ice">
+        <div className="relative size-full">
+          <Image
+            src={image.src}
+            alt={image.alt}
+            fill
+            sizes="(min-width: 1280px) 380px, (min-width: 640px) 340px, 84vw"
+            className="object-contain"
+          />
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-2xl border border-brand-500/15 bg-ice/75 p-3.5 transition-colors duration-300 group-hover:bg-ice">
       {renderCleanVisual(slug)}
