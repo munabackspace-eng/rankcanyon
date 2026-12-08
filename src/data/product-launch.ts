@@ -11,7 +11,7 @@ export const productLaunchPageData = {
       "Your product's first 90 days decide whether it climbs or gets buried. RankCanyon's Product Launch Services take you from first idea to steady sales: product research, sourcing, compliance, listings, launch ads and early reviews. We help your brand make a strong first impression on Amazon, Walmart, Shopify and TikTok Shop, then keep the momentum going for 90 days after launch.",
     primaryCta: {
       label: "Book a Free Launch Consultation ›",
-      href: "/contact",
+      href: "/contact#book-a-call",
     },
     supportedLabel: "Launch across leading marketplaces",
     supportedMarketplaces: ["Amazon", "Walmart", "Shopify", "TikTok Shop"],
@@ -32,7 +32,7 @@ export const productLaunchPageData = {
     subtext:
       "Partner with one team from first idea to day 90, and set your brand up for long-term success on every marketplace.",
     buttonLabel: "Book a FREE 1:1 Launch Call",
-    buttonHref: "/contact",
+    buttonHref: "/contact#book-a-call",
   },
 
   blueprintSection: {

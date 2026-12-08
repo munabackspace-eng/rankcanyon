@@ -151,7 +151,7 @@ export const aplusBrandStorePageData = {
       headline:
         "Copy, structure and design built together, then checked and uploaded for you.",
       buttonLabel: "Schedule a Call →",
-      buttonHref: "/contact?service=aplus-call",
+      buttonHref: "/contact#book-a-call",
     },
   },
 
@@ -360,7 +360,7 @@ export const aplusBrandStorePageData = {
           "Upload to A+ Content Manager",
         ],
         ctaLabel: "Get Started →",
-        ctaHref: "/contact?plan=basic-aplus",
+        ctaHref: "https://go.rankcanyon.com/basic-a-plus-content",
         featured: false,
       },
       {
@@ -376,7 +376,7 @@ export const aplusBrandStorePageData = {
           "Upload and approval support",
         ],
         ctaLabel: "Get Started →",
-        ctaHref: "/contact?plan=premium-aplus",
+        ctaHref: "https://go.rankcanyon.com/premium-a-plus-brand-story",
         featured: true,
       },
       {
@@ -391,8 +391,8 @@ export const aplusBrandStorePageData = {
           "Best-seller and promo sections",
           "Built for Sponsored Brands traffic",
         ],
-        ctaLabel: "Talk to Our Team →",
-        ctaHref: "/contact?plan=brand-store",
+        ctaLabel: "Get Started →",
+        ctaHref: "https://go.rankcanyon.com/amazon-brand-store",
         featured: false,
       },
     ],

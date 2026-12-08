@@ -143,13 +143,13 @@ export default function CaseStudiesPage() {
                         </div>
 
                         {study.image && (
-                          <div className="relative mt-7 flex h-48 w-full items-center justify-center sm:h-54">
+                          <div className="relative mt-7 aspect-[3/2] w-full">
                             <Image
                               src={study.image}
-                              alt={`${study.client} product showcase`}
+                              alt={`${study.client} ${study.category} results dashboard`}
                               fill
                               sizes="(min-width: 1024px) 420px, 90vw"
-                              className="object-contain drop-shadow-[0_18px_22px_rgba(12,26,44,0.22)]"
+                              className="object-contain"
                             />
                           </div>
                         )}

@@ -319,7 +319,7 @@ export const marketplaceManagementPageData = {
           "Email support",
         ],
         ctaLabel: "Get Started →",
-        ctaHref: "/contact?plan=starter",
+        ctaHref: "https://go.rankcanyon.com/account-management-starter",
       },
       {
         badge: "GROWTH · ★ MOST POPULAR",
@@ -336,7 +336,7 @@ export const marketplaceManagementPageData = {
           "Weekly reports + monthly strategy meeting",
         ],
         ctaLabel: "Get Started →",
-        ctaHref: "/contact?plan=growth",
+        ctaHref: "https://go.rankcanyon.com/account-management-growth",
         featured: true,
       },
       {
@@ -354,7 +354,7 @@ export const marketplaceManagementPageData = {
           "Dedicated account manager + monthly business review",
         ],
         ctaLabel: "Get Started →",
-        ctaHref: "/contact?plan=scale",
+        ctaHref: "https://go.rankcanyon.com/account-management-scale",
       },
     ] satisfies ServicePricingPlan[],
     enterprise: {

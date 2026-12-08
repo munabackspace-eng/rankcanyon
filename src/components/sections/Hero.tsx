@@ -34,7 +34,7 @@ export function Hero() {
               Book a Consultation
             </>
           ),
-          href: "/contact",
+          href: "/contact#book-a-call",
           variant: "outline",
         },
       ]}

@@ -1,6 +1,7 @@
 import { Check, Clock, Mail, MapPin, Phone } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { BreadcrumbSchema } from "@/components/shared/BreadcrumbSchema";
+import { BookingCalendar } from "@/components/shared/BookingCalendar";
 import { ContactForm } from "@/components/shared/ContactForm";
 import { Reveal } from "@/components/shared/Reveal";
 import { CONTACT } from "@/lib/constants";
@@ -130,7 +131,33 @@ export default function ContactPage() {
         <BreadcrumbSchema items={[{ name: "Contact", href: "/contact" }]} />
       </section>
 
-      {/* 2. What Happens Next — Open 3-Step Curved-Arrow Flow (No Horizontal Bars) */}
+      {/* 2. Discovery Call booking calendar */}
+      <section
+        id="book-a-call"
+        aria-labelledby="book-a-call-heading"
+        className="w-full bg-background pt-16 pb-6 text-foreground sm:pt-22"
+      >
+        <Container>
+          <div className="mx-auto max-w-3xl text-center">
+            <h2
+              id="book-a-call-heading"
+              className="text-3xl leading-[1.1] font-extrabold tracking-tight text-navy-950 sm:text-4xl lg:text-[2.75rem]"
+            >
+              Prefer to Talk? <span className="text-brand-500">Book a Discovery Call</span>
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">
+              Pick a time that suits you and speak with a senior specialist about your
+              marketplace goals.
+            </p>
+          </div>
+
+          <div className="mx-auto mt-10 max-w-4xl overflow-hidden rounded-3xl border border-navy-950/10 bg-background p-2 shadow-[0_24px_60px_-18px_rgba(18,41,64,0.16)] sm:p-4">
+            <BookingCalendar />
+          </div>
+        </Container>
+      </section>
+
+      {/* 3. What Happens Next — Open 3-Step Curved-Arrow Flow (No Horizontal Bars) */}
       <section
         aria-labelledby="contact-next-heading"
         className="w-full bg-background py-16 text-foreground sm:py-22"

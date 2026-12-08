@@ -214,7 +214,7 @@ export const organicRankingPageData = {
           "Delivered as a written plan your team can use",
         ],
         ctaLabel: "Get Started →",
-        ctaHref: "/contact?plan=keyword-strategy",
+        ctaHref: "https://go.rankcanyon.com/keyword-strategy",
         featured: false,
       },
       {
@@ -232,7 +232,7 @@ export const organicRankingPageData = {
           "Monthly organic sales report + strategy",
         ],
         ctaLabel: "Get Started →",
-        ctaHref: "/contact?plan=amazon-organic-ranking",
+        ctaHref: "https://go.rankcanyon.com/amazon-organic-ranking",
         featured: true,
       },
       {
@@ -247,8 +247,8 @@ export const organicRankingPageData = {
           "One combined ranking dashboard",
           "Monthly strategy call",
         ],
-        ctaLabel: "Talk to Our Team →",
-        ctaHref: "/contact?plan=multi-marketplace-ranking",
+        ctaLabel: "Get Started →",
+        ctaHref: "https://go.rankcanyon.com/multi-marketplace-ranking",
         featured: false,
       },
     ],

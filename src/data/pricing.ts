@@ -15,7 +15,7 @@ export const fullServicePlans = [
       "Monthly performance report",
     ],
     ctaLabel: "Get Started →",
-    ctaHref: "/contact?plan=starter",
+    ctaHref: "https://go.rankcanyon.com/pricing-plan-starter",
     featured: false,
   },
   {
@@ -32,7 +32,7 @@ export const fullServicePlans = [
       "Bi-weekly reports + monthly strategy call",
     ],
     ctaLabel: "Get Started →",
-    ctaHref: "/contact?plan=growth",
+    ctaHref: "https://go.rankcanyon.com/pricing-plan-growth",
     featured: true,
   },
   {
@@ -48,8 +48,8 @@ export const fullServicePlans = [
       "Priority case escalation + appeal writing",
       "Weekly reports + bi-weekly strategy calls",
     ],
-    ctaLabel: "Talk to Our Team →",
-    ctaHref: "/contact?plan=scale",
+    ctaLabel: "Get Started →",
+    ctaHref: "https://go.rankcanyon.com/pricing-plan-scale",
     featured: false,
   },
 ] as const;

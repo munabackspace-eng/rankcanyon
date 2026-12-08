@@ -194,7 +194,7 @@ export const productCreativePageData = {
     highlight: "want your listings to look and sell",
     tail: ", let's talk",
     buttonLabel: "Book a Call With Our Team",
-    buttonHref: "/contact?service=creative-call",
+    buttonHref: "/contact#book-a-call",
   },
 
   sevenImageStackSection: {
@@ -360,7 +360,7 @@ export const productCreativePageData = {
           "Files sized for every platform",
         ],
         ctaLabel: "Get Started →",
-        ctaHref: "/contact?plan=premium-listing-images",
+        ctaHref: "https://go.rankcanyon.com/premium-listing-images",
         featured: false,
       },
       {
@@ -376,7 +376,7 @@ export const productCreativePageData = {
           "Priority revisions",
         ],
         ctaLabel: "Get Started →",
-        ctaHref: "/contact?plan=full-product-creative",
+        ctaHref: "https://go.rankcanyon.com/full-product-creative",
         featured: true,
       },
       {
@@ -390,8 +390,8 @@ export const productCreativePageData = {
           "Concept, script, captions and motion graphics",
           "Formatted for every platform",
         ],
-        ctaLabel: "Talk to Our Team →",
-        ctaHref: "/contact?plan=full-video-creative",
+        ctaLabel: "Get Started →",
+        ctaHref: "https://go.rankcanyon.com/full-video-creative",
         featured: false,
       },
     ],
@@ -444,7 +444,7 @@ export const productCreativePageData = {
     subtext:
       "Contact us today, and let's talk about the images, videos and A+ Content that will help your brand stand out on every marketplace.",
     buttonLabel: "Book a FREE 1:1 Creative Call",
-    buttonHref: "/contact?service=creative-call",
+    buttonHref: "/contact#book-a-call",
   },
 
   faqSection: {

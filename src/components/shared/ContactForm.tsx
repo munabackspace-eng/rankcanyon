@@ -7,13 +7,24 @@ import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 
-type Field = "name" | "email" | "company" | "service" | "revenue" | "message";
+type Field = "full_name" | "email";
 type Errors = Partial<Record<Field, string>>;
+type Status = "idle" | "submitting" | "success";
+
+/** Form fields map 1:1 to the CRM webhook JSON keys from the integration guide. */
+const FIELD_KEYS = [
+  "full_name",
+  "email",
+  "company_name",
+  "annual_marketplace_revenue",
+  "primary_service_interest",
+  "storefront_url",
+  "goals_message",
+] as const;
 
 const serviceOptions = [
-  "Full Growth Stack (Multiple Services)",
+  "Amazon PPC Management",
   "Marketplace Account Management",
-  "Marketplace PPC & Advertising Management",
   "Organic Ranking & Sales Growth",
   "Product Launch & Growth",
   "Product Photography, Video & UGC Production",
@@ -21,12 +32,11 @@ const serviceOptions = [
 ];
 
 const revenueOptions = [
-  "Pre-launch / New product",
-  "Under $250k / year",
-  "$250k – $1M / year",
-  "$1M – $5M / year",
-  "$5M – $25M / year",
-  "$25M+ / year",
+  "Under $250,000",
+  "$250,000 - $500,000",
+  "$500,000 - $1,000,000",
+  "$1,000,000 - $5,000,000",
+  "$5,000,000+",
 ];
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -35,15 +45,10 @@ function validate(data: FormData): Errors {
   const errors: Errors = {};
   const get = (key: Field) => String(data.get(key) ?? "").trim();
 
-  if (!get("name")) errors.name = "Please enter your name.";
-  if (!get("email")) errors.email = "Please enter your work email.";
+  if (!get("full_name")) errors.full_name = "Please enter your full name.";
+  if (!get("email")) errors.email = "Please enter your email.";
   else if (!EMAIL_PATTERN.test(get("email")))
     errors.email = "Please enter a valid email address.";
-  if (!get("company")) errors.company = "Please enter your brand or company name.";
-  if (!get("service")) errors.service = "Please choose the primary area you want reviewed.";
-  if (!get("revenue")) errors.revenue = "Please select your annual marketplace revenue.";
-  if (get("message").length < 10)
-    errors.message = "Share a quick note on your goals (at least 10 characters).";
 
   return errors;
 }
@@ -53,14 +58,16 @@ const inputClass =
 
 export function ContactForm() {
   const [errors, setErrors] = useState<Errors>({});
-  const [status, setStatus] = useState<"idle" | "submitting" | "success">("idle");
+  const [status, setStatus] = useState<Status>("idle");
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     const data = new FormData(form);
     const nextErrors = validate(data);
     setErrors(nextErrors);
+    setSubmitError(null);
 
     const firstInvalid = Object.keys(nextErrors)[0];
     if (firstInvalid) {
@@ -68,11 +75,39 @@ export function ContactForm() {
       return;
     }
 
+    const get = (key: string) => String(data.get(key) ?? "").trim();
+
     setStatus("submitting");
-    window.setTimeout(() => {
-      setStatus("success");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...Object.fromEntries(FIELD_KEYS.map((key) => [key, get(key)])),
+          company_website: get("company_website"),
+        }),
+      });
+      const result = (await res.json().catch(() => null)) as {
+        ok?: boolean;
+        error?: string;
+      } | null;
+
+      if (!res.ok || !result?.ok) {
+        throw new Error(
+          result?.error ?? "We couldn't send your request. Please try again.",
+        );
+      }
+
       form.reset();
-    }, 600);
+      setStatus("success");
+    } catch (error) {
+      setStatus("idle");
+      setSubmitError(
+        error instanceof Error && error.message
+          ? error.message
+          : "We couldn't send your request. Please try again.",
+      );
+    }
   }
 
   const fieldProps = (name: Field) => ({
@@ -134,7 +169,8 @@ export function ContactForm() {
                 Request Your Free Marketplace Audit
               </h2>
               <p className="mt-1.5 text-sm text-muted">
-                Tell us where you sell today. Fields marked <span aria-hidden="true">*</span>
+                Tell us where you sell today. Fields marked{" "}
+                <span aria-hidden="true">*</span>
                 <span className="sr-only">with an asterisk</span> are required.
               </p>
             </div>
@@ -142,20 +178,20 @@ export function ContactForm() {
             <div className="grid gap-5 sm:grid-cols-2">
               <div>
                 <label
-                  htmlFor="name"
+                  htmlFor="full_name"
                   className="mb-1.5 block font-display text-xs font-extrabold text-navy-950 sm:text-sm"
                 >
                   Full name <span aria-hidden="true">*</span>
                 </label>
                 <input
-                  {...fieldProps("name")}
+                  {...fieldProps("full_name")}
                   type="text"
                   autoComplete="name"
-                  placeholder="Alex Morgan"
+                  placeholder="Jane Seller"
                   required
                   className={inputClass}
                 />
-                {renderError("name")}
+                {renderError("full_name")}
               </div>
 
               <div>
@@ -163,13 +199,13 @@ export function ContactForm() {
                   htmlFor="email"
                   className="mb-1.5 block font-display text-xs font-extrabold text-navy-950 sm:text-sm"
                 >
-                  Work email <span aria-hidden="true">*</span>
+                  Email <span aria-hidden="true">*</span>
                 </label>
                 <input
                   {...fieldProps("email")}
                   type="email"
                   autoComplete="email"
-                  placeholder="alex@yourbrand.com"
+                  placeholder="jane@example.com"
                   required
                   className={inputClass}
                 />
@@ -178,107 +214,123 @@ export function ContactForm() {
 
               <div>
                 <label
-                  htmlFor="company"
+                  htmlFor="company_name"
                   className="mb-1.5 block font-display text-xs font-extrabold text-navy-950 sm:text-sm"
                 >
-                  Brand / company <span aria-hidden="true">*</span>
+                  Business name
                 </label>
                 <input
-                  {...fieldProps("company")}
+                  id="company_name"
+                  name="company_name"
                   type="text"
                   autoComplete="organization"
-                  placeholder="Your Brand LLC"
-                  required
+                  placeholder="Jane's Store LLC"
                   className={inputClass}
                 />
-                {renderError("company")}
               </div>
 
               <div>
                 <label
-                  htmlFor="revenue"
+                  htmlFor="annual_marketplace_revenue"
                   className="mb-1.5 block font-display text-xs font-extrabold text-navy-950 sm:text-sm"
                 >
-                  Annual marketplace revenue <span aria-hidden="true">*</span>
+                  Annual Marketplace Revenue
                 </label>
                 <select
-                  {...fieldProps("revenue")}
-                  required
+                  id="annual_marketplace_revenue"
+                  name="annual_marketplace_revenue"
                   defaultValue=""
                   className={inputClass}
                 >
-                  <option value="" disabled>
-                    Select revenue range
-                  </option>
+                  <option value="">Select revenue range</option>
                   {revenueOptions.map((option) => (
                     <option key={option} value={option}>
                       {option}
                     </option>
                   ))}
                 </select>
-                {renderError("revenue")}
               </div>
-            </div>
 
-            <div className="grid gap-5 sm:grid-cols-2">
               <div>
                 <label
-                  htmlFor="service"
+                  htmlFor="primary_service_interest"
                   className="mb-1.5 block font-display text-xs font-extrabold text-navy-950 sm:text-sm"
                 >
-                  Primary service interest <span aria-hidden="true">*</span>
+                  Primary Service Interest
                 </label>
                 <select
-                  {...fieldProps("service")}
-                  required
+                  id="primary_service_interest"
+                  name="primary_service_interest"
                   defaultValue=""
                   className={inputClass}
                 >
-                  <option value="" disabled>
-                    Select a service
-                  </option>
+                  <option value="">Select a service</option>
                   {serviceOptions.map((option) => (
                     <option key={option} value={option}>
                       {option}
                     </option>
                   ))}
                 </select>
-                {renderError("service")}
               </div>
 
               <div>
                 <label
-                  htmlFor="website"
+                  htmlFor="storefront_url"
                   className="mb-1.5 block font-display text-xs font-extrabold text-navy-950 sm:text-sm"
                 >
-                  Storefront, ASIN or website URL
+                  Storefront URL
                 </label>
                 <input
-                  id="website"
-                  name="website"
-                  type="text"
-                  placeholder="amazon.com/stores/... or yourbrand.com"
+                  id="storefront_url"
+                  name="storefront_url"
+                  type="url"
+                  inputMode="url"
+                  autoComplete="url"
+                  placeholder="https://www.amazon.com/stores/yourstore"
                   className={inputClass}
                 />
               </div>
             </div>
 
+            {/* Honeypot: hidden from people, filled by bots, dropped by the server */}
+            <div
+              aria-hidden="true"
+              className="absolute -left-[9999px] h-px w-px overflow-hidden"
+            >
+              <label htmlFor="company_website">Leave this field empty</label>
+              <input
+                id="company_website"
+                name="company_website"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+              />
+            </div>
+
             <div>
               <label
-                htmlFor="message"
+                htmlFor="goals_message"
                 className="mb-1.5 block font-display text-xs font-extrabold text-navy-950 sm:text-sm"
               >
-                What bottlenecks or goals are top of mind? <span aria-hidden="true">*</span>
+                Goals Message
               </label>
               <textarea
-                {...fieldProps("message")}
+                id="goals_message"
+                name="goals_message"
                 rows={4}
-                required
-                placeholder="E.g. lowering ACoS on 20 hero SKUs, launching a new product on Amazon & Walmart, or refreshing listing creative…"
+                placeholder="We want to scale ad spend profitably and improve organic rank."
                 className={cn(inputClass, "resize-y")}
               />
-              {renderError("message")}
             </div>
+
+            {submitError && (
+              <p
+                role="alert"
+                className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700"
+              >
+                {submitError}
+              </p>
+            )}
 
             <div className="flex flex-col items-start justify-between gap-4 pt-1 sm:flex-row sm:items-center">
               <Button

@@ -13,7 +13,7 @@ export const caseStudies: EnrichedCaseStudy[] = [
     category: "Clothing, Shoes & Jewelry",
     marketplace: "Amazon US & CA",
     timeframe: "4-Month Turnaround",
-    image: "/images/case-studies/spring-step.webp",
+    image: "/images/case-studies/category-clothing-shoes-jewelry.webp",
     headline: "Cutting TACoS from 26.3% to 15.9% while lifting total sales 62%",
     summary:
       "A footwear brand was doubling ad spend every year just to hold its top-ten positions, watching net margin shrink each quarter.",
@@ -47,7 +47,7 @@ export const caseStudies: EnrichedCaseStudy[] = [
     client: "TEC TEC TEC",
     category: "Electronics",
     marketplace: "Amazon US",
-    image: "/images/case-studies/tec-tec-tec.webp",
+    image: "/images/case-studies/category-electronics.webp",
     headline:
       "Putting three electronics gadgets in the top 3 best sellers and past $300K a month",
     summary:
@@ -87,7 +87,7 @@ export const caseStudies: EnrichedCaseStudy[] = [
     client: "PROHEALTH",
     category: "Health & Supplements",
     marketplace: "Amazon UK",
-    image: "/images/case-studies/prohealth.webp",
+    image: "/images/case-studies/category-health-supplements.webp",
     headline:
       "Lifting click-through rate 157% and conversion 71% with a rebuilt creative stack",
     summary:
@@ -122,7 +122,7 @@ export const caseStudies: EnrichedCaseStudy[] = [
     client: "OWKAR",
     category: "Home & Kitchen",
     marketplace: "Amazon US, CA & EU",
-    image: "/images/case-studies/owkar.webp",
+    image: "/images/case-studies/category-home-kitchen.webp",
     headline: "Expanding into 5 new marketplaces while cutting ACoS from 66% to 27%",
     summary:
       "A brand wanted to grow beyond its core marketplace without letting ad costs eat the margin, and without building an internal operations team to do it.",
@@ -162,7 +162,7 @@ export const caseStudies: EnrichedCaseStudy[] = [
     category: "Pet Supplies",
     marketplace: "Amazon & TikTok Shop",
     timeframe: "First 90 Days",
-    image: "/images/storefronts/bravo-pets.jpg",
+    image: "/images/case-studies/category-pet-supplies.webp",
     headline: "Taking a new pet wellness SKU from zero reviews to page one in 90 days",
     summary:
       "Launching into a crowded pet supplement category required tight coordination across compliance, early reviews, and keyword-focused launch ads.",

@@ -274,7 +274,7 @@ export const marketplacePpcPageData = {
           "Monthly performance report",
         ],
         ctaLabel: "Get Started →",
-        ctaHref: "/contact?plan=ppc-starter",
+        ctaHref: "https://go.rankcanyon.com/ppc-management-starter",
         featured: false,
       },
       {
@@ -291,7 +291,7 @@ export const marketplacePpcPageData = {
           "Weekly updates + monthly strategy call",
         ],
         ctaLabel: "Get Started →",
-        ctaHref: "/contact?plan=ppc-growth",
+        ctaHref: "https://go.rankcanyon.com/ppc-management-growth",
         featured: true,
       },
       {
@@ -308,8 +308,8 @@ export const marketplacePpcPageData = {
           "Dedicated PPC strategist",
           "Weekly reports + monthly business review",
         ],
-        ctaLabel: "Talk to Our Team →",
-        ctaHref: "/contact?plan=ppc-scale",
+        ctaLabel: "Get Started →",
+        ctaHref: "https://go.rankcanyon.com/ppc-management-scale",
         featured: false,
       },
     ],

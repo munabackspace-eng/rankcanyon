@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
+import Script from "next/script";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { JsonLd } from "@/components/shared/JsonLd";
@@ -99,6 +100,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Footer />
         </MotionProvider>
         <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
+        {/* LeadConnector chat widget — loaded during idle time so it never slows first paint */}
+        <Script
+          id="leadconnector-chat-widget"
+          src="https://widgets.leadconnectorhq.com/loader.js"
+          data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js"
+          data-widget-id="6b138af8402bee3d25ca0fb8"
+          strategy="lazyOnload"
+        />
       </body>
     </html>
   );
