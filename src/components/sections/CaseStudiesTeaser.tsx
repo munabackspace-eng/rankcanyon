@@ -61,7 +61,7 @@ const featuredSlides: FeaturedCaseSlide[] = [
     productWidth: 2000,
     productHeight: 2000,
     productAlt: "OWKAR marketplace growth product showcase",
-    productClassName: "w-[15rem] -rotate-[70deg] xl:w-[16.5rem]",
+    productClassName: "w-[15rem] translate-x-6 translate-y-16 -rotate-[70deg] xl:w-[16.5rem]",
     mobileProductClassName: "w-[9.5rem] -rotate-[70deg] sm:w-[10.5rem]",
   },
   {
@@ -89,7 +89,7 @@ const featuredSlides: FeaturedCaseSlide[] = [
     productWidth: 2000,
     productHeight: 2000,
     productAlt: "Spring Step marketplace growth product showcase",
-    productClassName: "w-[15rem] -rotate-[8deg] xl:w-[16.5rem]",
+    productClassName: "w-[15rem] translate-x-10 translate-y-12 -rotate-[8deg] xl:w-[16.5rem]",
     mobileProductClassName: "w-[9.5rem] -rotate-[8deg] sm:w-[10.5rem]",
   },
   {
