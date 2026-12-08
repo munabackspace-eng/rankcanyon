@@ -58,8 +58,8 @@ const featuredSlides: FeaturedCaseSlide[] = [
     fullQuote:
       "“RankCanyon helped us restructure our advertising campaigns and improve our product visibility. By focusing on relevant search terms and optimizing our campaigns, we’ve been able to grow sales while making our advertising more efficient.”",
     productImage: "/images/case-studies/owkar.webp",
-    productWidth: 2000,
-    productHeight: 2000,
+    productWidth: 1000,
+    productHeight: 1000,
     productAlt: "OWKAR marketplace growth product showcase",
     productClassName: "w-[15rem] translate-x-6 translate-y-16 -rotate-[70deg] xl:w-[16.5rem]",
     mobileProductClassName: "w-[9.5rem] -rotate-[70deg] sm:w-[10.5rem]",
@@ -86,8 +86,8 @@ const featuredSlides: FeaturedCaseSlide[] = [
     fullQuote:
       "“Working with RankCanyon has been a valuable experience for our brand. Their team is proactive, data-driven, and focused on what truly matters to our business. We appreciate their consistent support, clear communication, and commitment.”",
     productImage: "/images/case-studies/spring-step.webp",
-    productWidth: 2000,
-    productHeight: 2000,
+    productWidth: 1000,
+    productHeight: 1000,
     productAlt: "Spring Step marketplace growth product showcase",
     productClassName: "w-[15rem] translate-x-10 translate-y-12 -rotate-[8deg] xl:w-[16.5rem]",
     mobileProductClassName: "w-[9.5rem] -rotate-[8deg] sm:w-[10.5rem]",
@@ -114,8 +114,8 @@ const featuredSlides: FeaturedCaseSlide[] = [
     fullQuote:
       "“RankCanyon helped us improve the way our products are presented to customers. Their content optimization strategy made our listings more engaging and relevant, helping us improve click-through and conversion rates. Their attention to detail has made a meaningful difference to our brand’s growth.”",
     productImage: "/images/case-studies/prohealth.webp",
-    productWidth: 2000,
-    productHeight: 2000,
+    productWidth: 1000,
+    productHeight: 1000,
     productAlt: "ProHealth health product showcase",
     productClassName: "w-[15rem] -rotate-[4deg] xl:w-[16.5rem]",
     mobileProductClassName: "w-[9.5rem] -rotate-[4deg] sm:w-[10.5rem]",
@@ -140,8 +140,8 @@ const featuredSlides: FeaturedCaseSlide[] = [
     fullQuote:
       "“RankCanyon has helped us strengthen our product visibility, improve performance, and position three of our products among the top best sellers in their categories. These products now generate over $300K in monthly revenue, while our other products continue to maintain strong conversion rates.”",
     productImage: "/images/case-studies/tec-tec-tec.webp",
-    productWidth: 2000,
-    productHeight: 2000,
+    productWidth: 1000,
+    productHeight: 1000,
     productAlt: "Tec Tec Tec top-selling product showcase",
     productClassName: "w-[15rem] -rotate-[6deg] xl:w-[16.5rem]",
     mobileProductClassName: "w-[9.5rem] -rotate-[6deg] sm:w-[10.5rem]",

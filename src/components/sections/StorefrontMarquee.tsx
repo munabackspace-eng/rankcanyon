@@ -13,11 +13,11 @@ type StorefrontProject = {
 
 const storefrontProjects: StorefrontProject[] = [
   {
-    brand: "Bravo Pets",
+    brand: "PAWSGUARD",
     image: "/images/storefronts/bravo-pets.jpg",
     width: 768,
     height: 1290,
-    alt: "Bravo Pets custom Amazon Brand Storefront design",
+    alt: "PAWSGUARD custom Amazon Brand Storefront design",
     scrollDurationClass: "group-hover:duration-[3800ms]",
   },
   {

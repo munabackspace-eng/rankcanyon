@@ -158,7 +158,7 @@ export const caseStudies: EnrichedCaseStudy[] = [
   },
   {
     slug: "pet-supplement-90-day-launch",
-    client: "Bravo Pets",
+    client: "PAWSGUARD",
     category: "Pet Supplies",
     marketplace: "Amazon & TikTok Shop",
     timeframe: "First 90 Days",

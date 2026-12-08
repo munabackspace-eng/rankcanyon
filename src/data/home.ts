@@ -70,7 +70,7 @@ export const trustedBrands: string[] = [
   "Ironwood",
   "Kindred Kitchen",
   "Solace Sleep",
-  "Bravo Pets",
+  "PAWSGUARD",
   "Atlas Outdoor",
   "Glow Theory",
   "Fieldcraft",

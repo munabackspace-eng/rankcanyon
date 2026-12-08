@@ -79,143 +79,146 @@ export default function CaseStudiesPage() {
           <ul className="space-y-12 sm:space-y-16">
             {caseStudies.map((study, idx) => {
               const isDarkVisual = idx % 2 === 1;
-              return (
-                <li key={study.slug} id={study.slug} className="scroll-mt-28">
-                  <Reveal>
-                    <article className="grid overflow-hidden rounded-3xl border border-navy-950/12 bg-background shadow-[0_22px_55px_-20px_rgba(18,41,64,0.14)] lg:grid-cols-12">
-                      {/* Left Visual & Hero KPI Column */}
-                      <div
+              const card = (
+                <article className="grid overflow-hidden rounded-3xl border border-navy-950/12 bg-background shadow-[0_22px_55px_-20px_rgba(18,41,64,0.14)] lg:grid-cols-12">
+                  {/* Left Visual & Hero KPI Column */}
+                  <div
+                    className={cn(
+                      "flex flex-col justify-between p-7 sm:p-9 lg:col-span-5",
+                      isDarkVisual
+                        ? "bg-[#232020] text-white"
+                        : "border-b border-navy-950/10 bg-ice text-navy-950 lg:border-r lg:border-b-0",
+                    )}
+                  >
+                    <div>
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span
+                          className={cn(
+                            "rounded-full px-3.5 py-1 font-display text-xs font-extrabold",
+                            isDarkVisual
+                              ? "bg-white/12 text-brand-400"
+                              : "bg-background text-brand-700",
+                          )}
+                        >
+                          {study.category}
+                        </span>
+                        <span
+                          className={cn(
+                            "font-display text-xs font-bold",
+                            isDarkVisual ? "text-white/70" : "text-navy-600",
+                          )}
+                        >
+                          {study.timeframe
+                            ? `${study.marketplace} · ${study.timeframe}`
+                            : study.marketplace}
+                        </span>
+                      </div>
+
+                      <p
                         className={cn(
-                          "flex flex-col justify-between p-7 sm:p-9 lg:col-span-5",
-                          isDarkVisual
-                            ? "bg-[#232020] text-white"
-                            : "border-b border-navy-950/10 bg-ice text-navy-950 lg:border-r lg:border-b-0",
+                          "mt-6 font-display text-sm font-extrabold tracking-wide uppercase",
+                          isDarkVisual ? "text-white/75" : "text-navy-600",
                         )}
                       >
-                        <div>
-                          <div className="flex flex-wrap items-center justify-between gap-2">
-                            <span
-                              className={cn(
-                                "rounded-full px-3.5 py-1 font-display text-xs font-extrabold",
-                                isDarkVisual
-                                  ? "bg-white/12 text-brand-400"
-                                  : "bg-background text-brand-700",
-                              )}
-                            >
-                              {study.category}
-                            </span>
-                            <span
-                              className={cn(
-                                "font-display text-xs font-bold",
-                                isDarkVisual ? "text-white/70" : "text-navy-600",
-                              )}
-                            >
-                              {study.timeframe
-                                ? `${study.marketplace} · ${study.timeframe}`
-                                : study.marketplace}
-                            </span>
-                          </div>
-
-                          <p
-                            className={cn(
-                              "mt-6 font-display text-sm font-extrabold tracking-wide uppercase",
-                              isDarkVisual ? "text-white/75" : "text-navy-600",
-                            )}
-                          >
-                            {study.client}
-                          </p>
-                          <p
-                            className={cn(
-                              "mt-1 font-display text-5xl leading-none font-extrabold tracking-tight sm:text-6xl",
-                              isDarkVisual ? "text-brand-400" : "text-navy-950",
-                            )}
-                          >
-                            {study.highlight.value}
-                          </p>
-                          <p
-                            className={cn(
-                              "mt-2 text-sm font-semibold",
-                              isDarkVisual ? "text-white/85" : "text-navy-700",
-                            )}
-                          >
-                            {study.highlight.label}
-                          </p>
-                        </div>
-
-                        {study.image && (
-                          <div className="relative mt-7 aspect-[3/2] w-full">
-                            <Image
-                              src={study.image}
-                              alt={`${study.client} ${study.category} results dashboard`}
-                              fill
-                              sizes="(min-width: 1024px) 420px, 90vw"
-                              className="object-contain"
-                            />
-                          </div>
+                        {study.client}
+                      </p>
+                      <p
+                        className={cn(
+                          "mt-1 font-display text-5xl leading-none font-extrabold tracking-tight sm:text-6xl",
+                          isDarkVisual ? "text-brand-400" : "text-navy-950",
                         )}
-                      </div>
+                      >
+                        {study.highlight.value}
+                      </p>
+                      <p
+                        className={cn(
+                          "mt-2 text-sm font-semibold",
+                          isDarkVisual ? "text-white/85" : "text-navy-700",
+                        )}
+                      >
+                        {study.highlight.label}
+                      </p>
+                    </div>
 
-                      {/* Right Breakdown Column */}
-                      <div className="flex flex-col justify-between p-7 sm:p-10 lg:col-span-7 lg:p-11">
+                    {study.image && (
+                      <div className="relative mt-7 aspect-[3/2] w-full">
+                        <Image
+                          src={study.image}
+                          alt={`${study.client} ${study.category} results dashboard`}
+                          fill
+                          preload={idx === 0}
+                          sizes="(min-width: 1024px) 460px, 90vw"
+                          className="object-contain"
+                        />
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Right Breakdown Column */}
+                  <div className="flex flex-col justify-between p-7 sm:p-10 lg:col-span-7 lg:p-11">
+                    <div>
+                      <h2 className="text-2xl leading-snug font-extrabold text-navy-950 sm:text-3xl">
+                        {study.headline}
+                      </h2>
+                      <p className="mt-3 text-base leading-relaxed text-muted sm:text-lg">
+                        {study.summary}
+                      </p>
+
+                      <div className="mt-7 grid gap-6 border-t border-navy-950/10 pt-7 sm:grid-cols-2">
                         <div>
-                          <h2 className="text-2xl leading-snug font-extrabold text-navy-950 sm:text-3xl">
-                            {study.headline}
-                          </h2>
-                          <p className="mt-3 text-base leading-relaxed text-muted sm:text-lg">
-                            {study.summary}
+                          <h3 className="font-display text-sm font-extrabold text-navy-950">
+                            Where They Were Stuck
+                          </h3>
+                          <p className="mt-2 text-sm leading-relaxed text-muted">
+                            {study.challenge}
                           </p>
-
-                          <div className="mt-7 grid gap-6 border-t border-navy-950/10 pt-7 sm:grid-cols-2">
-                            <div>
-                              <h3 className="font-display text-sm font-extrabold text-navy-950">
-                                Where They Were Stuck
-                              </h3>
-                              <p className="mt-2 text-sm leading-relaxed text-muted">
-                                {study.challenge}
-                              </p>
-                            </div>
-                            <div>
-                              <h3 className="font-display text-sm font-extrabold text-brand-600">
-                                What We Changed
-                              </h3>
-                              <p className="mt-2 text-sm leading-relaxed text-navy-800/90">
-                                {study.solution}
-                              </p>
-                            </div>
-                          </div>
-
-                          {/* Linked Services Used */}
-                          <ul className="mt-6 flex flex-wrap gap-2">
-                            {study.serviceLinks.map((svc) => (
-                              <li key={svc.href}>
-                                <Link
-                                  href={svc.href}
-                                  className="inline-flex items-center gap-1 rounded-full border border-navy-950/12 bg-surface px-3.5 py-1.5 font-display text-xs font-bold text-navy-900 transition-colors hover:border-brand-500 hover:bg-ice hover:text-brand-700"
-                                >
-                                  {svc.label}
-                                  <ArrowUpRight aria-hidden="true" className="size-3.5" />
-                                </Link>
-                              </li>
-                            ))}
-                          </ul>
                         </div>
-
-                        {/* 3-Column Outcome Bar */}
-                        <dl className="mt-8 grid grid-cols-3 divide-x divide-navy-950/10 rounded-2xl bg-ice/75 px-3 py-4 text-center sm:px-5 sm:py-5">
-                          {study.metrics.map((metric) => (
-                            <div key={metric.label} className="px-2">
-                              <dt className="order-2 mt-1 text-xs font-semibold text-navy-700 sm:text-[13px]">
-                                {metric.label}
-                              </dt>
-                              <dd className="order-1 font-display text-2xl leading-none font-extrabold text-navy-950 sm:text-3xl">
-                                {metric.value}
-                              </dd>
-                            </div>
-                          ))}
-                        </dl>
+                        <div>
+                          <h3 className="font-display text-sm font-extrabold text-brand-600">
+                            What We Changed
+                          </h3>
+                          <p className="mt-2 text-sm leading-relaxed text-navy-800/90">
+                            {study.solution}
+                          </p>
+                        </div>
                       </div>
-                    </article>
-                  </Reveal>
+
+                      {/* Linked Services Used */}
+                      <ul className="mt-6 flex flex-wrap gap-2">
+                        {study.serviceLinks.map((svc) => (
+                          <li key={svc.href}>
+                            <Link
+                              href={svc.href}
+                              className="inline-flex items-center gap-1 rounded-full border border-navy-950/12 bg-surface px-3.5 py-1.5 font-display text-xs font-bold text-navy-900 transition-colors hover:border-brand-500 hover:bg-ice hover:text-brand-700"
+                            >
+                              {svc.label}
+                              <ArrowUpRight aria-hidden="true" className="size-3.5" />
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    {/* 3-Column Outcome Bar */}
+                    <dl className="mt-8 grid grid-cols-3 divide-x divide-navy-950/10 rounded-2xl bg-ice/75 px-3 py-4 text-center sm:px-5 sm:py-5">
+                      {study.metrics.map((metric) => (
+                        <div key={metric.label} className="px-2">
+                          <dt className="order-2 mt-1 text-xs font-semibold text-navy-700 sm:text-[13px]">
+                            {metric.label}
+                          </dt>
+                          <dd className="order-1 font-display text-2xl leading-none font-extrabold text-navy-950 sm:text-3xl">
+                            {metric.value}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                </article>
+              );
+
+              return (
+                <li key={study.slug} id={study.slug} className="scroll-mt-28">
+                  {idx === 0 ? card : <Reveal>{card}</Reveal>}
                 </li>
               );
             })}

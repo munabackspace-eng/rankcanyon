@@ -30,7 +30,7 @@ export const aplusBrandStorePageData = {
     titleLead: "Clients We Have",
     titleAccent: "Worked With",
     brands: [
-      "Bravo Pets",
+      "PAWSGUARD",
       "Northpeak",
       "OWKAR",
       "Solace Sleep",
