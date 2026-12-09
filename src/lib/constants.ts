@@ -35,12 +35,11 @@ export const CONTACT = {
 } as const;
 
 export const SOCIAL = {
-  linkedin: "https://www.linkedin.com/company/rankcanyon",
   x: "https://x.com/rankcanyon",
-  youtube: "https://www.youtube.com/@rankcanyon",
-  instagram: "https://www.instagram.com/rankcanyon",
+  instagram: "https://www.instagram.com/rankcanyon/",
+  linkedin: "https://www.linkedin.com/company/rankcanyon/",
   facebook: "https://www.facebook.com/rankcanyon",
-  tiktok: "https://www.tiktok.com/@rankcanyon",
+  youtube: "https://www.youtube.com/@rankcanyon",
 } as const;
 
 export const PRIMARY_CTA = {

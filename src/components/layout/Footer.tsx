@@ -2,9 +2,9 @@ import Link from "next/link";
 import { Container } from "@/components/layout/Container";
 import { Logo } from "@/components/shared/Logo";
 import {
+  FacebookIcon,
   InstagramIcon,
   LinkedInIcon,
-  TikTokIcon,
   XIcon,
   YouTubeIcon,
 } from "@/components/shared/SocialIcons";
@@ -13,10 +13,10 @@ import { SITE, SOCIAL } from "@/lib/constants";
 
 const socials = [
   { label: "X (Twitter)", href: SOCIAL.x, icon: XIcon },
-  { label: "LinkedIn", href: SOCIAL.linkedin, icon: LinkedInIcon },
   { label: "Instagram", href: SOCIAL.instagram, icon: InstagramIcon },
+  { label: "LinkedIn", href: SOCIAL.linkedin, icon: LinkedInIcon },
+  { label: "Facebook", href: SOCIAL.facebook, icon: FacebookIcon },
   { label: "YouTube", href: SOCIAL.youtube, icon: YouTubeIcon },
-  { label: "TikTok", href: SOCIAL.tiktok, icon: TikTokIcon },
 ];
 
 export function Footer() {
