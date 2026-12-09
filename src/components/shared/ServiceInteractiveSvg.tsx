@@ -11,6 +11,26 @@ const SERVICE_IMAGES: Record<string, { src: string; alt: string }> = {
     src: "/images/services/marketplace-account-management.webp",
     alt: "Marketplace Account Management across Amazon, Walmart, Shopify and TikTok",
   },
+  "marketplace-ppc-advertising-management": {
+    src: "/images/services/marketplace-ppc-advertising-management.webp",
+    alt: "Marketplace PPC & Advertising Management ROAS and TACoS performance",
+  },
+  "organic-ranking-sales-growth": {
+    src: "/images/services/organic-ranking-sales-growth.webp",
+    alt: "Organic Ranking & Sales Growth search visibility and keyword indexing",
+  },
+  "product-launch-growth": {
+    src: "/images/services/product-launch-growth.webp",
+    alt: "Product Launch & Growth 90-day roadmap from idea to steady sales",
+  },
+  "product-photography-video-ugc-production": {
+    src: "/images/services/product-photography-video-ugc-production.webp",
+    alt: "Product Photography, Video & UGC Production conversion creative stack",
+  },
+  "a-plus-content-brand-store": {
+    src: "/images/services/a-plus-content-brand-store.webp",
+    alt: "A+ Content & Brand Store Design modules and multi-page storefronts",
+  },
 };
 
 export function ServiceInteractiveSvg({ slug }: ServiceVisualProps) {
