@@ -31,11 +31,11 @@ export const marketplacePpcPageData = {
 
   whatItMeansSection: {
     eyebrow: "WHAT IT MEANS",
-    titleLead: "What Is PPC Advertising and",
-    titleAccent: "Campaign Management?",
+    titleLead: "You Don’t Need More Spend.",
+    titleAccent: "You Need Better Decisions.",
     paragraphs: [
-      "PPC, or pay-per-click advertising, means you pay only when a shopper clicks your ad. On marketplaces, that includes Amazon Sponsored Products, Sponsored Brands and Sponsored Display, Walmart Connect, eBay Promoted Listings, Etsy Ads and TikTok Shop Ads. PPC puts your product in front of shoppers at the moment they're searching to buy.",
-      "Campaign management is the ongoing work that turns that spend into profit. It covers keyword research, campaign structure, bids, negative keywords, budget shifts and weekly performance reviews. Without it, ad costs rise quietly while sales stay flat.",
+      "Raising budgets is the easiest lever in PPC, and usually the most expensive. Most stalled accounts don’t have a budget problem. They have a structure, targeting or listing problem that more spend only makes bigger.",
+      "We start with the decisions behind your spend: which products deserve to be pushed, which keywords actually convert, and where organic rank can take over from paid. Then we scale what’s proven.",
     ],
   },
 
