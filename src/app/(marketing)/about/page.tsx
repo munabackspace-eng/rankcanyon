@@ -30,7 +30,7 @@ export default function AboutPage() {
         <Container>
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-7">
-              <h1 className="text-4xl leading-[1.08] font-extrabold tracking-[-0.03em] text-pretty text-navy-950 sm:text-5xl lg:text-[3.5rem] xl:text-[3.9rem]">
+              <h1 className="text-4xl sm:text-5xl lg:text-[65px] leading-[1.08] font-extrabold tracking-[-0.03em] text-pretty text-navy-950">
                 A Marketplace Agency Built Around{" "}
                 <span className="text-brand-500">Your Bottom Line</span>
               </h1>
@@ -131,7 +131,7 @@ export default function AboutPage() {
               <div className="lg:col-span-5">
                 <h2
                   id="story-heading"
-                  className="text-3xl leading-[1.1] font-extrabold tracking-tight text-wrap text-navy-950 sm:text-4xl lg:text-[2.8rem]"
+                  className="text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.1] font-extrabold tracking-tight text-wrap text-navy-950"
                 >
                   Why We Built <span className="text-brand-500">Rank</span>Canyon
                 </h2>
@@ -175,7 +175,7 @@ export default function AboutPage() {
             <div className="mx-auto max-w-4xl text-center">
               <h2
                 id="standards-heading"
-                className="text-3xl leading-[1.08] font-extrabold tracking-tight text-wrap text-white sm:text-5xl lg:text-[3.25rem]"
+                className="text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.08] font-extrabold tracking-tight text-wrap text-white"
               >
                 How We Operate on{" "}
                 <span className="text-brand-400">Every Account</span>
@@ -228,7 +228,7 @@ export default function AboutPage() {
             <div className="max-w-4xl">
               <h2
                 id="practices-heading"
-                className="text-3xl leading-[1.1] font-extrabold tracking-tight text-wrap text-navy-950 sm:text-5xl lg:text-[3.25rem]"
+                className="text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.1] font-extrabold tracking-tight text-wrap text-navy-950"
               >
                 Six Specialist Teams{" "}
                 <span className="text-brand-500">Under One Roof</span>
@@ -263,7 +263,7 @@ export default function AboutPage() {
             <div className="mx-auto max-w-3xl text-center">
               <h2
                 id="team-heading"
-                className="text-3xl leading-[1.1] font-extrabold tracking-tight text-wrap text-navy-950 sm:text-5xl lg:text-[3.25rem]"
+                className="text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.1] font-extrabold tracking-tight text-wrap text-navy-950"
               >
                 Senior Leads{" "}
                 <span className="text-brand-500">Behind Your Account</span>
@@ -309,7 +309,7 @@ export default function AboutPage() {
             <div className="mt-16 overflow-hidden rounded-3xl border border-white/10 bg-black px-6 py-10 text-white shadow-[0_24px_60px_-18px_rgba(18,41,64,0.28)] sm:mt-22 sm:rounded-[2rem] sm:px-10 sm:py-12 lg:px-14 lg:py-14">
               <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center lg:gap-12">
                 <div className="max-w-2xl">
-                  <h2 className="text-2xl leading-[1.12] font-extrabold tracking-tight text-wrap text-white sm:text-4xl lg:text-[2.5rem]">
+                  <h2 className="text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.12] font-extrabold tracking-tight text-wrap text-white">
                     Want an Honest Read on{" "}
                     <span className="text-brand-400">Your Marketplace Account?</span>
                   </h2>

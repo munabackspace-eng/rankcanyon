@@ -97,7 +97,7 @@ export default function CareersPage() {
       <section className="relative isolate overflow-x-clip bg-ice pt-[calc(var(--header-height)+2.5rem)] pb-16 sm:pt-[calc(var(--header-height)+3.25rem)] sm:pb-20">
         <Container>
           <div className="max-w-4xl">
-            <h1 className="text-4xl leading-[1.08] font-extrabold tracking-[-0.03em] text-pretty text-navy-950 sm:text-5xl lg:text-[3.6rem]">
+            <h1 className="text-4xl sm:text-5xl lg:text-[65px] leading-[1.08] font-extrabold tracking-[-0.03em] text-pretty text-navy-950">
               Do Careful Work With{" "}
               <span className="text-brand-500">Experienced Operators</span>
             </h1>
@@ -122,7 +122,7 @@ export default function CareersPage() {
               <div>
                 <h2
                   id="careers-culture-heading"
-                  className="text-3xl leading-[1.1] font-extrabold tracking-tight text-navy-950 sm:text-4xl lg:text-[2.75rem]"
+                  className="text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.1] font-extrabold tracking-tight text-navy-950"
                 >
                   What Working at{" "}
                   <span className="text-brand-500">Rank</span>Canyon Looks Like
@@ -171,7 +171,7 @@ export default function CareersPage() {
             <div className="max-w-3xl">
               <h2
                 id="open-roles-heading"
-                className="text-3xl leading-[1.08] font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.25rem]"
+                className="text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.08] font-extrabold tracking-tight text-white"
               >
                 Open <span className="text-brand-400">Positions</span>
               </h2>

@@ -38,7 +38,7 @@ export function FinalCta({
                 <div className="lg:col-span-7">
                   <h2
                     id="cta-heading"
-                    className="text-3xl leading-[1.08] font-extrabold text-white sm:text-4xl lg:text-5xl xl:text-[3.5rem]"
+                    className="text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.08] font-extrabold text-white"
                   >
                     {isDefaultTitle ? (
                       <>

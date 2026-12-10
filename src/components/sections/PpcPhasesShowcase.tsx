@@ -27,6 +27,8 @@ type PpcPhase = {
   description: string;
   image: string;
   alt: string;
+  /** True when the artwork already includes its own marketplace search bar and phase pill. */
+  hasEmbeddedChrome?: boolean;
   searchBarQuery: string;
   signalLabel: string;
   signalValue: string;
@@ -45,8 +47,9 @@ const ppcPhases: PpcPhase[] = [
     title: "Launch & Build Visibility",
     description:
       "Establish your product's presence with strategic keyword targeting, Sponsored Products campaigns, competitor research, and launch-focused advertising. Build initial visibility and generate relevant traffic.",
-    image: "/images/ppc-phases/launch.jpg",
-    alt: "Wellness brand founder beside hero supplement product during Amazon PPC launch phase",
+    image: "/images/ppc-phases/phase-1.webp",
+    alt: "Amazon PPC launch phase strategic keyword targeting and Sponsored Products dashboard",
+    hasEmbeddedChrome: true,
     searchBarQuery: "strategic launch keywords & sponsored products",
     signalLabel: "Velocity score",
     signalValue: "7.8 | Strong",
@@ -67,8 +70,9 @@ const ppcPhases: PpcPhase[] = [
     title: "Accelerate Sales & Rankings",
     description:
       "Expand keyword coverage, optimize bidding strategies, and scale high-performing campaigns. Increase product visibility, attract more shoppers, and build consistent sales momentum.",
-    image: "/images/ppc-phases/scale.jpg",
-    alt: "Athletic campaign model holding insulated drinkware during Amazon PPC growth phase",
+    image: "/images/ppc-phases/phase-2.webp",
+    alt: "Amazon PPC growth phase keyword expansion and bid scaling dashboard",
+    hasEmbeddedChrome: true,
     searchBarQuery: "keyword expansion & high-converting bid scaling",
     signalLabel: "Category rank",
     signalValue: "Top 5 BSR",
@@ -89,8 +93,9 @@ const ppcPhases: PpcPhase[] = [
     title: "Improve Efficiency & Profitability",
     description:
       "Refine targeting, reduce wasted ad spend, and optimize campaign performance across placements and match types. Improve ROAS, control ACoS, and maximize advertising efficiency.",
-    image: "/images/ppc-phases/optimize.jpg",
-    alt: "Frosted clinical serum bottle studio product showcase during Amazon PPC optimization phase",
+    image: "/images/ppc-phases/phase-3.webp",
+    alt: "Amazon PPC placement and bid adjustment optimization dashboard for Phase 03 Optimize",
+    hasEmbeddedChrome: true,
     searchBarQuery: "placement & match-type efficiency optimization",
     signalLabel: "Profit efficiency",
     signalValue: "9.4 | Optimal",
@@ -111,8 +116,9 @@ const ppcPhases: PpcPhase[] = [
     title: "Protect Market Share & Scale Further",
     description:
       "Defend branded keywords, strengthen product targeting, and expand full-funnel advertising through Sponsored Brands, Sponsored Display, and Amazon DSP. Protect your market position while unlocking new growth opportunities.",
-    image: "/images/ppc-phases/defend.jpg",
-    alt: "Multi-product flagship canister lineup representing category leadership and brand defense",
+    image: "/images/ppc-phases/phase-4.webp",
+    alt: "Amazon PPC defend and dominate phase branded defense and DSP dashboard",
+    hasEmbeddedChrome: true,
     searchBarQuery: "branded defense, sponsored display & amazon dsp",
     signalLabel: "Brand share",
     signalValue: "94% Defended",
@@ -466,10 +472,15 @@ function PhaseVisualStage({
 
   return (
     <div className="relative pb-10 sm:pb-14 lg:pr-5 lg:pb-12 xl:pb-14">
-      {/* Main rounded visual frame — clean neutral shadow, zero blue border */}
-      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[1.5rem] bg-navy-950 shadow-[0_24px_56px_-16px_rgba(35,32,32,0.24)] sm:rounded-[1.75rem] lg:aspect-auto lg:h-[min(25.8rem,44dvh)]">
-        {/* Top marketplace search header bar */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-center gap-3 bg-gradient-to-b from-navy-950/75 via-navy-950/35 to-transparent px-4 pt-3.5 pb-6 sm:gap-4 sm:px-6 sm:pt-4">
+      {/* Main rounded visual frame — matches image aspect ratio with no extra backdrop */}
+      <div className="relative aspect-[3027/1579] w-full overflow-hidden rounded-[1.5rem] shadow-[0_24px_56px_-16px_rgba(35,32,32,0.24)] sm:rounded-[1.75rem]">
+        {/* Top marketplace search header bar (hidden when phase artwork embeds its own) */}
+        <div
+          className={cn(
+            "pointer-events-none absolute inset-x-0 top-0 z-20 flex items-center gap-3 bg-gradient-to-b from-navy-950/75 via-navy-950/35 to-transparent px-4 pt-3.5 pb-6 transition-opacity duration-300 sm:gap-4 sm:px-6 sm:pt-4",
+            activePhase.hasEmbeddedChrome ? "opacity-0" : "opacity-100",
+          )}
+        >
           {/* Marketplace wordmark + cyan smile curve */}
           <div className="shrink-0 select-none">
             <span className="block font-display text-sm leading-none font-extrabold tracking-tight text-white sm:text-base">
@@ -516,8 +527,9 @@ function PhaseVisualStage({
               key={phase.id}
               src={phase.image}
               alt={phase.alt}
-              width={1376}
-              height={768}
+              width={phase.hasEmbeddedChrome ? 3027 : 1376}
+              height={phase.hasEmbeddedChrome ? 1579 : 768}
+              unoptimized={Boolean(phase.hasEmbeddedChrome)}
               sizes="(min-width: 1024px) 56vw, 94vw"
               className={cn(
                 "absolute inset-0 size-full object-cover transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[opacity,transform]",
@@ -527,8 +539,13 @@ function PhaseVisualStage({
           );
         })}
 
-        {/* Active phase pill in bottom-left of image frame */}
-        <div className="pointer-events-none absolute bottom-3.5 left-3.5 z-20 sm:bottom-5 sm:left-5">
+        {/* Active phase pill in bottom-left of image frame (hidden when embedded in artwork) */}
+        <div
+          className={cn(
+            "pointer-events-none absolute bottom-3.5 left-3.5 z-20 transition-opacity duration-300 sm:bottom-5 sm:left-5",
+            activePhase.hasEmbeddedChrome ? "opacity-0" : "opacity-100",
+          )}
+        >
           <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-navy-950/80 px-3.5 py-1.5 font-display text-[11px] font-extrabold tracking-wide text-white backdrop-blur-md">
             <span className="size-2 rounded-full bg-brand-500" />
             {activePhase.phaseBadge}
@@ -627,7 +644,7 @@ export function PpcPhasesShowcase() {
           <div className="max-w-5xl">
             <h2
               id="ppc-phases-heading"
-              className="text-3xl leading-[1.08] font-extrabold tracking-tight text-navy-950 sm:text-5xl lg:text-[2.65rem] xl:text-[3.35rem] 2xl:text-[3.6rem]"
+              className="text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.08] font-extrabold tracking-tight text-navy-950 2xl:text-[3.6rem]"
             >
               Turn Your Amazon Advertising into a{" "}
               <span className="text-brand-500">Profitable Growth</span>

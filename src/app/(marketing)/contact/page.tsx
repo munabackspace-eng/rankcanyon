@@ -62,7 +62,7 @@ export default function ContactPage() {
         <Container>
           <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12 xl:gap-16">
             <div className="lg:col-span-5">
-              <h1 className="text-4xl leading-[1.08] font-extrabold tracking-[-0.03em] text-pretty text-navy-950 sm:text-5xl lg:text-[3.2rem]">
+              <h1 className="text-4xl sm:text-5xl lg:text-[65px] leading-[1.08] font-extrabold tracking-[-0.03em] text-pretty text-navy-950">
                 Get a Clear, Honest Audit of{" "}
                 <span className="text-brand-500">Your Marketplace Account</span>
               </h1>
@@ -141,7 +141,7 @@ export default function ContactPage() {
           <div className="mx-auto max-w-3xl text-center">
             <h2
               id="book-a-call-heading"
-              className="text-3xl leading-[1.1] font-extrabold tracking-tight text-navy-950 sm:text-4xl lg:text-[2.75rem]"
+              className="text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.1] font-extrabold tracking-tight text-navy-950"
             >
               Prefer to Talk? <span className="text-brand-500">Book a Discovery Call</span>
             </h2>
@@ -167,7 +167,7 @@ export default function ContactPage() {
             <div className="max-w-3xl">
               <h2
                 id="contact-next-heading"
-                className="text-3xl leading-[1.1] font-extrabold tracking-tight text-navy-950 sm:text-4xl lg:text-[2.75rem]"
+                className="text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.1] font-extrabold tracking-tight text-navy-950"
               >
                 What Happens <span className="text-brand-500">After You Submit</span>
               </h2>

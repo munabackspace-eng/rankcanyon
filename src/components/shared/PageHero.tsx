@@ -30,7 +30,7 @@ export function PageHero({
     >
       <Container>
         <div className="max-w-3xl">
-          <h1 className="text-4xl leading-[1.1] font-bold text-navy-950 sm:text-5xl lg:text-6xl">
+          <h1 className="text-4xl sm:text-5xl lg:text-[65px] leading-[1.1] font-bold text-navy-950">
             {title}
           </h1>
           {description && (

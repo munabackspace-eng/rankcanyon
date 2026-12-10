@@ -53,7 +53,7 @@ export function TrustBar({
           <div className="max-w-5xl">
             <h2
               id="trust-heading"
-              className="text-3xl leading-[1.08] font-extrabold tracking-tight text-wrap text-navy-950 sm:text-5xl lg:text-[3.5rem] xl:text-[3.75rem]"
+              className="text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.08] font-extrabold tracking-tight text-wrap text-navy-950"
             >
               We Focus on the Metrics That{" "}
               <span className="text-brand-500">Actually Drive Business Growth</span>

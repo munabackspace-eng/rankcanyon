@@ -27,7 +27,7 @@ export default function BlogPage() {
       <section className="relative isolate overflow-x-clip bg-ice pt-[calc(var(--header-height)+2.5rem)] pb-14 sm:pt-[calc(var(--header-height)+3.25rem)] sm:pb-18">
         <Container>
           <div className="max-w-4xl">
-            <h1 className="text-4xl leading-[1.08] font-extrabold tracking-[-0.03em] text-pretty text-navy-950 sm:text-5xl lg:text-[3.6rem] xl:text-[4rem]">
+            <h1 className="text-4xl sm:text-5xl lg:text-[65px] leading-[1.08] font-extrabold tracking-[-0.03em] text-pretty text-navy-950">
               Field Notes &amp; Research From{" "}
               <span className="text-brand-500">Active Marketplace Accounts</span>
             </h1>
@@ -93,7 +93,7 @@ export default function BlogPage() {
                 <div className="max-w-2xl">
                   <h2
                     id="blog-audit-heading"
-                    className="text-2xl leading-[1.12] font-extrabold tracking-tight text-wrap text-white sm:text-4xl lg:text-[2.45rem]"
+                    className="text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.12] font-extrabold tracking-tight text-wrap text-white"
                   >
                     Want Us to Apply These Playbooks{" "}
                     <span className="text-brand-400">to Your Catalog?</span>

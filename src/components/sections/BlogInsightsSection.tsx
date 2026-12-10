@@ -84,7 +84,7 @@ export function BlogInsightsSection({
         <div className="mx-auto max-w-5xl text-center">
           <h2
             id="blog-insights-heading"
-            className="text-3xl leading-[1.1] font-extrabold tracking-tight text-navy-950 sm:text-5xl lg:text-[3.35rem] xl:text-[3.6rem]"
+            className="text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.1] font-extrabold tracking-tight text-navy-950"
           >
             Insights &amp; Strategies to <br className="hidden md:inline" />
             Grow Your{" "}

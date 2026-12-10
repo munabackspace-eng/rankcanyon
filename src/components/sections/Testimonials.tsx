@@ -29,7 +29,7 @@ export function Testimonials({ testimonials = allTestimonials }: TestimonialsPro
             <div className="max-w-xl lg:col-span-6 lg:max-w-none lg:pr-6 lg:pb-9">
               <h2
                 id="testimonials-heading"
-                className="text-3xl leading-[1.12] font-extrabold tracking-tight text-navy-950 sm:text-4xl lg:text-[2.35rem] xl:text-[2.5rem]"
+                className="text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.12] font-extrabold tracking-tight text-navy-950"
               >
                 E-commerce Leaders Trust{" "}
                 <span className="text-brand-500">Rank</span>Canyon{" "}

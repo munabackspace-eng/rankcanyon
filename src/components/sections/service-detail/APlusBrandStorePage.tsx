@@ -71,7 +71,7 @@ export function APlusBrandStorePage() {
 
         <Container className="grid w-full grid-cols-1 items-center gap-12 py-2 lg:grid-cols-12 lg:gap-12 xl:gap-16">
           <div className="flex min-w-0 flex-col items-center text-center lg:col-span-7 lg:items-start lg:pr-4 lg:text-left">
-            <h1 className="w-full text-4xl leading-[1.08] font-extrabold tracking-[-0.03em] text-pretty text-navy-950 sm:text-5xl lg:text-[3.45rem] xl:text-[3.9rem]">
+            <h1 className="text-4xl sm:text-5xl lg:text-[65px] w-full leading-[1.08] font-extrabold tracking-[-0.03em] text-pretty text-navy-950">
               {data.hero.titleLead}{" "}
               <span className="text-brand-500">{data.hero.titleAccent}</span>
             </h1>
@@ -164,7 +164,7 @@ export function APlusBrandStorePage() {
             <div className="mx-auto max-w-4xl text-center">
               <h2
                 id="why-aplus-heading"
-                className="text-3xl leading-[1.1] font-extrabold tracking-tight text-wrap text-navy-950 sm:text-5xl lg:text-[3.25rem]"
+                className="text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.1] font-extrabold tracking-tight text-wrap text-navy-950"
               >
                 Why <span className="text-brand-500">Rank</span>Canyon for{" "}
                 <span className="text-brand-500">
@@ -225,7 +225,7 @@ export function APlusBrandStorePage() {
             <div className="mx-auto max-w-4xl text-center">
               <h2
                 id="aplus-specialists-heading"
-                className="text-3xl leading-[1.1] font-extrabold tracking-tight text-wrap text-navy-950 sm:text-5xl lg:text-[3.25rem]"
+                className="text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.1] font-extrabold tracking-tight text-wrap text-navy-950"
               >
                 {data.specialistsSection.titleLead}{" "}
                 <span className="text-brand-500">
@@ -274,7 +274,7 @@ export function APlusBrandStorePage() {
             <div className="max-w-4xl">
               <h2
                 id="aplus-creation-process-heading"
-                className="text-3xl leading-[1.1] font-extrabold tracking-tight text-wrap text-navy-950 sm:text-5xl lg:text-[3.25rem]"
+                className="text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.1] font-extrabold tracking-tight text-wrap text-navy-950"
               >
                 {data.creationProcessSection.titleLead}{" "}
                 <span className="text-brand-500">
@@ -342,7 +342,7 @@ export function APlusBrandStorePage() {
             <div className="mx-auto max-w-4xl text-center">
               <h2
                 id="aplus-modules-heading"
-                className="text-3xl leading-[1.08] font-extrabold tracking-tight text-wrap text-white sm:text-5xl lg:text-[3.25rem]"
+                className="text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.08] font-extrabold tracking-tight text-wrap text-white"
               >
                 {data.modulesSection.titleLead}{" "}
                 <span className="text-brand-400">{data.modulesSection.titleAccent}</span>
@@ -398,7 +398,7 @@ export function APlusBrandStorePage() {
             <div className="max-w-4xl">
               <h2
                 id="brand-store-heading"
-                className="text-3xl leading-[1.1] font-extrabold tracking-tight text-wrap text-navy-950 sm:text-5xl lg:text-[3.25rem]"
+                className="text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.1] font-extrabold tracking-tight text-wrap text-navy-950"
               >
                 {data.brandStoreSection.titleLead}{" "}
                 <span className="text-brand-500">
@@ -437,7 +437,7 @@ export function APlusBrandStorePage() {
             <div className="mx-auto max-w-4xl text-center">
               <h2
                 id="basic-vs-premium-heading"
-                className="text-3xl leading-[1.1] font-extrabold tracking-tight text-wrap text-navy-950 sm:text-5xl lg:text-[3.25rem]"
+                className="text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.1] font-extrabold tracking-tight text-wrap text-navy-950"
               >
                 {data.basicVsPremiumSection.titleLead}{" "}
                 <span className="text-brand-500">
@@ -557,7 +557,7 @@ export function APlusBrandStorePage() {
             <div className="mx-auto max-w-4xl text-center">
               <h2
                 id="multi-platform-aplus-heading"
-                className="text-3xl leading-[1.1] font-extrabold tracking-tight text-wrap text-navy-950 sm:text-5xl lg:text-[3.25rem]"
+                className="text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.1] font-extrabold tracking-tight text-wrap text-navy-950"
               >
                 {data.multiPlatformSection.titleLead}{" "}
                 <span className="text-brand-500">
@@ -615,7 +615,7 @@ export function APlusBrandStorePage() {
             <div className="mx-auto max-w-4xl text-center">
               <h2
                 id="aplus-five-step-heading"
-                className="text-3xl leading-[1.1] font-extrabold tracking-tight text-wrap text-navy-950 sm:text-5xl lg:text-[3.25rem]"
+                className="text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.1] font-extrabold tracking-tight text-wrap text-navy-950"
               >
                 {data.fiveStepProcessSection.titleLead}{" "}
                 <span className="text-brand-500">
@@ -687,7 +687,7 @@ export function APlusBrandStorePage() {
             <div className="mx-auto max-w-4xl text-center">
               <h2
                 id="aplus-pricing-heading"
-                className="text-3xl leading-[1.1] font-extrabold tracking-tight text-wrap text-navy-950 sm:text-5xl lg:text-[3.25rem]"
+                className="text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.1] font-extrabold tracking-tight text-wrap text-navy-950"
               >
                 {data.pricingSection.titleLead}{" "}
                 <span className="text-brand-500">{data.pricingSection.titleAccent}</span>

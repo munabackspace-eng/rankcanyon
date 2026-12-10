@@ -94,7 +94,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
                 <span className="font-medium text-muted">{post.readingTime}</span>
               </div>
 
-              <h1 className="mt-4 text-3xl leading-[1.12] font-extrabold tracking-tight text-pretty text-navy-950 sm:text-5xl lg:text-[3.2rem]">
+              <h1 className="text-4xl sm:text-5xl lg:text-[65px] mt-4 leading-[1.12] font-extrabold tracking-tight text-pretty text-navy-950">
                 {post.title}
               </h1>
 
@@ -146,7 +146,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
                 <BlogContent blocks={post.content} />
 
                 <div className="mt-14 rounded-3xl border border-white/10 bg-black p-7 text-white sm:p-9">
-                  <h2 className="font-display text-2xl font-extrabold text-white sm:text-3xl">
+                  <h2 className="text-3xl sm:text-5xl lg:text-[3.25rem] font-display font-extrabold text-white">
                     Want a Second Set of Eyes{" "}
                     <span className="text-brand-400">on Your Account?</span>
                   </h2>
@@ -177,7 +177,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <h2
                 id="related-posts-heading"
-                className="text-3xl font-extrabold text-navy-950 sm:text-4xl"
+                className="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold text-navy-950"
               >
                 More From the <span className="text-brand-500">Rank</span>Canyon Team
               </h2>

@@ -84,7 +84,7 @@ export function ProductCreativePage() {
 
         <Container className="grid w-full grid-cols-1 items-center gap-12 py-2 lg:grid-cols-12 lg:gap-12 xl:gap-16">
           <div className="flex min-w-0 flex-col items-center text-center lg:col-span-7 lg:items-start lg:pr-4 lg:text-left">
-            <h1 className="w-full text-4xl leading-[1.08] font-extrabold tracking-[-0.03em] text-pretty text-navy-950 sm:text-5xl lg:text-[3.45rem] xl:text-[3.9rem]">
+            <h1 className="text-4xl sm:text-5xl lg:text-[65px] w-full leading-[1.08] font-extrabold tracking-[-0.03em] text-pretty text-navy-950">
               {data.hero.titleLead}{" "}
               <span className="text-brand-500">{data.hero.titleAccent}</span>
             </h1>
@@ -141,7 +141,7 @@ export function ProductCreativePage() {
               <div>
                 <h2
                   id="creative-visuals-heading"
-                  className="text-3xl leading-[1.1] font-extrabold tracking-tight text-wrap text-navy-950 sm:text-4xl lg:text-[2.75rem]"
+                  className="text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.1] font-extrabold tracking-tight text-wrap text-navy-950"
                 >
                   {data.visualsIntroSection.titleLead}{" "}
                   <span className="text-brand-500">
@@ -185,7 +185,7 @@ export function ProductCreativePage() {
               <div className="lg:col-span-6">
                 <h2
                   id="visual-journey-heading"
-                  className="text-3xl leading-[1.1] font-extrabold tracking-tight text-wrap text-navy-950 sm:text-4xl lg:text-[2.85rem]"
+                  className="text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.1] font-extrabold tracking-tight text-wrap text-navy-950"
                 >
                   {data.visualJourneySection.titleLead}{" "}
                   <span className="text-brand-500">
@@ -259,7 +259,7 @@ export function ProductCreativePage() {
             <div className="max-w-4xl">
               <h2
                 id="listing-images-heading"
-                className="text-3xl leading-[1.1] font-extrabold tracking-tight text-wrap text-navy-950 sm:text-5xl lg:text-[3.25rem]"
+                className="text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.1] font-extrabold tracking-tight text-wrap text-navy-950"
               >
                 {data.listingImagesSection.titleLead}{" "}
                 <span className="text-brand-500">
@@ -298,7 +298,7 @@ export function ProductCreativePage() {
             <div className="mx-auto max-w-4xl text-center">
               <h2
                 id="product-videos-heading"
-                className="text-3xl leading-[1.08] font-extrabold tracking-tight text-wrap text-white sm:text-5xl lg:text-[3.25rem]"
+                className="text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.08] font-extrabold tracking-tight text-wrap text-white"
               >
                 {data.videoSection.titleLead}{" "}
                 <span className="text-brand-400">{data.videoSection.titleAccent}</span>
@@ -360,7 +360,7 @@ export function ProductCreativePage() {
             <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
               <h2
                 id="creative-mid-callout-heading"
-                className="text-2xl leading-snug font-extrabold tracking-tight text-wrap text-navy-950 sm:text-3xl lg:text-[2.15rem]"
+                className="text-3xl sm:text-5xl lg:text-[3.25rem] leading-snug font-extrabold tracking-tight text-wrap text-navy-950"
               >
                 {data.midCallout.lead}{" "}
                 <span className="rounded-lg bg-ice px-2.5 py-0.5 text-brand-600">
@@ -390,7 +390,7 @@ export function ProductCreativePage() {
             <div className="max-w-4xl">
               <h2
                 id="seven-image-stack-heading"
-                className="text-3xl leading-[1.1] font-extrabold tracking-tight text-wrap text-navy-950 sm:text-5xl lg:text-[3.25rem]"
+                className="text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.1] font-extrabold tracking-tight text-wrap text-navy-950"
               >
                 {data.sevenImageStackSection.titleLead}{" "}
                 <span className="text-brand-500">
@@ -417,7 +417,7 @@ export function ProductCreativePage() {
             <div className="mx-auto max-w-4xl text-center">
               <h2
                 id="marketplace-rules-heading"
-                className="text-3xl leading-[1.1] font-extrabold tracking-tight text-wrap text-navy-950 sm:text-5xl lg:text-[3.25rem]"
+                className="text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.1] font-extrabold tracking-tight text-wrap text-navy-950"
               >
                 {data.marketplaceRulesSection.titleLead}{" "}
                 <span className="text-brand-500">
@@ -536,7 +536,7 @@ export function ProductCreativePage() {
             <div className="mx-auto max-w-4xl text-center">
               <h2
                 id="creative-process-heading"
-                className="text-3xl leading-[1.1] font-extrabold tracking-tight text-wrap text-navy-950 sm:text-5xl lg:text-[3.25rem]"
+                className="text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.1] font-extrabold tracking-tight text-wrap text-navy-950"
               >
                 {data.processSection.titleLead}{" "}
                 <span className="text-brand-500">{data.processSection.titleAccent}</span>
@@ -605,7 +605,7 @@ export function ProductCreativePage() {
             <div className="mx-auto max-w-4xl text-center">
               <h2
                 id="creative-pricing-heading"
-                className="text-3xl leading-[1.1] font-extrabold tracking-tight text-wrap text-navy-950 sm:text-5xl lg:text-[3.25rem]"
+                className="text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.1] font-extrabold tracking-tight text-wrap text-navy-950"
               >
                 {data.pricingSection.titleLead}{" "}
                 <span className="text-brand-500">{data.pricingSection.titleAccent}</span>
@@ -710,7 +710,7 @@ export function ProductCreativePage() {
               <div>
                 <h2
                   id="creative-why-heading"
-                  className="text-3xl leading-[1.1] font-extrabold tracking-tight text-wrap text-navy-950 sm:text-4xl lg:text-[2.85rem]"
+                  className="text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.1] font-extrabold tracking-tight text-wrap text-navy-950"
                 >
                   Why Brands Choose{" "}
                   <span className="text-brand-500">Rank</span>Canyon{" "}
@@ -760,7 +760,7 @@ export function ProductCreativePage() {
             <div className="mt-16 overflow-hidden rounded-3xl border border-white/10 bg-black px-6 py-10 text-white shadow-[0_24px_60px_-18px_rgba(18,41,64,0.28),inset_0_1px_0_rgba(255,255,255,0.08)] sm:mt-20 sm:rounded-[2rem] sm:px-10 sm:py-12 lg:px-14 lg:py-14">
               <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center lg:gap-12">
                 <div className="max-w-2xl">
-                  <h2 className="text-2xl leading-[1.12] font-extrabold tracking-tight text-wrap text-white sm:text-4xl lg:text-[2.5rem]">
+                  <h2 className="text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.12] font-extrabold tracking-tight text-wrap text-white">
                     Let <span className="text-brand-400">Rank</span>Canyon{" "}
                     <span className="text-brand-400">
                       {data.elevateBanner.titleAccent}

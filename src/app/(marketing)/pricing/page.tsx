@@ -35,7 +35,7 @@ export default function PricingPage() {
       <section className="relative isolate overflow-x-clip bg-ice pt-[calc(var(--header-height)+2.5rem)] pb-16 sm:pt-[calc(var(--header-height)+3.25rem)] sm:pb-20">
         <Container>
           <div className="mx-auto max-w-4xl text-center">
-            <h1 className="text-4xl leading-[1.08] font-extrabold tracking-[-0.03em] text-pretty text-navy-950 sm:text-5xl lg:text-[3.65rem] xl:text-[4.05rem]">
+            <h1 className="text-4xl sm:text-5xl lg:text-[65px] leading-[1.08] font-extrabold tracking-[-0.03em] text-pretty text-navy-950">
               Clear, Published Pricing.{" "}
               <span className="text-brand-500">Zero Ad-Spend Markup.</span>
             </h1>
@@ -86,7 +86,7 @@ export default function PricingPage() {
             <div className="mx-auto max-w-4xl text-center">
               <h2
                 id="full-service-heading"
-                className="text-3xl leading-[1.1] font-extrabold tracking-tight text-wrap text-navy-950 sm:text-5xl lg:text-[3.25rem]"
+                className="text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.1] font-extrabold tracking-tight text-wrap text-navy-950"
               >
                 Full-Service Account{" "}
                 <span className="text-brand-500">Management Plans</span>
@@ -221,7 +221,7 @@ export default function PricingPage() {
             <div className="mx-auto max-w-4xl text-center">
               <h2
                 id="focused-rates-heading"
-                className="text-3xl leading-[1.08] font-extrabold tracking-tight text-wrap text-white sm:text-5xl lg:text-[3.25rem]"
+                className="text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.08] font-extrabold tracking-tight text-wrap text-white"
               >
                 Focused Service &amp;{" "}
                 <span className="text-brand-400">Project Rates</span>
@@ -307,7 +307,7 @@ export default function PricingPage() {
               <div>
                 <h2
                   id="billing-standards-heading"
-                  className="text-3xl leading-[1.1] font-extrabold tracking-tight text-wrap text-navy-950 sm:text-4xl lg:text-[2.8rem]"
+                  className="text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.1] font-extrabold tracking-tight text-wrap text-navy-950"
                 >
                   How Billing Works at{" "}
                   <span className="text-brand-500">Rank</span>Canyon

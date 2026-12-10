@@ -65,7 +65,7 @@ export function BeforeAfterShowcase() {
         <div className="max-w-6xl">
           <h2
             id="before-after-heading"
-            className="text-3xl leading-[1.08] font-extrabold tracking-tight text-wrap text-navy-950 sm:text-5xl lg:text-[3.6rem]"
+            className="text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.08] font-extrabold tracking-tight text-wrap text-navy-950"
           >
             From cluttered listings to{" "}
             <span className="text-brand-500">conversion-engineered storefronts.</span>

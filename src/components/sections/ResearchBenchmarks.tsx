@@ -39,7 +39,7 @@ export function ResearchBenchmarks() {
           <div className="mx-auto max-w-5xl text-center">
             <h2
               id="research-benchmarks-heading"
-              className="text-3xl leading-[1.1] font-extrabold tracking-tight text-navy-950 sm:text-5xl lg:text-[3.35rem] xl:text-[3.6rem]"
+              className="text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.1] font-extrabold tracking-tight text-navy-950"
             >
               Every Smarter E-Commerce Strategy{" "}
               <span className="mt-1 block text-brand-500">Starts with Research</span>

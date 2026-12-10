@@ -77,7 +77,7 @@ export function MarketplaceManagementPage() {
         <Container className="grid w-full grid-cols-1 items-center gap-12 py-2 lg:grid-cols-12 lg:gap-12 xl:gap-16">
           {/* Left column: Verbatim H1, subtitle, CTAs & supported marketplaces */}
           <div className="flex min-w-0 flex-col items-center text-center lg:col-span-7 lg:items-start lg:pr-4 lg:text-left">
-            <h1 className="w-full text-4xl leading-[1.08] font-extrabold tracking-[-0.03em] text-pretty text-navy-950 sm:text-5xl lg:text-[3.55rem] xl:text-[4rem]">
+            <h1 className="text-4xl sm:text-5xl lg:text-[65px] w-full leading-[1.08] font-extrabold tracking-[-0.03em] text-pretty text-navy-950">
               {data.hero.titleLead}{" "}
               <span className="text-brand-500">{data.hero.titleAccent}</span>
             </h1>
@@ -139,7 +139,7 @@ export function MarketplaceManagementPage() {
               <div>
                 <h2
                   id="complete-management-heading"
-                  className="text-3xl leading-[1.1] font-extrabold tracking-tight text-wrap text-navy-950 sm:text-4xl lg:text-[2.75rem] xl:text-[3rem]"
+                  className="text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.1] font-extrabold tracking-tight text-wrap text-navy-950"
                 >
                   {data.completeManagement.titleLead}{" "}
                   <span className="text-brand-500">
@@ -173,7 +173,7 @@ export function MarketplaceManagementPage() {
               <div className="lg:col-span-5">
                 <h2
                   id="growth-story-heading"
-                  className="text-3xl leading-[1.1] font-extrabold tracking-tight text-wrap text-navy-950 sm:text-4xl lg:text-[2.65rem] xl:text-[2.95rem]"
+                  className="text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.1] font-extrabold tracking-tight text-wrap text-navy-950"
                 >
                   {data.growthStory.titleLead}{" "}
                   <span className="text-brand-500">{data.growthStory.titleAccent}</span>
@@ -201,7 +201,7 @@ export function MarketplaceManagementPage() {
             <div className="mx-auto max-w-4xl text-center">
               <h2
                 id="leading-platforms-heading"
-                className="text-3xl leading-[1.08] font-extrabold tracking-tight text-wrap text-white sm:text-5xl lg:text-[3.25rem]"
+                className="text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.08] font-extrabold tracking-tight text-wrap text-white"
               >
                 {data.platformsSection.titleLead}{" "}
                 <span className="text-brand-400">
@@ -272,7 +272,7 @@ export function MarketplaceManagementPage() {
                 <div className="max-w-2xl">
                   <h2
                     id="consultation-banner-heading"
-                    className="text-2xl leading-[1.12] font-extrabold tracking-tight text-wrap text-white sm:text-4xl lg:text-[2.5rem]"
+                    className="text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.12] font-extrabold tracking-tight text-wrap text-white"
                   >
                     {data.consultationBanner.titleLead}{" "}
                     <span className="text-brand-400">
@@ -306,7 +306,7 @@ export function MarketplaceManagementPage() {
             <div className="max-w-4xl">
               <h2
                 id="service-includes-heading"
-                className="text-3xl leading-[1.1] font-extrabold tracking-tight text-wrap text-navy-950 sm:text-5xl lg:text-[3.25rem]"
+                className="text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.1] font-extrabold tracking-tight text-wrap text-navy-950"
               >
                 {data.includedSection.titleLead}{" "}
                 <span className="text-brand-500">{data.includedSection.titleAccent}</span>
@@ -340,7 +340,7 @@ export function MarketplaceManagementPage() {
             <div className="mx-auto max-w-4xl text-center">
               <h2
                 id="marketplace-process-heading"
-                className="text-3xl leading-[1.1] font-extrabold tracking-tight text-wrap text-navy-950 sm:text-5xl lg:text-[3.25rem]"
+                className="text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.1] font-extrabold tracking-tight text-wrap text-navy-950"
               >
                 {data.processSection.titleLead}{" "}
                 <span className="text-brand-500">{data.processSection.titleAccent}</span>
@@ -412,7 +412,7 @@ export function MarketplaceManagementPage() {
             <div className="mx-auto max-w-4xl text-center">
               <h2
                 id="service-pricing-heading"
-                className="text-3xl leading-[1.1] font-extrabold tracking-tight text-wrap text-navy-950 sm:text-5xl lg:text-[3.25rem]"
+                className="text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.1] font-extrabold tracking-tight text-wrap text-navy-950"
               >
                 {data.pricingSection.titleLead}{" "}
                 <span className="text-brand-500">{data.pricingSection.titleAccent}</span>
@@ -541,7 +541,7 @@ export function MarketplaceManagementPage() {
               <div>
                 <h2
                   id="why-choose-heading"
-                  className="text-3xl leading-[1.1] font-extrabold tracking-tight text-wrap text-navy-950 sm:text-4xl lg:text-[2.85rem]"
+                  className="text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.1] font-extrabold tracking-tight text-wrap text-navy-950"
                 >
                   Why E-commerce Brands Choose{" "}
                   <span className="text-brand-500">Rank</span>Canyon

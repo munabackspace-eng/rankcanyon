@@ -37,7 +37,7 @@ export default function ServicesPage() {
 
         <Container className="grid w-full grid-cols-1 items-center gap-12 py-2 lg:grid-cols-12 lg:gap-12 xl:gap-16">
           <div className="flex min-w-0 flex-col items-center text-center lg:col-span-7 lg:items-start lg:pr-4 lg:text-left">
-            <h1 className="w-full text-4xl leading-[1.08] font-extrabold tracking-[-0.03em] text-pretty text-navy-950 sm:text-5xl lg:text-[3.5rem] xl:text-[3.95rem]">
+            <h1 className="text-4xl sm:text-5xl lg:text-[65px] w-full leading-[1.08] font-extrabold tracking-[-0.03em] text-pretty text-navy-950">
               Every Service Your Brand Needs to{" "}
               <span className="text-brand-500">Grow Across Marketplaces</span>
             </h1>
@@ -92,7 +92,7 @@ export default function ServicesPage() {
             <div className="mx-auto max-w-4xl text-center">
               <h2
                 id="all-services-heading"
-                className="text-3xl leading-[1.08] font-extrabold tracking-tight text-wrap text-white sm:text-5xl lg:text-[3.35rem]"
+                className="text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.08] font-extrabold tracking-tight text-wrap text-white"
               >
                 Choose One Focused Service{" "}
                 <span className="text-brand-400">or the Full Growth Stack</span>
@@ -176,7 +176,7 @@ export default function ServicesPage() {
                 <div className="max-w-2xl">
                   <h2
                     id="services-consult-heading"
-                    className="text-2xl leading-[1.12] font-extrabold tracking-tight text-wrap text-white sm:text-4xl lg:text-[2.5rem]"
+                    className="text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.12] font-extrabold tracking-tight text-wrap text-white"
                   >
                     Not Sure Which Service{" "}
                     <span className="text-brand-400">Moves the Needle First?</span>

@@ -90,7 +90,7 @@ export function ServicesCarousel({
           <div className="max-w-5xl">
             <h2
               id="services-heading"
-              className="text-3xl leading-[1.08] font-extrabold tracking-tight text-wrap text-white sm:text-5xl lg:text-[3.35rem] xl:text-[3.6rem]"
+              className="text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.08] font-extrabold tracking-tight text-wrap text-white"
             >
               {isDefaultTitle ? (
                 <>

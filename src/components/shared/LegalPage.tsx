@@ -33,7 +33,7 @@ export function LegalPage({
       <section className="relative isolate overflow-x-clip bg-ice pt-[calc(var(--header-height)+2.5rem)] pb-14 sm:pt-[calc(var(--header-height)+3.25rem)] sm:pb-18">
         <Container>
           <div className="max-w-3xl">
-            <h1 className="text-4xl leading-[1.08] font-extrabold tracking-[-0.03em] text-navy-950 sm:text-5xl lg:text-[3.4rem]">
+            <h1 className="text-4xl sm:text-5xl lg:text-[65px] leading-[1.08] font-extrabold tracking-[-0.03em] text-navy-950">
               {title}
             </h1>
             <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">

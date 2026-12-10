@@ -42,7 +42,7 @@ export default function PressPage() {
       <section className="relative isolate overflow-x-clip bg-ice pt-[calc(var(--header-height)+2.5rem)] pb-16 sm:pt-[calc(var(--header-height)+3.25rem)] sm:pb-20">
         <Container>
           <div className="max-w-4xl">
-            <h1 className="text-4xl leading-[1.08] font-extrabold tracking-[-0.03em] text-pretty text-navy-950 sm:text-5xl lg:text-[3.6rem]">
+            <h1 className="text-4xl sm:text-5xl lg:text-[65px] leading-[1.08] font-extrabold tracking-[-0.03em] text-pretty text-navy-950">
               Press, Research &amp;{" "}
               <span className="text-brand-500">Brand Resources</span>
             </h1>
@@ -75,7 +75,7 @@ export default function PressPage() {
             <Reveal className="lg:col-span-5">
               <h2
                 id="boilerplate-heading"
-                className="text-3xl leading-[1.1] font-extrabold tracking-tight text-navy-950 sm:text-4xl"
+                className="text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.1] font-extrabold tracking-tight text-navy-950"
               >
                 About <span className="text-brand-500">Rank</span>Canyon
               </h2>
@@ -141,7 +141,7 @@ export default function PressPage() {
           <Reveal>
             <h2
               id="press-topics-heading"
-              className="text-3xl leading-[1.1] font-extrabold tracking-tight text-navy-950 sm:text-4xl"
+              className="text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.1] font-extrabold tracking-tight text-navy-950"
             >
               Commentary &amp; <span className="text-brand-500">Data Topics</span>
             </h2>

@@ -73,6 +73,9 @@
   body {
     @apply bg-background font-sans text-foreground antialiased;
     text-rendering: optimizeLegibility;
+    word-break: normal;
+    overflow-wrap: break-word;
+    hyphens: none;
   }
 
   h1,
@@ -80,6 +83,9 @@
   h3,
   h4 {
     @apply font-display tracking-tight text-balance;
+    word-break: normal;
+    overflow-wrap: normal;
+    hyphens: none;
   }
 
   ::selection {

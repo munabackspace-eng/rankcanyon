@@ -107,7 +107,7 @@ export default function GuidesPage() {
       <section className="relative isolate overflow-x-clip bg-ice pt-[calc(var(--header-height)+2.5rem)] pb-16 sm:pt-[calc(var(--header-height)+3.25rem)] sm:pb-20">
         <Container>
           <div className="max-w-4xl">
-            <h1 className="text-4xl leading-[1.08] font-extrabold tracking-[-0.03em] text-pretty text-navy-950 sm:text-5xl lg:text-[3.6rem]">
+            <h1 className="text-4xl sm:text-5xl lg:text-[65px] leading-[1.08] font-extrabold tracking-[-0.03em] text-pretty text-navy-950">
               Operator Playbooks &amp;{" "}
               <span className="text-brand-500">Marketplace Checklists</span>
             </h1>
@@ -182,7 +182,7 @@ export default function GuidesPage() {
             <div className="mt-16 overflow-hidden rounded-3xl border border-white/10 bg-black px-6 py-10 text-white shadow-[0_24px_60px_-18px_rgba(18,41,64,0.28)] sm:mt-20 sm:rounded-[2rem] sm:px-10 sm:py-12 lg:px-14">
               <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
                 <div className="max-w-2xl">
-                  <h2 className="text-2xl leading-[1.12] font-extrabold text-white sm:text-4xl">
+                  <h2 className="text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.12] font-extrabold text-white">
                     Want Us to Run This Checklist{" "}
                     <span className="text-brand-400">on Your Live Listings?</span>
                   </h2>

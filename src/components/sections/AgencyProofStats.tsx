@@ -183,7 +183,7 @@ export function AgencyProofStats() {
           <div className="mx-auto max-w-4xl text-center">
             <h2
               id="agency-proof-heading"
-              className="text-3xl leading-[1.1] font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.35rem] xl:text-[3.6rem]"
+              className="text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.1] font-extrabold tracking-tight text-white"
             >
               Driving Growth Through{" "}
               <span className="mt-1 block text-brand-400">

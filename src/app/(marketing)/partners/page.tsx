@@ -58,7 +58,7 @@ export default function PartnersPage() {
       <section className="relative isolate overflow-x-clip bg-ice pt-[calc(var(--header-height)+2.5rem)] pb-16 sm:pt-[calc(var(--header-height)+3.25rem)] sm:pb-20">
         <Container>
           <div className="max-w-4xl">
-            <h1 className="text-4xl leading-[1.08] font-extrabold tracking-[-0.03em] text-pretty text-navy-950 sm:text-5xl lg:text-[3.6rem]">
+            <h1 className="text-4xl sm:text-5xl lg:text-[65px] leading-[1.08] font-extrabold tracking-[-0.03em] text-pretty text-navy-950">
               Partner With <span className="text-brand-500">Rank</span>Canyon
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg lg:text-[1.125rem]">
@@ -85,7 +85,7 @@ export default function PartnersPage() {
           <Reveal>
             <h2
               id="partner-tracks-heading"
-              className="text-3xl leading-[1.1] font-extrabold tracking-tight text-navy-950 sm:text-5xl lg:text-[3.1rem]"
+              className="text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.1] font-extrabold tracking-tight text-navy-950"
             >
               Who We <span className="text-brand-500">Work Alongside</span>
             </h2>
@@ -125,7 +125,7 @@ export default function PartnersPage() {
             <Reveal className="lg:col-span-5">
               <h2
                 id="partner-how-heading"
-                className="text-3xl leading-[1.1] font-extrabold tracking-tight text-navy-950 sm:text-4xl lg:text-[2.75rem]"
+                className="text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.1] font-extrabold tracking-tight text-navy-950"
               >
                 How Our Partnerships <span className="text-brand-500">Stay Simple</span>
               </h2>

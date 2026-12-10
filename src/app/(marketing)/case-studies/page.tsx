@@ -31,7 +31,7 @@ export default function CaseStudiesPage() {
       <section className="relative isolate overflow-x-clip bg-ice pt-[calc(var(--header-height)+2.5rem)] pb-16 sm:pt-[calc(var(--header-height)+3.25rem)] sm:pb-22">
         <Container>
           <div className="mx-auto max-w-4xl text-center">
-            <h1 className="text-4xl leading-[1.08] font-extrabold tracking-[-0.03em] text-pretty text-navy-950 sm:text-5xl lg:text-[3.6rem] xl:text-[4rem]">
+            <h1 className="text-4xl sm:text-5xl lg:text-[65px] leading-[1.08] font-extrabold tracking-[-0.03em] text-pretty text-navy-950">
               Real Accounts. Real Margins.{" "}
               <span className="text-brand-500">Measurable Growth.</span>
             </h1>
@@ -238,7 +238,7 @@ export default function CaseStudiesPage() {
                 <div className="max-w-2xl">
                   <h2
                     id="case-studies-cta-heading"
-                    className="text-2xl leading-[1.12] font-extrabold tracking-tight text-wrap text-white sm:text-4xl lg:text-[2.5rem]"
+                    className="text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.12] font-extrabold tracking-tight text-wrap text-white"
                   >
                     Want Numbers Like These{" "}
                     <span className="text-brand-400">on Your Own P&amp;L?</span>

@@ -25,7 +25,7 @@ export default function Error({ error, retry }: { error: unknown; retry: () => v
         <span className="mx-auto inline-flex size-14 items-center justify-center rounded-2xl border border-border bg-sheen text-navy-950 shadow-card">
           <AlertTriangle aria-hidden="true" className="size-6" />
         </span>
-        <h1 className="mt-6 text-3xl font-bold sm:text-5xl">Something went wrong</h1>
+        <h1 className="text-4xl sm:text-5xl lg:text-[65px] mt-6 font-bold">Something went wrong</h1>
         <p className="mx-auto mt-5 max-w-xl text-lg text-muted">
           An unexpected error occurred while loading this page. Please try again — if the
           problem persists, contact our team.

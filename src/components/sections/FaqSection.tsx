@@ -93,7 +93,7 @@ export function FaqSection({
               <div className="w-full">
                 <h2
                   id="faq-heading"
-                  className="w-full text-[2rem] leading-[1.14] font-extrabold tracking-tight text-wrap text-white sm:text-[2.45rem] lg:text-[2.7rem]"
+                  className="text-3xl sm:text-5xl lg:text-[3.25rem] w-full leading-[1.14] font-extrabold tracking-tight text-wrap text-white"
                 >
                   {resolvedHeading.lead && <>{resolvedHeading.lead} </>}
                   <span className="text-brand-400">{resolvedHeading.accent}</span>

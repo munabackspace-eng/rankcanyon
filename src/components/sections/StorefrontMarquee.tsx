@@ -78,7 +78,7 @@ export function StorefrontMarquee() {
         <div className="max-w-xl lg:max-w-[46%]">
           <h2
             id="storefront-marquee-heading"
-            className="text-3xl leading-[1.08] font-extrabold tracking-tight text-wrap text-white sm:text-5xl lg:text-[3.6rem]"
+            className="text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.08] font-extrabold tracking-tight text-wrap text-white"
           >
             A whole store.{" "}
             <span className="mt-1 block text-brand-400">One clear brand.</span>

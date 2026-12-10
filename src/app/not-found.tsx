@@ -19,7 +19,7 @@ export default function NotFound() {
         <p className="text-gradient font-display text-7xl font-extrabold sm:text-8xl">
           404
         </p>
-        <h1 className="mt-6 text-3xl font-bold sm:text-5xl">
+        <h1 className="text-4xl sm:text-5xl lg:text-[65px] mt-6 font-bold">
           This page went off the map
         </h1>
         <p className="mx-auto mt-5 max-w-xl text-lg text-muted">
