@@ -163,19 +163,59 @@ export const homeFaqs: Faq[] = [
       "Our pricing depends on the services required, marketplace complexity, advertising budget, and scope of work. We create tailored solutions based on your business needs and growth objectives.",
   },
   {
-    question: "Will I receive regular performance reports?",
+    question: "What does RankCanyon do?",
     answer:
-      "Yes. We emphasize transparent communication and performance tracking. You'll receive regular updates on important metrics, campaign performance, progress, and opportunities for improvement.",
+      "RankCanyon is a full-service e-commerce agency that runs and grows brands on Amazon, Walmart, eBay, Shopify and TikTok Shop. We handle account management, advertising, product launches, listing and A+ content, and product video, so one team covers everything from setup to scaling.",
+  },
+  {
+    question: "Can I hire you for just one service, like PPC or A+ content?",
+    answer:
+      "Yes. You can hire us for a single service such as PPC, a launch or creative work, or have us manage the whole account. Most brands start with one service and expand once they see results.",
+  },
+  {
+    question: "Which marketplaces do you manage, and can you help me expand to a new one?",
+    answer:
+      "We manage Amazon, Walmart, eBay, TikTok Shop and Shopify. For expansion, we handle account setup, catalog and listing migration, compliance requirements and a launch ad plan and adapt your listings to each marketplace’s own search and customer behavior, instead of copying your Amazon listings over.",
+  },
+  {
+    question: "Do I have to sign a long-term contract?",
+    answer:
+      "No. After a 3-month onboarding period, all plans are month-to-month with 30 days’ notice. One-time projects have no ongoing commitment.",
+  },
+  {
+    question: "Will I keep ownership of my accounts, listings and content?",
+    answer:
+      "Yes. Your seller accounts, ad data, listings, A+ content and videos stay yours. We work through user access that you grant on each marketplace, never your main login. You can remove our access at any time.",
+  },
+  {
+    question: "Can you take over accounts and campaigns I already run?",
+    answer:
+      "Yes. We start with an audit, keep what’s working, and fix what’s wasting money or holding back sales. Your current campaigns keep running while we transition, so there’s no gap in sales.",
+  },
+  {
+    question: "How do you launch a new product?",
+    answer:
+      "Our launch process covers keyword research, listing and image creation, A+ content, review generation through approved programs like Amazon Vine, and a staged PPC plan to build organic rank. Every launch has ranking and sales targets for the first 30, 60 and 90 days.",
+  },
+  {
+    question: "Who will manage my account day to day?",
+    answer:
+      "You’ll get a dedicated account manager backed by specialists in PPC, creative and listing optimization. You’ll have one point of contact and a shared Slack/WhatsApp channel.",
+  },
+  {
+    question: "How will I know what’s working?",
+    answer:
+      "You’ll get weekly updates and a monthly review call covering sales, ad spend, TACoS, ranking and what we changed and why, for every marketplace and in plain language.",
+  },
+  {
+    question: "How do we get started?",
+    answer:
+      "Book a free audit. We’ll review your listings, ads and account health across your marketplaces, then send you a written action plan within 3 days. If you decide to work with us, onboarding takes about 5 days.",
   },
   {
     question: "How do we get started with RankCanyon?",
     answer:
       "Getting started is simple. Book a free consultation with our team, share your business goals and current challenges, and we'll assess your requirements before recommending a suitable growth strategy.",
-  },
-  {
-    question: "Can you manage existing Amazon PPC campaigns?",
-    answer:
-      "Yes. We can audit and take over your existing Amazon PPC campaigns, identify performance gaps, refine targeting and bidding strategies, and continuously optimize campaigns to improve advertising efficiency and profitability.",
   },
   {
     question: "Do you help brands expand into new marketplaces?",

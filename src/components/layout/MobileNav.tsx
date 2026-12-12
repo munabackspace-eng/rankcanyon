@@ -133,7 +133,10 @@ export function MobileNav({ items, cta }: MobileNavProps) {
                     href={cta.href}
                     prefetch={true}
                     onClick={close}
-                    className={buttonStyles({ size: "lg", className: "w-full flex-1" })}
+                    className={buttonStyles({
+                      size: "lg",
+                      className: "h-auto w-full py-3.5 sm:flex-1",
+                    })}
                   >
                     {cta.label}
                   </Link>

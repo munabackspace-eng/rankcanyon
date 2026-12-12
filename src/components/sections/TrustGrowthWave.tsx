@@ -799,34 +799,8 @@ export function TrustGrowthWave({ metrics }: TrustGrowthWaveProps) {
         </svg>
       </div>
 
-      {/* Compact phones (< 640px): ascending wave header SVG + fast 2-col cards */}
-      <div className="sm:hidden" aria-hidden="true">
-        <svg viewBox="0 0 420 64" fill="none" className="mb-4 h-auto w-full">
-          <path
-            d="M 8 56 C 48 56, 78 44, 118 44 C 158 44, 188 30, 228 30 C 268 30, 298 18, 338 18 C 366 18, 388 12, 410 6"
-            pathLength={1000}
-            stroke="#232020"
-            strokeOpacity={waveDrawn ? 1 : 0}
-            strokeWidth="3.5"
-            strokeDasharray="1000"
-            strokeDashoffset={waveDrawn ? 0 : 1000}
-            strokeLinecap="round"
-            style={{
-              transition:
-                "stroke-dashoffset 400ms cubic-bezier(0.33, 1, 0.68, 1), stroke-opacity 180ms ease",
-            }}
-          />
-          <path
-            d="M 398 5 L 411 6 L 408 18"
-            stroke="#232020"
-            strokeWidth="3.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            opacity={arrowShown ? 1 : 0}
-            style={{ transition: "opacity 200ms ease" }}
-          />
-        </svg>
-
+      {/* Compact phones (< 640px): fast 2-col cards */}
+      <div className="sm:hidden">
         <div className="grid grid-cols-2 gap-3.5">
           {resolvedMetrics.map((metric, i) => {
             const shown = visibleCount > i;

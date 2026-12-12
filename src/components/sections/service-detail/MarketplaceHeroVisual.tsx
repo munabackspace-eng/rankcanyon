@@ -5,19 +5,24 @@ import { useState } from "react";
 import { cn } from "@/lib/utils";
 
 const stageVariants: Variants = {
-  hidden: { opacity: 0 },
+  hidden: { opacity: 0, scale: 0.92 },
   visible: {
     opacity: 1,
-    transition: { staggerChildren: 0.12 },
+    scale: 1,
+    transition: {
+      duration: 0.55,
+      ease: [0.22, 1, 0.36, 1],
+      staggerChildren: 0.14,
+    },
   },
 };
 
 const cardPopVariants: Variants = {
-  hidden: { opacity: 0, y: 18 },
+  hidden: { opacity: 0, scale: 0.78 },
   visible: {
     opacity: 1,
-    y: 0,
-    transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
+    scale: 1,
+    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
   },
 };
 
@@ -320,60 +325,57 @@ export function MarketplaceHeroStage() {
     <m.div
       className="relative mx-auto h-[410px] w-full max-w-[34rem] sm:h-[470px] lg:h-[495px] lg:max-w-none"
       variants={stageVariants}
-      initial="hidden"
+      initial={prefersReducedMotion ? false : "hidden"}
       animate="visible"
     >
       {/* Top-Center: Multi-Marketplace Hub */}
-      <m.div
-        variants={cardPopVariants}
-        className="absolute top-0 left-1/2 z-10 w-[14.25rem] -translate-x-1/2 sm:w-[16rem] xl:w-[16.75rem]"
-      >
-        <m.div
-          animate={prefersReducedMotion ? undefined : { y: [0, -8, 0] }}
-          transition={{ duration: 4.2, repeat: Number.POSITIVE_INFINITY, ease: "easeInOut" }}
-          className="rounded-2xl border border-navy-950/10 bg-background p-3.5 shadow-[0_16px_38px_-12px_rgba(16,32,56,0.15)]"
-        >
-          <MultiChannelHubSvg />
+      <div className="absolute top-0 left-1/2 z-10 w-[14.25rem] -translate-x-1/2 sm:w-[16rem] xl:w-[16.75rem]">
+        <m.div variants={cardPopVariants}>
+          <m.div
+            animate={prefersReducedMotion ? undefined : { y: [0, -8, 0] }}
+            transition={{ duration: 4.2, repeat: Number.POSITIVE_INFINITY, ease: "easeInOut" }}
+            className="rounded-2xl border border-navy-950/10 bg-background p-3.5 shadow-[0_16px_38px_-12px_rgba(16,32,56,0.15)]"
+          >
+            <MultiChannelHubSvg />
+          </m.div>
         </m.div>
-      </m.div>
+      </div>
 
       {/* Middle-Right: Account Health Shield */}
-      <m.div
-        variants={cardPopVariants}
-        className="absolute top-[41%] right-0 z-20 w-[13.25rem] sm:w-[15rem] xl:w-[15.5rem]"
-      >
-        <m.div
-          animate={prefersReducedMotion ? undefined : { y: [0, 8, 0] }}
-          transition={{
-            duration: 4.6,
-            delay: 0.35,
-            repeat: Number.POSITIVE_INFINITY,
-            ease: "easeInOut",
-          }}
-          className="rounded-2xl border border-navy-950/10 bg-background p-3.5 shadow-[0_16px_38px_-12px_rgba(16,32,56,0.16)]"
-        >
-          <AccountHealthShieldSvg />
+      <div className="absolute top-[41%] right-0 z-20 w-[13.25rem] sm:w-[15rem] xl:w-[15.5rem]">
+        <m.div variants={cardPopVariants}>
+          <m.div
+            animate={prefersReducedMotion ? undefined : { y: [0, 8, 0] }}
+            transition={{
+              duration: 4.6,
+              delay: 0.35,
+              repeat: Number.POSITIVE_INFINITY,
+              ease: "easeInOut",
+            }}
+            className="rounded-2xl border border-navy-950/10 bg-background p-3.5 shadow-[0_16px_38px_-12px_rgba(16,32,56,0.16)]"
+          >
+            <AccountHealthShieldSvg />
+          </m.div>
         </m.div>
-      </m.div>
+      </div>
 
       {/* Bottom-Left: Inventory & Orders */}
-      <m.div
-        variants={cardPopVariants}
-        className="absolute bottom-1 left-0 z-20 w-[12.5rem] sm:bottom-2 sm:w-[14rem] xl:w-[14.5rem]"
-      >
-        <m.div
-          animate={prefersReducedMotion ? undefined : { y: [0, -7, 0] }}
-          transition={{
-            duration: 4,
-            delay: 0.7,
-            repeat: Number.POSITIVE_INFINITY,
-            ease: "easeInOut",
-          }}
-          className="rounded-2xl border border-navy-950/10 bg-background p-3.5 shadow-[0_16px_38px_-12px_rgba(16,32,56,0.14)]"
-        >
-          <InventoryOrdersSvg />
+      <div className="absolute bottom-1 left-0 z-20 w-[12.5rem] sm:bottom-2 sm:w-[14rem] xl:w-[14.5rem]">
+        <m.div variants={cardPopVariants}>
+          <m.div
+            animate={prefersReducedMotion ? undefined : { y: [0, -7, 0] }}
+            transition={{
+              duration: 4,
+              delay: 0.7,
+              repeat: Number.POSITIVE_INFINITY,
+              ease: "easeInOut",
+            }}
+            className="rounded-2xl border border-navy-950/10 bg-background p-3.5 shadow-[0_16px_38px_-12px_rgba(16,32,56,0.14)]"
+          >
+            <InventoryOrdersSvg />
+          </m.div>
         </m.div>
-      </m.div>
+      </div>
     </m.div>
   );
 }

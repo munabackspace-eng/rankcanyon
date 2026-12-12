@@ -17,10 +17,10 @@ export function Testimonials({ testimonials = allTestimonials }: TestimonialsPro
       className="w-full overflow-x-clip bg-background pt-6 pb-16 text-foreground sm:pt-8 sm:pb-24"
     >
       <div className="relative isolate">
-        {/* Charcoal split backdrop matching the navbar surface */}
+        {/* Charcoal split backdrop matching the navbar surface (desktop split layout) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[48%] rounded-3xl bg-[#4d4d4f] shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] lg:inset-y-0 lg:right-0 lg:left-auto lg:h-auto lg:w-1/2 lg:rounded-none lg:rounded-l-[2rem]"
+          className="pointer-events-none absolute inset-y-0 right-0 hidden w-1/2 rounded-l-[2rem] bg-[#4d4d4f] shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] lg:block"
         />
 
         <Container className="relative z-10">
@@ -46,7 +46,7 @@ export function Testimonials({ testimonials = allTestimonials }: TestimonialsPro
             </div>
           </div>
 
-          <div className="grid items-stretch gap-8 lg:grid-cols-12 lg:gap-8">
+          <div className="grid items-stretch gap-6 lg:grid-cols-12 lg:gap-8">
             {/* Left column: Full-width & full-height founder reel video */}
             <div className="flex lg:col-span-5">
               <TestimonialVideoCard />

@@ -167,7 +167,7 @@ function StatTrendArrow({ direction }: { direction: StatDirection }) {
       viewBox="0 0 20 20"
       fill="none"
       aria-hidden="true"
-      className="ml-1 inline-block size-[1.15rem] -translate-y-1.5 text-brand-500 sm:size-[1.3rem]"
+      className="ml-0.5 inline-block size-3.5 -translate-y-0.5 text-brand-500 sm:ml-1 sm:size-[1.3rem] sm:-translate-y-1.5"
     >
       <path
         d={
@@ -241,11 +241,13 @@ function FeaturedStatItem({
   const isLong = displayLength > 6;
 
   return (
-    <div>
+    <div className="min-w-0">
       <dd
         className={cn(
           "font-display leading-none font-extrabold tracking-tight whitespace-nowrap text-navy-950 tabular-nums",
-          isLong ? "text-[1.85rem] sm:text-[2.1rem]" : "text-[2.45rem] sm:text-[2.85rem]",
+          isLong
+            ? "text-[1.25rem] min-[400px]:text-[1.45rem] sm:text-[2.1rem]"
+            : "text-[1.75rem] min-[400px]:text-[2rem] sm:text-[2.85rem]",
         )}
       >
         {stat.text ?? (
@@ -305,55 +307,56 @@ export function CaseStudiesTeaser(_props?: CaseStudiesTeaserProps) {
           {/* Foreground 2-column composition */}
           <div className="relative z-10 lg:grid lg:grid-cols-12 lg:items-start">
             {/* Left column: Eyebrow + 3-line Quote + Bottom-left straddling product cutout */}
-            <div className="px-6 pt-9 sm:px-12 sm:pt-12 lg:col-span-6 lg:pt-[3.75rem] lg:pr-6 lg:pl-16 xl:pl-20">
-              <div className="flex items-start justify-between gap-4">
-                <div className="max-w-[28rem]">
-                  <AnimatePresence mode="wait" initial={false}>
-                    <m.div
-                      key={slide.slug}
-                      initial={
-                        prefersReducedMotion ? false : { opacity: 0, y: 12 * direction }
-                      }
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={
-                        prefersReducedMotion
-                          ? undefined
-                          : { opacity: 0, y: -10 * direction }
-                      }
-                      transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+            <div className="px-6 pt-7 sm:px-12 sm:pt-12 lg:col-span-6 lg:pt-[3.75rem] lg:pr-6 lg:pl-16 xl:pl-20">
+              <div className="lg:max-w-[28rem]">
+                <div className="flex items-center justify-between gap-3">
+                  <p className="text-[11px] font-medium tracking-[0.06em] text-white/85 uppercase sm:text-xs">
+                    FEATURED CASE STUDY /{" "}
+                    <span className="font-extrabold text-brand-400">
+                      {slide.shortBrand}
+                    </span>
+                  </p>
+
+                  {/* Mobile/tablet Prev & Next buttons (< lg) */}
+                  <div className="flex shrink-0 items-center gap-2 lg:hidden">
+                    <button
+                      type="button"
+                      onClick={goPrev}
+                      aria-label="Previous case study"
+                      className="inline-flex size-9 cursor-pointer items-center justify-center rounded-full border border-white/18 bg-black/30 text-white shadow-md transition-all duration-200 hover:border-brand-500 hover:bg-brand-500 active:scale-95 sm:size-10"
                     >
-                      <p className="text-[11px] font-medium tracking-[0.06em] text-white/85 uppercase sm:text-xs">
-                        FEATURED CASE STUDY /{" "}
-                        <span className="font-extrabold text-brand-400">
-                          {slide.shortBrand}
-                        </span>
-                      </p>
-                      <h2 className="mt-2.5 text-[1.6rem] leading-[1.18] font-bold tracking-[-0.02em] text-white sm:text-[1.95rem] lg:text-[2.05rem]">
-                        {slide.bannerQuote}
-                      </h2>
-                    </m.div>
-                  </AnimatePresence>
+                      <ArrowLeft className="size-4" aria-hidden="true" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={goNext}
+                      aria-label="Next case study"
+                      className="inline-flex size-9 cursor-pointer items-center justify-center rounded-full border border-white/18 bg-black/30 text-white shadow-md transition-all duration-200 hover:border-brand-500 hover:bg-brand-500 active:scale-95 sm:size-10"
+                    >
+                      <ArrowRight className="size-4" aria-hidden="true" />
+                    </button>
+                  </div>
                 </div>
 
-                {/* Mobile/tablet Prev & Next buttons (< lg) */}
-                <div className="flex shrink-0 items-center gap-2.5 pt-1 lg:hidden">
-                  <button
-                    type="button"
-                    onClick={goPrev}
-                    aria-label="Previous case study"
-                    className="inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-white/18 bg-black/30 text-white shadow-md transition-all duration-200 hover:border-brand-500 hover:bg-brand-500 active:scale-95"
+                <AnimatePresence mode="wait" initial={false}>
+                  <m.div
+                    key={slide.slug}
+                    initial={
+                      prefersReducedMotion ? false : { opacity: 0, y: 12 * direction }
+                    }
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={
+                      prefersReducedMotion
+                        ? undefined
+                        : { opacity: 0, y: -10 * direction }
+                    }
+                    transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
                   >
-                    <ArrowLeft className="size-4" aria-hidden="true" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={goNext}
-                    aria-label="Next case study"
-                    className="inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-white/18 bg-black/30 text-white shadow-md transition-all duration-200 hover:border-brand-500 hover:bg-brand-500 active:scale-95"
-                  >
-                    <ArrowRight className="size-4" aria-hidden="true" />
-                  </button>
-                </div>
+                    <h2 className="mt-3.5 text-[1.45rem] leading-[1.22] font-bold tracking-[-0.02em] text-white sm:mt-3 sm:text-[1.95rem] lg:text-[2.05rem]">
+                      {slide.bannerQuote}
+                    </h2>
+                  </m.div>
+                </AnimatePresence>
               </div>
 
               {/* Mobile/tablet floating product cutout inside banner (< lg) */}
@@ -459,7 +462,7 @@ export function CaseStudiesTeaser(_props?: CaseStudiesTeaserProps) {
               </div>
 
               {/* White overlapping card */}
-              <div className="mx-auto max-w-[32rem] rounded-[1.75rem] border-2 border-[#111113] bg-background p-7 shadow-[7px_8px_0_0_#111113] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[9px_10px_0_0_#111113] sm:p-9 lg:mt-5 lg:mr-0 lg:ml-auto lg:p-10">
+              <div className="mx-auto max-w-[32rem] overflow-hidden rounded-[1.75rem] border-2 border-[#111113] bg-background p-5 shadow-[7px_8px_0_0_#111113] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[9px_10px_0_0_#111113] sm:p-9 lg:mt-5 lg:mr-0 lg:ml-auto lg:p-10">
                 <AnimatePresence mode="wait" initial={false}>
                   <m.div
                     key={slide.slug}
@@ -478,7 +481,7 @@ export function CaseStudiesTeaser(_props?: CaseStudiesTeaserProps) {
                     <BrandLogoMark label={slide.shortBrand} />
 
                     {/* Animated count-up KPI row */}
-                    <dl className="mt-6 grid grid-cols-2 gap-6 sm:gap-8">
+                    <dl className="mt-6 grid grid-cols-2 items-start gap-3.5 sm:gap-8">
                       <FeaturedStatItem
                         stat={slide.statPrimary}
                         statKey={`${slide.slug}-primary`}

@@ -328,39 +328,59 @@ export const marketplacePpcPageData = {
     headingAccent: "Answered",
     faqs: [
       {
-        question: "What is Amazon PPC management?",
-        answer:
-          "Amazon PPC management is the ongoing work of running your Amazon ad campaigns: keyword research, campaign setup, bid and budget changes, search term reviews and negative keywords. The goal is to get the most profitable sales from every ad dollar.",
-      },
-      {
         question: "How much does Amazon PPC management cost?",
         answer:
           "RankCanyon's Amazon PPC management starts at $750/month for accounts spending under $10,000/month on ads. Fees rise by ad spend tier, up to $2,500–$4,000/month for $75,000–$150,000 in spend. Ad spend is paid directly to Amazon and isn't included.",
       },
       {
-        question: "What is a good ACoS on Amazon?",
+        question: "Do I have to sign a long-term contract?",
         answer:
-          "There's no single good ACoS. It depends on your profit margin and your goal. A product with a 40% margin can break even at 40% ACoS, while a launch may run higher on purpose to build ranking. We set a target ACoS for each product from its real margin.",
+          "No. After an initial 3-month onboarding period, it’s month-to-month with 30 days’ notice. We’d rather keep clients because of results than because of a contract.",
       },
       {
-        question: "What's the difference between ACoS and TACoS?",
+        question: "Who will actually manage my account?",
         answer:
-          "ACoS compares ad spend to ad sales only. TACoS compares ad spend to total sales, including organic. If TACoS falls while sales grow, your ads are helping organic sales grow too.",
+          "A dedicated PPC specialist handles your account day to day, reviewed by a senior strategist. You talk to the person making the changes, not an account manager passing messages along.",
       },
       {
-        question: "Can you take over my existing campaigns?",
+        question: "Will you rebuild my campaigns or keep what’s already working?",
         answer:
-          "Yes. We audit your current campaigns first, keep what's working, and restructure what isn't. Your campaign history stays intact, so you don't lose performance data.",
+          "We keep what’s profitable. We start with an audit of your search term data. Campaigns and keywords that convert profitably stay, and wasted spend and overlapping targets get cleaned up. A full rebuild only happens if the structure is blocking growth.",
+      },
+      {
+        question: "How do you decide what ACoS to target for my products?",
+        answer:
+          "We set targets for each product based on your margins, not one industry average. Your break-even ACoS equals your profit margin before ad costs, so a product with a 30% margin breaks even at 30% ACoS.",
+      },
+      {
+        question: "My ads are profitable but total sales aren’t growing. Can you fix that?",
+        answer:
+          "That’s usually a sign the account is only harvesting existing demand. We watch TACoS alongside ACoS, and grow through new keywords, category and competitor targeting, and Sponsored Brands, so ads raise organic sales instead of just taking credit for them.",
+      },
+      {
+        question: "What happens in the first 30 days?",
+        answer:
+          "Week 1: audit and margin review. Week 2: restructuring and negatives. Weeks 3–4: testing new keywords, bids and placements. You’ll have a written plan before we make major changes.",
+      },
+      {
+        question: "How soon will I see results, and what if I don’t?",
+        answer:
+          "Wasted spend usually drops within the first 2–4 weeks. Growth from new campaigns typically takes 60–90 days because Amazon needs data to optimize. If results aren’t on track, we’ll explain why and what we’re changing, and you’re free to leave on 30 days’ notice.",
+      },
+      {
+        question: "What reports will I get?",
+        answer:
+          "A weekly summary and a monthly review call covering spend, sales, ACoS, TACoS and what we changed and why, written in plain language.",
+      },
+      {
+        question: "Is there anything ads can’t fix?",
+        answer:
+          "Yes. Ads amplify what’s already on the page. If a listing has weak images, few reviews or uncompetitive pricing, or stock is running out, more ad spend won’t fix it. We’ll point these issues out in the audit.",
       },
       {
         question: "Do I need to give you my Amazon login?",
         answer:
           "No. You add us as a user in Seller Central and in your Amazon Ads account with the permissions you choose. You can remove our access at any time.",
-      },
-      {
-        question: "How soon will I see results?",
-        answer:
-          "Most accounts see wasted spend fall within the first 2–4 weeks, as we add negatives and fix bids. Bigger gains in sales and TACoS usually take 60–90 days of steady optimization.",
       },
       {
         question: "Do you manage Sponsored Brands, Sponsored Display and DSP?",

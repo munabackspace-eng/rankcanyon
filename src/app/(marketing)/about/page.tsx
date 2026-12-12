@@ -100,14 +100,14 @@ export default function AboutPage() {
                     idx < 3 && "lg:pr-8",
                   )}
                 >
-                  <dt className="order-2 mt-2 font-display text-sm font-bold text-white">
+                  <dt className="order-2 mt-2.5 font-display text-base font-bold text-white sm:text-[17px]">
                     {stat.label}
                   </dt>
                   <dd className="order-1 font-display text-3xl leading-none font-extrabold text-brand-400 sm:text-4xl">
                     {stat.value}
                   </dd>
                   {stat.description && (
-                    <p className="order-3 mt-1.5 text-xs leading-relaxed text-white/70">
+                    <p className="order-3 mt-2 text-sm leading-relaxed font-normal text-white sm:text-[15px]">
                       {stat.description}
                     </p>
                   )}

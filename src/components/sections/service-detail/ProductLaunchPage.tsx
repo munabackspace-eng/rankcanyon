@@ -474,13 +474,16 @@ export function ProductLaunchPage() {
                       </p>
                     </div>
 
-                    <dl className="mt-7 grid grid-cols-3 divide-x divide-navy-950/10 rounded-2xl bg-ice/75 px-2 py-4 text-center">
+                    <dl className="mt-7 grid min-h-[6.25rem] grid-cols-3 items-stretch divide-x divide-navy-950/10 rounded-2xl bg-ice/75 px-2 py-4 text-center sm:min-h-[6.75rem] sm:py-5">
                       {card.stats.map((stat) => (
-                        <div key={stat.label} className="px-1.5">
-                          <dt className="order-2 mt-1 text-[11px] leading-tight font-semibold text-navy-700 sm:text-xs">
+                        <div
+                          key={stat.label}
+                          className="flex flex-col items-center justify-start px-2"
+                        >
+                          <dt className="order-2 mt-3 text-[11px] leading-snug font-semibold text-navy-700 sm:text-xs">
                             {stat.label}
                           </dt>
-                          <dd className="order-1 font-display text-xl leading-none font-extrabold text-brand-600 sm:text-2xl">
+                          <dd className="order-1 font-display text-lg leading-none font-extrabold text-brand-600 sm:text-2xl">
                             {stat.value}
                           </dd>
                         </div>

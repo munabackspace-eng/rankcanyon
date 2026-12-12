@@ -49,7 +49,7 @@ export default function CaseStudiesPage() {
               <div
                 key={item.label}
                 className={cn(
-                  "flex flex-col justify-between border-b border-navy-950/10 p-6 sm:p-7 lg:border-b-0",
+                  "flex flex-col items-center justify-between border-b border-navy-950/10 p-6 text-center sm:items-start sm:p-7 sm:text-left lg:border-b-0",
                   idx % 2 === 0 && "sm:border-r sm:border-navy-950/10",
                   idx < 3 ? "lg:border-r lg:border-navy-950/10" : "lg:border-r-0",
                   idx >= 2 && "sm:border-b-0",
@@ -200,13 +200,16 @@ export default function CaseStudiesPage() {
                     </div>
 
                     {/* 3-Column Outcome Bar */}
-                    <dl className="mt-8 grid grid-cols-3 divide-x divide-navy-950/10 rounded-2xl bg-ice/75 px-3 py-4 text-center sm:px-5 sm:py-5">
+                    <dl className="mt-8 grid grid-cols-[minmax(0,0.9fr)_minmax(0,1.25fr)_minmax(0,0.9fr)] items-stretch divide-x divide-navy-950/10 rounded-2xl bg-ice/75 px-2 py-4 text-center sm:grid-cols-3 sm:px-5 sm:py-5">
                       {study.metrics.map((metric) => (
-                        <div key={metric.label} className="px-2">
-                          <dt className="order-2 mt-1 text-xs font-semibold text-navy-700 sm:text-[13px]">
+                        <div
+                          key={metric.label}
+                          className="flex min-w-0 flex-col items-center justify-start px-1.5 sm:px-2.5"
+                        >
+                          <dt className="order-2 mt-2.5 text-[11px] leading-snug font-semibold text-navy-700 sm:mt-3 sm:text-[13px]">
                             {metric.label}
                           </dt>
-                          <dd className="order-1 font-display text-2xl leading-none font-extrabold text-navy-950 sm:text-3xl">
+                          <dd className="order-1 font-display text-[15px] leading-none font-extrabold tracking-tight whitespace-nowrap text-navy-950 min-[400px]:text-base sm:text-2xl lg:text-[1.7rem]">
                             {metric.value}
                           </dd>
                         </div>

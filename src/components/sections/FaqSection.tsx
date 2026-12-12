@@ -73,16 +73,13 @@ export function FaqSection({
   return (
     <section
       aria-labelledby="faq-heading"
-      className="w-full bg-background py-16 text-white sm:py-24"
+      className={cn(
+        "relative w-full overflow-x-clip bg-black py-14 text-white sm:py-20 lg:py-24",
+        tone === "surface" && "bg-black",
+      )}
     >
       <Container>
-        <div
-          className={cn(
-            "relative overflow-x-clip rounded-3xl border border-white/10 bg-black px-6 py-12 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] sm:rounded-[2rem] sm:px-12 sm:py-16 lg:px-16 lg:py-20 xl:px-20",
-            tone === "surface" && "bg-black",
-          )}
-        >
-          <div className="relative z-10 grid items-stretch gap-10 lg:grid-cols-[minmax(0,1fr)_2px_minmax(0,1.35fr)] lg:gap-12 xl:gap-16">
+        <div className="relative z-10 grid items-stretch gap-10 lg:grid-cols-[minmax(0,1fr)_2px_minmax(0,1.35fr)] lg:gap-12 xl:gap-16">
             {/* Left column: Top editorial content + bottom showcase image */}
             <div
               className={cn(
@@ -141,7 +138,6 @@ export function FaqSection({
             <div className="flex flex-col justify-start">
               <FaqAccordion faqs={faqs} initialVisibleCount={initialVisibleCount} />
             </div>
-          </div>
         </div>
       </Container>
 

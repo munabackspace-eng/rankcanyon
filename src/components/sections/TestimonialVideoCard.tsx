@@ -77,8 +77,7 @@ export function TestimonialVideoCard() {
       />
 
       {/* Top-left live reel pill */}
-      <div className="pointer-events-none absolute top-4 left-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-navy-950/65 px-3 py-1.5 backdrop-blur-md">
-        <span className="size-2 rounded-full bg-brand-500 shadow-[0_0_8px_#2aabe2]" />
+      <div className="pointer-events-none absolute top-4 left-4 inline-flex items-center rounded-full border border-white/15 bg-navy-950/65 px-3 py-1.5 backdrop-blur-md">
         <span className="font-display text-[11px] font-bold tracking-[0.08em] text-white uppercase">
           Founder Reel
         </span>

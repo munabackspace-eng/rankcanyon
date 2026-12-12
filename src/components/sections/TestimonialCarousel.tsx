@@ -53,14 +53,14 @@ export function TestimonialCarousel({ testimonials }: { testimonials: Testimonia
       onMouseLeave={() => setIsPaused(false)}
       onFocusCapture={() => setIsPaused(true)}
       onBlurCapture={() => setIsPaused(false)}
-      className="relative flex w-full flex-col justify-between rounded-t-[1.75rem] rounded-bl-[1.75rem] border-2 border-[#111113] bg-background p-7 shadow-[7px_8px_0_0_#111113] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[9px_10px_0_0_#111113] sm:p-10"
+      className="relative flex w-full flex-col justify-between rounded-[1.75rem] border-2 border-[#111113] bg-background p-6 shadow-[5px_6px_0_0_#111113] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[7px_8px_0_0_#111113] sm:p-10 sm:shadow-[7px_8px_0_0_#111113] sm:hover:shadow-[9px_10px_0_0_#111113]"
     >
       <Quote
         aria-hidden="true"
-        className="absolute top-8 right-8 size-10 text-navy-950 opacity-10"
+        className="absolute top-6 right-6 size-8 text-navy-950 opacity-10 sm:top-8 sm:right-8 sm:size-10"
       />
 
-      <div aria-live="polite" className="relative min-h-[16rem] sm:min-h-[14.5rem]">
+      <div aria-live="polite" className="relative min-h-[13.5rem] sm:min-h-[14.5rem]">
         <AnimatePresence mode="wait" initial={false} custom={direction}>
           <m.figure
             key={index}
@@ -73,10 +73,10 @@ export function TestimonialCarousel({ testimonials }: { testimonials: Testimonia
             aria-label={`${index + 1} of ${count}`}
           >
             <StarRating rating={current.rating} />
-            <blockquote className="mt-5 text-lg leading-relaxed font-medium text-navy-950 sm:text-xl">
+            <blockquote className="mt-4 text-base leading-relaxed font-medium text-navy-950 sm:mt-5 sm:text-xl">
               “{current.quote}”
             </blockquote>
-            <figcaption className="mt-7 flex items-center gap-4">
+            <figcaption className="mt-6 flex items-center gap-3.5 sm:mt-7 sm:gap-4">
               {current.avatar ? (
                 <span className="size-12 shrink-0 overflow-hidden rounded-full border border-border bg-ice shadow-card">
                   <Image
@@ -110,7 +110,7 @@ export function TestimonialCarousel({ testimonials }: { testimonials: Testimonia
         </AnimatePresence>
       </div>
 
-      <div className="mt-8 flex items-center justify-between border-t border-border pt-6">
+      <div className="mt-6 flex items-center justify-between border-t border-border pt-5 sm:mt-8 sm:pt-6">
         <div className="flex items-center gap-2">
           {testimonials.map((t, i) => {
             const isActive = i === index;
