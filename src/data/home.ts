@@ -148,9 +148,9 @@ export const testimonials: Testimonial[] = [
 
 export const homeFaqs: Faq[] = [
   {
-    question: "What types of brands does RankCanyon work with?",
+    question: "What does RankCanyon do?",
     answer:
-      "We work with emerging sellers, established businesses, and growing brands looking to improve their marketplace performance. Our strategies are tailored to each brand's goals, challenges, and growth stage.",
+      "RankCanyon is a full-service e-commerce agency that runs and grows brands on Amazon, Walmart, eBay, Shopify and TikTok Shop. We handle account management, advertising, product launches, listing and A+ content, and product video, so one team covers everything from setup to scaling.",
   },
   {
     question: "What services does RankCanyon offer?",
@@ -158,24 +158,34 @@ export const homeFaqs: Faq[] = [
       "We provide comprehensive e-commerce solutions, including marketplace management, Amazon PPC management, listing optimization and SEO, product image and creative design, A+ Content, Brand Store design, and product video production.",
   },
   {
+    question: "What types of brands does RankCanyon work with?",
+    answer:
+      "We work with emerging sellers, established businesses, and growing brands looking to improve their marketplace performance. Our strategies are tailored to each brand's goals, challenges, and growth stage.",
+  },
+  {
     question: "How much do your services cost?",
     answer:
       "Our pricing depends on the services required, marketplace complexity, advertising budget, and scope of work. We create tailored solutions based on your business needs and growth objectives.",
   },
   {
-    question: "What does RankCanyon do?",
+    question: "Which marketplaces do you manage, and can you help me expand to a new one?",
     answer:
-      "RankCanyon is a full-service e-commerce agency that runs and grows brands on Amazon, Walmart, eBay, Shopify and TikTok Shop. We handle account management, advertising, product launches, listing and A+ content, and product video, so one team covers everything from setup to scaling.",
+      "We manage Amazon, Walmart, eBay, TikTok Shop and Shopify. For expansion, we handle account setup, catalog and listing migration, compliance requirements and a launch ad plan and adapt your listings to each marketplace’s own search and customer behavior, instead of copying your Amazon listings over.",
+  },
+  {
+    question: "How do we get started with RankCanyon?",
+    answer:
+      "Getting started is simple. Book a free consultation with our team, share your business goals and current challenges, and we'll assess your requirements before recommending a suitable growth strategy.",
+  },
+  {
+    question: "Do you help brands expand into new marketplaces?",
+    answer:
+      "Yes. We help brands explore and expand into new marketplaces by developing tailored strategies for market entry, product listings, advertising, and marketplace operations. Our goal is to make expansion more structured and sustainable.",
   },
   {
     question: "Can I hire you for just one service, like PPC or A+ content?",
     answer:
       "Yes. You can hire us for a single service such as PPC, a launch or creative work, or have us manage the whole account. Most brands start with one service and expand once they see results.",
-  },
-  {
-    question: "Which marketplaces do you manage, and can you help me expand to a new one?",
-    answer:
-      "We manage Amazon, Walmart, eBay, TikTok Shop and Shopify. For expansion, we handle account setup, catalog and listing migration, compliance requirements and a launch ad plan and adapt your listings to each marketplace’s own search and customer behavior, instead of copying your Amazon listings over.",
   },
   {
     question: "Do I have to sign a long-term contract?",
@@ -211,15 +221,5 @@ export const homeFaqs: Faq[] = [
     question: "How do we get started?",
     answer:
       "Book a free audit. We’ll review your listings, ads and account health across your marketplaces, then send you a written action plan within 3 days. If you decide to work with us, onboarding takes about 5 days.",
-  },
-  {
-    question: "How do we get started with RankCanyon?",
-    answer:
-      "Getting started is simple. Book a free consultation with our team, share your business goals and current challenges, and we'll assess your requirements before recommending a suitable growth strategy.",
-  },
-  {
-    question: "Do you help brands expand into new marketplaces?",
-    answer:
-      "Yes. We help brands explore and expand into new marketplaces by developing tailored strategies for market entry, product listings, advertising, and marketplace operations. Our goal is to make expansion more structured and sustainable.",
   },
 ];
