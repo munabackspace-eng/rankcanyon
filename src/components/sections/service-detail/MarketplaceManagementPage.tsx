@@ -14,9 +14,7 @@ import {
   Receipt,
   RotateCcw,
   ShieldCheck,
-  ShoppingBag,
   Sparkles,
-  Store,
   Wrench,
 } from "lucide-react";
 import Link from "next/link";
@@ -28,6 +26,7 @@ import {
 } from "@/components/sections/service-detail/MarketplaceHeroVisual";
 import { BreadcrumbSchema } from "@/components/shared/BreadcrumbSchema";
 import { InteractiveSpotlightList } from "@/components/shared/InteractiveSpotlightList";
+import { MarketplaceBrandLogo } from "@/components/shared/MarketplaceBrandLogos";
 import { Reveal } from "@/components/shared/Reveal";
 import { ServiceHeroMarquee } from "@/components/shared/ServiceHeroMarquee";
 import { ButtonLink } from "@/components/ui/Button";
@@ -221,20 +220,10 @@ export function MarketplaceManagementPage() {
                   >
                     <div>
                       <div className="flex items-center justify-between gap-3">
-                        <span className="inline-flex items-center gap-2 rounded-xl border border-navy-950/15 bg-background px-3 py-1.5 font-display text-xs font-extrabold tracking-wider text-navy-950">
-                          {platform.id === "shopify" ? (
-                            <ShoppingBag
-                              aria-hidden="true"
-                              className="size-3.5 text-brand-600"
-                            />
-                          ) : (
-                            <Store
-                              aria-hidden="true"
-                              className="size-3.5 text-brand-600"
-                            />
-                          )}
-                          {platform.badge}
-                        </span>
+                        <MarketplaceBrandLogo
+                          platform={platform.id}
+                          className="h-10 min-w-[2.75rem] px-2.5 sm:h-10 sm:px-2.5"
+                        />
 
                         <span
                           aria-hidden="true"

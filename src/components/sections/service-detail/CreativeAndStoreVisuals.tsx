@@ -30,251 +30,76 @@ export function CreativeHeroStage() {
   const prefersReducedMotion = Boolean(useReducedMotion());
 
   return (
-    <m.div
-      className="relative mx-auto h-[410px] w-full max-w-[34rem] sm:h-[470px] lg:h-[495px] lg:max-w-none"
-      variants={stageVariants}
-      initial="hidden"
-      animate="visible"
-    >
-      {/* Top-Center: 7-Image Listing Gallery Manager */}
-      <m.div
-        variants={cardPopVariants}
-        className="absolute top-0 left-1/2 z-10 w-[14.75rem] -translate-x-1/2 sm:w-[16.5rem] xl:w-[17.25rem]"
-      >
+    <div className="relative mx-auto h-[430px] w-full max-w-[36rem] sm:h-[490px] lg:h-[520px] lg:max-w-none">
+      {/* Top-Center: 7-Image Listing Gallery Manager (studio spread upward from center) */}
+      <div className="absolute top-0 left-1/2 z-10 w-[15.5rem] -translate-x-1/2 sm:w-[17.5rem] xl:w-[19rem]">
         <m.div
-          animate={prefersReducedMotion ? undefined : { y: [0, -8, 0] }}
+          initial={prefersReducedMotion ? false : { opacity: 0.2, y: 64 }}
+          animate={{ opacity: 1, y: 0 }}
           transition={{
-            duration: 4.2,
-            repeat: Number.POSITIVE_INFINITY,
-            ease: "easeInOut",
+            opacity: { duration: 0.2, ease: "easeOut" },
+            y: { type: "spring", stiffness: 110, damping: 16, delay: 0.04 },
           }}
-          className="rounded-2xl border border-navy-950/10 bg-background p-3.5 shadow-[0_16px_38px_-12px_rgba(16,32,56,0.15)]"
         >
-          <svg viewBox="0 0 268 198" fill="none" aria-hidden="true" className="size-full">
-            <circle cx="15" cy="18" r="5" fill="#2AABE2" />
-            <text
-              x="27"
-              y="22"
-              fill="#232020"
-              fontSize="10.5"
-              fontWeight="800"
-              letterSpacing="0.04em"
-            >
-              7-IMAGE LISTING SET
-            </text>
-            <rect x="184" y="6" width="76" height="22" rx="11" fill="#111113" />
-            <text
-              x="222"
-              y="20.5"
-              textAnchor="middle"
-              fill="#FFFFFF"
-              fontSize="9.5"
-              fontWeight="800"
-            >
-              MAIN + 6
-            </text>
-
-            {/* Gallery 2x3 Grid */}
-            <rect x="8" y="34" width="252" height="116" rx="13" fill="#F4F4F4" />
-
-            {/* Slot 1: Main White-BG Hero */}
-            <rect
-              x="16"
-              y="42"
-              width="74"
-              height="100"
-              rx="10"
-              fill="#FFFFFF"
-              stroke="#2AABE2"
-              strokeWidth="1.75"
+          <div className="overflow-hidden rounded-2xl border border-navy-950/10 bg-background shadow-[0_18px_42px_-12px_rgba(16,32,56,0.16)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_50px_-12px_rgba(42,171,226,0.28)]">
+            <Image
+              src="/images/product-photography-video-ugc-production/Product Images & Videos 1.webp"
+              alt="7-image marketplace product listing set designed to win clicks and close sales"
+              width={1209}
+              height={967}
+              preload
+              unoptimized
+              className="block h-auto w-full"
             />
-            <rect x="41" y="62" width="24" height="40" rx="6" fill="#2AABE2" />
-            <rect x="46" y="55" width="14" height="6" rx="2" fill="#111113" />
-            <rect x="24" y="116" width="58" height="17" rx="8.5" fill="#111113" />
-            <text
-              x="53"
-              y="127.5"
-              textAnchor="middle"
-              fill="#FFFFFF"
-              fontSize="8"
-              fontWeight="800"
-            >
-              MAIN HERO
-            </text>
-
-            {/* Slots 2-5: Infographics, Lifestyle, Dimensions, Comparison */}
-            {[
-              { x: 98, y: 42, label: "02 Benefit", accent: "#EBF5FB" },
-              { x: 178, y: 42, label: "03 Specs", accent: "#FFFFFF" },
-              { x: 98, y: 95, label: "04 Lifestyle", accent: "#FFFFFF" },
-              { x: 178, y: 95, label: "05 Size", accent: "#EBF5FB" },
-            ].map((slot) => (
-              <g key={slot.label}>
-                <rect
-                  x={slot.x}
-                  y={slot.y}
-                  width="74"
-                  height="47"
-                  rx="8.5"
-                  fill={slot.accent}
-                />
-                <circle cx={slot.x + 14} cy={slot.y + 16} r="4.5" fill="#2AABE2" />
-                <rect
-                  x={slot.x + 24}
-                  y={slot.y + 13}
-                  width="38"
-                  height="5.5"
-                  rx="2.75"
-                  fill="#232020"
-                />
-                <text
-                  x={slot.x + 37}
-                  y={slot.y + 36}
-                  textAnchor="middle"
-                  fill="#1E609E"
-                  fontSize="8.5"
-                  fontWeight="800"
-                >
-                  {slot.label}
-                </text>
-              </g>
-            ))}
-
-            <rect x="8" y="158" width="122" height="32" rx="10" fill="#2AABE2" />
-            <text
-              x="69"
-              y="178"
-              textAnchor="middle"
-              fill="#FFFFFF"
-              fontSize="10"
-              fontWeight="800"
-            >
-              Win the Click
-            </text>
-            <rect
-              x="138"
-              y="158"
-              width="122"
-              height="32"
-              rx="10"
-              fill="#111113"
-            />
-            <text
-              x="199"
-              y="178"
-              textAnchor="middle"
-              fill="#FFFFFF"
-              fontSize="10"
-              fontWeight="800"
-            >
-              Close the Sale
-            </text>
-          </svg>
+          </div>
         </m.div>
-      </m.div>
+      </div>
 
-      {/* Middle-Right: Listing Video + 9:16 UGC Player */}
-      <m.div
-        variants={cardPopVariants}
-        className="absolute top-[42%] right-0 z-20 w-[13.25rem] sm:w-[15rem] xl:w-[15.5rem]"
-      >
+      {/* Middle-Right: Listing Video + 9:16 UGC Player (studio spread right from center) */}
+      <div className="absolute top-[41%] right-0 z-20 w-[14.75rem] sm:w-[16.75rem] xl:w-[18rem]">
         <m.div
-          animate={prefersReducedMotion ? undefined : { y: [0, 8, 0] }}
+          initial={prefersReducedMotion ? false : { opacity: 0.2, x: -72, y: -24 }}
+          animate={{ opacity: 1, x: 0, y: 0 }}
           transition={{
-            duration: 4.6,
-            delay: 0.35,
-            repeat: Number.POSITIVE_INFINITY,
-            ease: "easeInOut",
+            opacity: { duration: 0.2, delay: 0.1, ease: "easeOut" },
+            x: { type: "spring", stiffness: 105, damping: 16, delay: 0.1 },
+            y: { type: "spring", stiffness: 105, damping: 16, delay: 0.1 },
           }}
-          className="rounded-2xl border border-navy-950/10 bg-background p-3.5 shadow-[0_16px_38px_-12px_rgba(16,32,56,0.16)]"
         >
-          <svg viewBox="0 0 248 188" fill="none" aria-hidden="true" className="size-full">
-            <rect x="8" y="6" width="118" height="22" rx="11" fill="#2AABE2" />
-            <text
-              x="67"
-              y="20.5"
-              textAnchor="middle"
-              fill="#FFFFFF"
-              fontSize="9.5"
-              fontWeight="800"
-            >
-              VIDEO &amp; UGC
-            </text>
-            <text
-              x="196"
-              y="21"
-              textAnchor="middle"
-              fill="#232020"
-              fontSize="10"
-              fontWeight="800"
-            >
-              16:9 · 9:16
-            </text>
-
-            {/* Video Stage */}
-            <rect x="8" y="36" width="152" height="104" rx="12" fill="#111113" />
-            <circle cx="84" cy="82" r="20" fill="#2AABE2" fillOpacity="0.22" />
-            <circle cx="84" cy="82" r="14" fill="#2AABE2" />
-            <path d="M81 76.5L90.5 82L81 87.5V76.5Z" fill="#FFFFFF" />
-            <rect x="20" y="120" width="128" height="8" rx="4" fill="#FFFFFF" fillOpacity="0.16" />
-            <rect x="20" y="120" width="84" height="8" rx="4" fill="#2AABE2" />
-
-            {/* 9:16 Vertical UGC Frame */}
-            <rect
-              x="168"
-              y="36"
-              width="72"
-              height="104"
-              rx="12"
-              fill="#EBF5FB"
-              stroke="#2AABE2"
-              strokeWidth="1.5"
+          <div className="overflow-hidden rounded-2xl border border-navy-950/10 bg-background shadow-[0_18px_42px_-12px_rgba(16,32,56,0.18)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_50px_-12px_rgba(42,171,226,0.28)]">
+            <Image
+              src="/images/product-photography-video-ugc-production/Product Images & Videos 2.webp"
+              alt="16:9 product listing video and 9:16 TikTok UGC production showcase"
+              width={1209}
+              height={967}
+              preload
+              unoptimized
+              className="block h-auto w-full"
             />
-            <rect x="180" y="48" width="48" height="58" rx="8" fill="#FFFFFF" />
-            <circle cx="204" cy="77" r="10" fill="#111113" />
-            <path d="M202 73L208 77L202 81V73Z" fill="#FFFFFF" />
-            <text
-              x="204"
-              y="124"
-              textAnchor="middle"
-              fill="#1E609E"
-              fontSize="8.5"
-              fontWeight="800"
-            >
-              TikTok · UGC
-            </text>
-
-            <rect x="8" y="148" width="232" height="32" rx="10" fill="#111113" />
-            <text
-              x="124"
-              y="168"
-              textAnchor="middle"
-              fill="#FFFFFF"
-              fontSize="10"
-              fontWeight="800"
-            >
-              Script · Captions · Motion Graphics
-            </text>
-          </svg>
+          </div>
         </m.div>
-      </m.div>
+      </div>
 
-      {/* Bottom-Left: Platform Rules & Commercial Rights */}
-      <m.div
-        variants={cardPopVariants}
-        className="absolute bottom-1 left-0 z-20 w-[12.5rem] sm:bottom-2 sm:w-[14rem] xl:w-[14.5rem]"
-      >
+      {/* Bottom-Left: Platform Rules & Commercial Rights (studio spread left from center) */}
+      <div className="absolute bottom-1 left-0 z-20 w-[13.5rem] sm:bottom-2 sm:w-[14.75rem] xl:w-[15.5rem]">
         <m.div
-          animate={prefersReducedMotion ? undefined : { y: [0, -7, 0] }}
+          initial={prefersReducedMotion ? false : { opacity: 0.2, x: 72, y: -36 }}
+          animate={{ opacity: 1, x: 0, y: 0 }}
           transition={{
-            duration: 4,
-            delay: 0.7,
-            repeat: Number.POSITIVE_INFINITY,
-            ease: "easeInOut",
+            opacity: { duration: 0.2, delay: 0.18, ease: "easeOut" },
+            x: { type: "spring", stiffness: 105, damping: 16, delay: 0.18 },
+            y: { type: "spring", stiffness: 105, damping: 16, delay: 0.18 },
           }}
-          className="rounded-2xl border border-navy-950/10 bg-background p-3.5 shadow-[0_16px_38px_-12px_rgba(16,32,56,0.14)]"
         >
-          <svg viewBox="0 0 228 180" fill="none" aria-hidden="true" className="size-full">
+          <div className="rounded-2xl border border-navy-950/10 bg-background p-3.5 shadow-[0_18px_42px_-12px_rgba(16,32,56,0.15)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_50px_-12px_rgba(42,171,226,0.25)]">
+            <svg
+              viewBox="0 0 228 180"
+              fill="none"
+              shapeRendering="geometricPrecision"
+              textRendering="geometricPrecision"
+              aria-hidden="true"
+              className="size-full"
+            >
             <text
               x="114"
               y="19"
@@ -338,10 +163,11 @@ export function CreativeHeroStage() {
             >
               Full Commercial Rights
             </text>
-          </svg>
+            </svg>
+          </div>
         </m.div>
-      </m.div>
-    </m.div>
+      </div>
+    </div>
   );
 }
 
@@ -352,40 +178,29 @@ const CREATIVE_SLIDES = [
   {
     id: "infographic",
     tab: "Infographic Callouts",
-    image: "/images/hero/card-4.jpg",
+    image:
+      "/images/product-photography-video-ugc-production/Infographic Callouts.webp",
     alt: "Marketplace product infographic with mobile-readable feature callouts",
     badge: "Slot 03 · Feature Infographic",
     caption: "Short, mobile-readable callouts that answer buyer objections fast",
-    pins: [
-      { top: "18%", left: "12%", text: "Clinically Dosed Formula" },
-      { top: "48%", right: "10%", text: "Easy-Read Mobile Specs" },
-      { bottom: "18%", left: "14%", text: "3rd-Party Lab Verified" },
-    ],
   },
   {
     id: "lifestyle",
     tab: "Lifestyle Scene",
-    image: "/images/hero/card-5.jpg",
+    image: "/images/product-photography-video-ugc-production/Lifestyle Scene.webp",
     alt: "Product lifestyle photography showing real-world daily use",
     badge: "Slot 04 · Lifestyle Photography",
     caption: "Real-world context so shoppers picture the product in their own life",
-    pins: [
-      { top: "20%", right: "12%", text: "Natural Lighting & Scale" },
-      { bottom: "20%", left: "12%", text: "Builds Buying Confidence" },
-    ],
   },
   {
     id: "video",
     tab: "Listing Video & UGC",
-    image: "/images/hero/card-2.jpg",
+    image:
+      "/images/product-photography-video-ugc-production/Listing Video & UGC.webp",
     alt: "Product demonstration and vertical UGC video frame",
     badge: "Video · 16:9 Gallery & 9:16 UGC",
     caption: "Scripted hooks, sound-off captions and creator cuts for ads & PDPs",
     isVideo: true,
-    pins: [
-      { top: "18%", left: "12%", text: "3-Second Scroll Hook" },
-      { bottom: "18%", right: "12%", text: "Sound-Off Captions" },
-    ],
   },
 ] as const;
 
@@ -451,11 +266,12 @@ export function CreativeSlideConsole() {
           alt={active.alt}
           fill
           sizes="(min-width: 1024px) 540px, 100vw"
+          unoptimized
           className="object-cover transition-all duration-500"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-black/15"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent"
         />
 
         {"isVideo" in active && active.isVideo && (
@@ -468,23 +284,6 @@ export function CreativeSlideConsole() {
             </span>
           </div>
         )}
-
-        {/* Crisp Infographic Callout Pills */}
-        {active.pins.map((pin) => (
-          <span
-            key={pin.text}
-            style={{
-              top: "top" in pin ? pin.top : undefined,
-              bottom: "bottom" in pin ? pin.bottom : undefined,
-              left: "left" in pin ? pin.left : undefined,
-              right: "right" in pin ? pin.right : undefined,
-            }}
-            className="pointer-events-none absolute inline-flex items-center gap-1.5 rounded-full border border-white/40 bg-background/95 px-3 py-1 font-display text-[11px] font-extrabold text-navy-950 shadow-md backdrop-blur-xs sm:text-xs"
-          >
-            <span className="size-2 rounded-full bg-brand-500" />
-            {pin.text}
-          </span>
-        ))}
 
         <div className="absolute inset-x-3 bottom-3 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-black/75 px-3.5 py-2 text-white backdrop-blur-xs">
           <span className="font-display text-xs font-extrabold text-brand-400">

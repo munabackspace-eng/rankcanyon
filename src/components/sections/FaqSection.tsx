@@ -28,7 +28,7 @@ type FaqSectionProps = {
 const DEFAULT_TITLE = "Frequently Asked Questions & Answers";
 const DEFAULT_DESCRIPTION =
   "Find answers to common questions about our services, strategies, pricing, and how we help e-commerce brands grow.";
-const DEFAULT_IMAGE_SRC = "/images/hero/collage-1.jpg";
+const DEFAULT_IMAGE_SRC = "/faq.webp";
 const DEFAULT_IMAGE_ALT =
   "RankCanyon e-commerce strategists reviewing marketplace analytics and brand packaging";
 
@@ -62,13 +62,13 @@ export function FaqSection({
 
   const resolvedHeading = isDefaultHeading
     ? {
-        lead: "Frequently Asked Questions &",
-        accent: "Answers",
-      }
+      lead: "Frequently Asked Questions &",
+      accent: "Answers",
+    }
     : {
-        lead: headingLead ?? splitHeading(title).lead,
-        accent: headingAccent ?? splitHeading(title).accent,
-      };
+      lead: headingLead ?? splitHeading(title).lead,
+      accent: headingAccent ?? splitHeading(title).accent,
+    };
 
   return (
     <section
@@ -80,64 +80,65 @@ export function FaqSection({
     >
       <Container>
         <div className="relative z-10 grid items-stretch gap-10 lg:grid-cols-[minmax(0,1fr)_2px_minmax(0,1.35fr)] lg:gap-12 xl:gap-16">
-            {/* Left column: Top editorial content + bottom showcase image */}
+          {/* Left column: Top editorial content + bottom showcase image */}
+          <div
+            className={cn(
+              "flex flex-col gap-7",
+              hasExpandableList && "lg:sticky lg:top-28 lg:self-start",
+            )}
+          >
+            <div className="w-full">
+              <h2
+                id="faq-heading"
+                className="text-3xl sm:text-5xl lg:text-[3.25rem] w-full leading-[1.14] font-extrabold tracking-tight text-wrap text-white"
+              >
+                {resolvedHeading.lead && <>{resolvedHeading.lead} </>}
+                <span className="text-brand-400">{resolvedHeading.accent}</span>
+              </h2>
+
+              <p className="mt-4 w-full text-base leading-relaxed text-white/80 sm:text-[1.0625rem]">
+                {description}
+              </p>
+
+              <div className="mt-6">
+                <Link
+                  href={ctaHref}
+                  className="inline-flex h-12 items-center justify-center rounded-[7px] bg-brand-500 px-8 font-display text-[13.5px] font-semibold text-white shadow-[0_12px_26px_-6px_rgba(8,20,38,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1f98cd]"
+                >
+                  {ctaLabel}
+                </Link>
+              </div>
+            </div>
+
             <div
               className={cn(
-                "flex flex-col gap-7",
-                hasExpandableList && "lg:sticky lg:top-28 lg:self-start",
+                "relative w-full overflow-hidden rounded-2xl border border-white/12 bg-white/5 shadow-[0_18px_40px_-16px_rgba(0,0,0,0.65)]",
+                hasExpandableList
+                  ? "aspect-[4/3]"
+                  : "min-h-[14rem] flex-1 sm:min-h-[16rem] lg:min-h-[13rem]",
               )}
             >
-              <div className="w-full">
-                <h2
-                  id="faq-heading"
-                  className="text-3xl sm:text-5xl lg:text-[3.25rem] w-full leading-[1.14] font-extrabold tracking-tight text-wrap text-white"
-                >
-                  {resolvedHeading.lead && <>{resolvedHeading.lead} </>}
-                  <span className="text-brand-400">{resolvedHeading.accent}</span>
-                </h2>
-
-                <p className="mt-4 w-full text-base leading-relaxed text-white/80 sm:text-[1.0625rem]">
-                  {description}
-                </p>
-
-                <div className="mt-6">
-                  <Link
-                    href={ctaHref}
-                    className="inline-flex h-12 items-center justify-center rounded-[7px] bg-brand-500 px-8 font-display text-[13.5px] font-semibold text-white shadow-[0_12px_26px_-6px_rgba(8,20,38,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1f98cd]"
-                  >
-                    {ctaLabel}
-                  </Link>
-                </div>
-              </div>
-
-              <div
-                className={cn(
-                  "relative w-full overflow-hidden rounded-2xl border border-white/12 bg-white/5 shadow-[0_18px_40px_-16px_rgba(0,0,0,0.65)]",
-                  hasExpandableList
-                    ? "aspect-[16/10]"
-                    : "min-h-[14rem] flex-1 sm:min-h-[16rem] lg:min-h-[13rem]",
-                )}
-              >
-                <Image
-                  src={imageSrc}
-                  alt={imageAlt}
-                  fill
-                  sizes="(min-width: 1280px) 440px, (min-width: 1024px) 38vw, 92vw"
-                  className="object-cover object-center"
-                />
-              </div>
+              <Image
+                src={imageSrc}
+                alt={imageAlt}
+                fill
+                sizes="(min-width: 1280px) 440px, (min-width: 1024px) 38vw, 92vw"
+                unoptimized
+                className="object-cover object-center"
+              />
             </div>
+          </div>
 
-            {/* Signature accent divider (#2AABE2) */}
-            <div
-              aria-hidden="true"
-              className="h-[2px] w-full bg-brand-400/80 lg:h-auto lg:w-[2px]"
-            />
+          {/* Signature accent divider (#2AABE2) */}
+          <div
+            aria-hidden="true"
+            className="h-[2px] w-full bg-brand-400/80 lg:h-auto lg:w-[2px]"
+          />
 
-            {/* Right column: Clean horizontal-divided FAQ accordion */}
-            <div className="flex flex-col justify-start">
-              <FaqAccordion faqs={faqs} initialVisibleCount={initialVisibleCount} />
-            </div>
+          {/* Right column: Clean horizontal-divided FAQ accordion */}
+          <div className="flex flex-col justify-start">
+            <FaqAccordion faqs={faqs} initialVisibleCount={initialVisibleCount} />
+          </div>
         </div>
       </Container>
 

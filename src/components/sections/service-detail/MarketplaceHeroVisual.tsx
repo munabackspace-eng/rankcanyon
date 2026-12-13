@@ -5,24 +5,24 @@ import { useState } from "react";
 import { cn } from "@/lib/utils";
 
 const stageVariants: Variants = {
-  hidden: { opacity: 0, scale: 0.92 },
+  hidden: { opacity: 1 },
   visible: {
     opacity: 1,
-    scale: 1,
     transition: {
-      duration: 0.55,
-      ease: [0.22, 1, 0.36, 1],
-      staggerChildren: 0.14,
+      staggerChildren: 0.06,
     },
   },
 };
 
 const cardPopVariants: Variants = {
-  hidden: { opacity: 0, scale: 0.78 },
+  hidden: { opacity: 0.2, scale: 0.25 },
   visible: {
     opacity: 1,
     scale: 1,
-    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
+    transition: {
+      opacity: { duration: 0.2, ease: "easeOut" },
+      scale: { duration: 1.15, ease: [0.16, 1, 0.3, 1] },
+    },
   },
 };
 
@@ -32,27 +32,28 @@ function MultiChannelHubSvg() {
       viewBox="0 0 264 202"
       fill="none"
       shapeRendering="geometricPrecision"
+      textRendering="geometricPrecision"
       aria-label="Multi-marketplace catalog and inventory sync hub"
       className="size-full"
     >
-      <circle cx="15" cy="18" r="5" fill="#2AABE2" />
+      <circle cx="12" cy="18" r="4.5" fill="#2AABE2" />
       <text
-        x="27"
-        y="22"
+        x="22"
+        y="21.5"
         fill="#232020"
-        fontSize="10.5"
+        fontSize="9.2"
         fontWeight="800"
-        letterSpacing="0.05em"
+        letterSpacing="0.03em"
       >
         MULTI-MARKETPLACE SYNC
       </text>
-      <rect x="184" y="6" width="70" height="22" rx="11" fill="#111113" />
+      <rect x="188" y="6" width="68" height="22" rx="11" fill="#111113" />
       <text
-        x="219"
+        x="222"
         y="20.5"
         textAnchor="middle"
         fill="#FFFFFF"
-        fontSize="9.5"
+        fontSize="9"
         fontWeight="800"
       >
         7 CHANNELS
@@ -163,6 +164,7 @@ function AccountHealthShieldSvg() {
       viewBox="0 0 248 196"
       fill="none"
       shapeRendering="geometricPrecision"
+      textRendering="geometricPrecision"
       aria-label="Account health and suppressed listing protection graphic"
       className="size-full"
     >
@@ -240,6 +242,7 @@ function InventoryOrdersSvg() {
       viewBox="0 0 232 190"
       fill="none"
       shapeRendering="geometricPrecision"
+      textRendering="geometricPrecision"
       aria-label="FBA, WFS inventory and order monitoring graphic"
       className="size-full"
     >
@@ -329,11 +332,17 @@ export function MarketplaceHeroStage() {
       animate="visible"
     >
       {/* Top-Center: Multi-Marketplace Hub */}
-      <div className="absolute top-0 left-1/2 z-10 w-[14.25rem] -translate-x-1/2 sm:w-[16rem] xl:w-[16.75rem]">
+      <div className="absolute top-0 left-1/2 z-10 w-[14.75rem] -translate-x-1/2 sm:w-[16.75rem] xl:w-[17.5rem]">
         <m.div variants={cardPopVariants}>
           <m.div
             animate={prefersReducedMotion ? undefined : { y: [0, -8, 0] }}
-            transition={{ duration: 4.2, repeat: Number.POSITIVE_INFINITY, ease: "easeInOut" }}
+            transition={{
+              duration: 4.2,
+              delay: 1.2,
+              repeat: Number.POSITIVE_INFINITY,
+              ease: "easeInOut",
+            }}
+            style={{ backfaceVisibility: "hidden" }}
             className="rounded-2xl border border-navy-950/10 bg-background p-3.5 shadow-[0_16px_38px_-12px_rgba(16,32,56,0.15)]"
           >
             <MultiChannelHubSvg />
@@ -342,16 +351,17 @@ export function MarketplaceHeroStage() {
       </div>
 
       {/* Middle-Right: Account Health Shield */}
-      <div className="absolute top-[41%] right-0 z-20 w-[13.25rem] sm:w-[15rem] xl:w-[15.5rem]">
+      <div className="absolute top-[41%] right-0 z-20 w-[13.75rem] sm:w-[15.5rem] xl:w-[16.25rem]">
         <m.div variants={cardPopVariants}>
           <m.div
             animate={prefersReducedMotion ? undefined : { y: [0, 8, 0] }}
             transition={{
               duration: 4.6,
-              delay: 0.35,
+              delay: 1.55,
               repeat: Number.POSITIVE_INFINITY,
               ease: "easeInOut",
             }}
+            style={{ backfaceVisibility: "hidden" }}
             className="rounded-2xl border border-navy-950/10 bg-background p-3.5 shadow-[0_16px_38px_-12px_rgba(16,32,56,0.16)]"
           >
             <AccountHealthShieldSvg />
@@ -360,16 +370,17 @@ export function MarketplaceHeroStage() {
       </div>
 
       {/* Bottom-Left: Inventory & Orders */}
-      <div className="absolute bottom-1 left-0 z-20 w-[12.5rem] sm:bottom-2 sm:w-[14rem] xl:w-[14.5rem]">
+      <div className="absolute bottom-1 left-0 z-20 w-[13rem] sm:bottom-2 sm:w-[14.5rem] xl:w-[15.25rem]">
         <m.div variants={cardPopVariants}>
           <m.div
             animate={prefersReducedMotion ? undefined : { y: [0, -7, 0] }}
             transition={{
               duration: 4,
-              delay: 0.7,
+              delay: 1.9,
               repeat: Number.POSITIVE_INFINITY,
               ease: "easeInOut",
             }}
+            style={{ backfaceVisibility: "hidden" }}
             className="rounded-2xl border border-navy-950/10 bg-background p-3.5 shadow-[0_16px_38px_-12px_rgba(16,32,56,0.14)]"
           >
             <InventoryOrdersSvg />

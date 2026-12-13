@@ -1,6 +1,7 @@
 "use client";
 
 import { m, useReducedMotion, type Variants } from "framer-motion";
+import Image from "next/image";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 
@@ -21,6 +22,11 @@ const cardPopVariants: Variants = {
   },
 };
 
+const organicStageVariants: Variants = {
+  hidden: { opacity: 1 },
+  visible: { opacity: 1 },
+};
+
 /* ---------------------------------------------------------------------------
  * 1. ORGANIC RANKING HERO STAGE + RELEVANCE/VELOCITY CONSOLE
  * ------------------------------------------------------------------------- */
@@ -30,169 +36,116 @@ export function OrganicHeroStage() {
   return (
     <m.div
       className="relative mx-auto h-[410px] w-full max-w-[34rem] sm:h-[470px] lg:h-[495px] lg:max-w-none"
-      variants={stageVariants}
-      initial="hidden"
+      variants={organicStageVariants}
+      initial={prefersReducedMotion ? false : "hidden"}
       animate="visible"
     >
-      {/* Top-Center: Page-One Keyword Rank Tracker */}
-      <m.div
-        variants={cardPopVariants}
-        className="absolute top-0 left-1/2 z-10 w-[14.5rem] -translate-x-1/2 sm:w-[16.25rem] xl:w-[17rem]"
-      >
+      {/* Top-Center: Page-One Keyword Rank Tracker (climbs to #1 last) */}
+      <div className="absolute top-0 left-1/2 z-10 w-[14.5rem] -translate-x-1/2 sm:w-[16.25rem] xl:w-[17rem]">
         <m.div
-          animate={prefersReducedMotion ? undefined : { y: [0, -8, 0] }}
-          transition={{ duration: 4.2, repeat: Number.POSITIVE_INFINITY, ease: "easeInOut" }}
-          className="rounded-2xl border border-navy-950/10 bg-background p-3.5 shadow-[0_16px_38px_-12px_rgba(16,32,56,0.15)]"
+          initial={prefersReducedMotion ? false : { opacity: 0.2, y: 72, rotate: -2.5 }}
+          animate={{ opacity: 1, y: 0, rotate: 0 }}
+          transition={{
+            opacity: { duration: 0.22, delay: 0.16, ease: "easeOut" },
+            y: { duration: 1.0, delay: 0.16, ease: [0.16, 1, 0.3, 1] },
+            rotate: { duration: 1.0, delay: 0.16, ease: [0.16, 1, 0.3, 1] },
+          }}
         >
-          <svg viewBox="0 0 264 196" fill="none" aria-hidden="true" className="size-full">
-            <circle cx="15" cy="18" r="5" fill="#2AABE2" />
-            <text x="27" y="22" fill="#232020" fontSize="10.5" fontWeight="800" letterSpacing="0.04em">
-              WEEKLY RANK TRACKER
-            </text>
-            <rect x="184" y="6" width="72" height="22" rx="11" fill="#2AABE2" />
-            <text x="220" y="20.5" textAnchor="middle" fill="#FFFFFF" fontSize="9.5" fontWeight="800">
-              PAGE ONE
-            </text>
-
-            <rect x="8" y="34" width="248" height="114" rx="13" fill="#F4F4F4" />
-            <path
-              d="M 26 126 C 78 118, 126 88, 174 64 C 200 52, 220 48, 238 46 L 238 136 L 26 136 Z"
-              fill="#2AABE2"
-              fillOpacity="0.16"
+          <m.div
+            animate={prefersReducedMotion ? undefined : { x: [0, 5, 0, -5, 0], y: [0, -5, 0, -3, 0] }}
+            transition={{
+              duration: 6.5,
+              delay: 1.25,
+              repeat: Number.POSITIVE_INFINITY,
+              ease: "easeInOut",
+            }}
+            style={{ backfaceVisibility: "hidden" }}
+            className="overflow-hidden rounded-2xl border border-navy-950/10 bg-background shadow-[0_16px_38px_-12px_rgba(16,32,56,0.15)]"
+          >
+            <Image
+              src="/images/organic-ranking-sales-growth/Marketplace SEO That Moves Your Products Up 1.webp"
+              alt="Weekly keyword rank tracker showing page-one organic growth"
+              width={1209}
+              height={967}
+              preload
+              unoptimized
+              className="block h-auto w-full"
             />
-            <path
-              d="M 26 126 C 78 118, 126 88, 174 64 C 200 52, 220 48, 238 46"
-              stroke="#2AABE2"
-              strokeWidth="3"
-              strokeLinecap="round"
+          </m.div>
+        </m.div>
+      </div>
+
+      {/* Middle-Right: Search Relevance & Listing Fields (slides in & climbs second) */}
+      <div className="absolute top-[40%] right-0 z-20 w-[13.75rem] sm:w-[15.5rem] xl:w-[16.25rem]">
+        <m.div
+          initial={prefersReducedMotion ? false : { opacity: 0.2, x: 48, y: 44, rotate: 2.5 }}
+          animate={{ opacity: 1, x: 0, y: 0, rotate: 0 }}
+          transition={{
+            opacity: { duration: 0.22, delay: 0.08, ease: "easeOut" },
+            x: { duration: 0.95, delay: 0.08, ease: [0.16, 1, 0.3, 1] },
+            y: { duration: 0.95, delay: 0.08, ease: [0.16, 1, 0.3, 1] },
+            rotate: { duration: 0.95, delay: 0.08, ease: [0.16, 1, 0.3, 1] },
+          }}
+        >
+          <m.div
+            animate={prefersReducedMotion ? undefined : { x: [0, -6, 0, 4, 0], y: [0, 5, 0, -4, 0] }}
+            transition={{
+              duration: 7,
+              delay: 1.4,
+              repeat: Number.POSITIVE_INFINITY,
+              ease: "easeInOut",
+            }}
+            style={{ backfaceVisibility: "hidden" }}
+            className="overflow-hidden rounded-2xl border border-navy-950/10 bg-background shadow-[0_16px_38px_-12px_rgba(16,32,56,0.16)]"
+          >
+            <Image
+              src="/images/organic-ranking-sales-growth/Marketplace SEO That Moves Your Products Up 2.webp"
+              alt="Listing SEO optimization across Amazon, Walmart, eBay, and Etsy"
+              width={1209}
+              height={967}
+              preload
+              unoptimized
+              className="block h-auto w-full"
             />
-            {[
-              { x: 42, y: 122, rank: "#28" },
-              { x: 136, y: 83, rank: "#7" },
-              { x: 228, y: 47, rank: "#1" },
-            ].map((pt, i) => (
-              <g key={pt.rank}>
-                <circle
-                  cx={pt.x}
-                  cy={pt.y}
-                  r={i === 2 ? "6.5" : "5"}
-                  fill={i === 2 ? "#2AABE2" : "#111113"}
-                  stroke="#FFFFFF"
-                  strokeWidth="2"
-                />
-                <text x={pt.x} y={pt.y - 10} textAnchor="middle" fill="#232020" fontSize="9.5" fontWeight="800">
-                  {pt.rank}
-                </text>
-              </g>
-            ))}
-
-            <rect x="8" y="156" width="120" height="32" rx="10" fill="#111113" />
-            <text x="68" y="176" textAnchor="middle" fill="#FFFFFF" fontSize="10.5" fontWeight="800">
-              Indexed 98.6%
-            </text>
-            <rect x="136" y="156" width="120" height="32" rx="10" fill="#EBF5FB" stroke="#2AABE2" strokeWidth="1.5" />
-            <text x="196" y="176" textAnchor="middle" fill="#1E609E" fontSize="10.5" fontWeight="800">
-              100% Compliant
-            </text>
-          </svg>
+          </m.div>
         </m.div>
-      </m.div>
+      </div>
 
-      {/* Middle-Right: Search Relevance & Listing Fields */}
-      <m.div
-        variants={cardPopVariants}
-        className="absolute top-[42%] right-0 z-20 w-[13.25rem] sm:w-[15rem] xl:w-[15.5rem]"
-      >
+      {/* Bottom-Left: Organic Revenue Share (launches upward first) */}
+      <div className="absolute bottom-2 left-0 z-20 w-[13rem] sm:bottom-3 sm:w-[14.5rem] xl:w-[15.25rem]">
         <m.div
-          animate={prefersReducedMotion ? undefined : { y: [0, 8, 0] }}
-          transition={{ duration: 4.6, delay: 0.35, repeat: Number.POSITIVE_INFINITY, ease: "easeInOut" }}
-          className="rounded-2xl border border-navy-950/10 bg-background p-3.5 shadow-[0_16px_38px_-12px_rgba(16,32,56,0.16)]"
+          initial={prefersReducedMotion ? false : { opacity: 0.2, x: -48, y: 52, rotate: -2.5 }}
+          animate={{ opacity: 1, x: 0, y: 0, rotate: 0 }}
+          transition={{
+            opacity: { duration: 0.2, ease: "easeOut" },
+            x: { duration: 0.9, ease: [0.16, 1, 0.3, 1] },
+            y: { duration: 0.9, ease: [0.16, 1, 0.3, 1] },
+            rotate: { duration: 0.9, ease: [0.16, 1, 0.3, 1] },
+          }}
         >
-          <svg viewBox="0 0 248 188" fill="none" aria-hidden="true" className="size-full">
-            <rect x="8" y="6" width="114" height="22" rx="11" fill="#111113" />
-            <text x="65" y="20.5" textAnchor="middle" fill="#FFFFFF" fontSize="9.5" fontWeight="800">
-              LISTING SEO
-            </text>
-            <text x="196" y="21" textAnchor="middle" fill="#1E609E" fontSize="10" fontWeight="800">
-              HIGH INTENT
-            </text>
-
-            <rect x="8" y="36" width="232" height="104" rx="12" fill="#F4F4F4" />
-            {[
-              { label: "Titles & Bullet Priority", tag: "Mapped", y: 47 },
-              { label: "Backend & Item Specifics", tag: "Indexed", y: 76 },
-              { label: "Conversion Blocker Fixes", tag: "+CVR", y: 105 },
-            ].map((row, idx) => (
-              <g key={row.label}>
-                <rect x="16" y={row.y} width="216" height="23" rx="7.5" fill="#FFFFFF" />
-                <circle cx="28" cy={row.y + 11.5} r="4" fill="#2AABE2" />
-                <text x="38" y={row.y + 15} fill="#232020" fontSize="9.5" fontWeight="700">
-                  {row.label}
-                </text>
-                <rect
-                  x="174"
-                  y={row.y + 3}
-                  width="50"
-                  height="17"
-                  rx="8.5"
-                  fill={idx === 0 ? "#2AABE2" : "#EBF5FB"}
-                />
-                <text
-                  x="199"
-                  y={row.y + 14.5}
-                  textAnchor="middle"
-                  fill={idx === 0 ? "#FFFFFF" : "#1E609E"}
-                  fontSize="8.5"
-                  fontWeight="800"
-                >
-                  {row.tag}
-                </text>
-              </g>
-            ))}
-
-            <rect x="8" y="148" width="232" height="32" rx="10" fill="#2AABE2" />
-            <text x="124" y="168" textAnchor="middle" fill="#FFFFFF" fontSize="10" fontWeight="800">
-              Amazon · Walmart · eBay · Etsy
-            </text>
-          </svg>
+          <m.div
+            animate={prefersReducedMotion ? undefined : { x: [0, 5, 0, -4, 0], y: [0, -6, 0, 4, 0] }}
+            transition={{
+              duration: 6,
+              delay: 1.1,
+              repeat: Number.POSITIVE_INFINITY,
+              ease: "easeInOut",
+            }}
+            style={{ backfaceVisibility: "hidden" }}
+            className="overflow-hidden rounded-2xl border border-navy-950/10 bg-background shadow-[0_16px_38px_-12px_rgba(16,32,56,0.14)]"
+          >
+            <Image
+              src="/images/organic-ranking-sales-growth/Marketplace SEO That Moves Your Products Up 3.webp"
+              alt="Organic sales growth without per-click ad cost"
+              width={1209}
+              height={967}
+              preload
+              unoptimized
+              className="block h-auto w-full"
+            />
+          </m.div>
         </m.div>
-      </m.div>
-
-      {/* Bottom-Left: Organic Revenue Share */}
-      <m.div
-        variants={cardPopVariants}
-        className="absolute bottom-1 left-0 z-20 w-[12.5rem] sm:bottom-2 sm:w-[14rem] xl:w-[14.5rem]"
-      >
-        <m.div
-          animate={prefersReducedMotion ? undefined : { y: [0, -7, 0] }}
-          transition={{ duration: 4, delay: 0.7, repeat: Number.POSITIVE_INFINITY, ease: "easeInOut" }}
-          className="rounded-2xl border border-navy-950/10 bg-background p-3.5 shadow-[0_16px_38px_-12px_rgba(16,32,56,0.14)]"
-        >
-          <svg viewBox="0 0 228 180" fill="none" aria-hidden="true" className="size-full">
-            <text x="114" y="19" textAnchor="middle" fill="#232020" fontSize="10" fontWeight="800" letterSpacing="0.05em">
-              ORGANIC SALES GROWTH
-            </text>
-            <rect x="8" y="28" width="212" height="104" rx="12" fill="#F4F4F4" />
-            {[
-              { x: 26, h: 36, label: "M1", fill: "#A3DBF2" },
-              { x: 74, h: 52, label: "M2", fill: "#56B7E3" },
-              { x: 122, h: 68, label: "M3", fill: "#2674BC" },
-              { x: 170, h: 82, label: "M4", fill: "#2AABE2" },
-            ].map((b) => (
-              <g key={b.label}>
-                <rect x={b.x} y={118 - b.h} width="32" height={b.h} rx="6" fill={b.fill} />
-                <text x={b.x + 16} y="128" textAnchor="middle" fill="#575555" fontSize="8.5" fontWeight="800">
-                  {b.label}
-                </text>
-              </g>
-            ))}
-            <rect x="8" y="140" width="212" height="30" rx="10" fill="#111113" />
-            <text x="114" y="159" textAnchor="middle" fill="#FFFFFF" fontSize="10" fontWeight="800">
-              Sales Without Per-Click Cost
-            </text>
-          </svg>
-        </m.div>
-      </m.div>
+      </div>
     </m.div>
   );
 }
