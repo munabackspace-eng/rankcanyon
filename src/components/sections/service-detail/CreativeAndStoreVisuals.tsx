@@ -308,6 +308,16 @@ type StackSlot = {
   readonly tag: string;
 };
 
+const STACK_SLOT_IMAGES = [
+  "/images/product-photography-video-ugc-production/Main Image.webp",
+  "/images/product-photography-video-ugc-production/key benefit.webp",
+  "/images/product-photography-video-ugc-production/Features Infographics.webp",
+  "/images/product-photography-video-ugc-production/Lifestyle.webp",
+  "/images/product-photography-video-ugc-production/Size & Dimensions.webp",
+  "/images/product-photography-video-ugc-production/Comparison.webp",
+  "/images/product-photography-video-ugc-production/Trust and brand.webp",
+] as const;
+
 export function SevenImageInteractiveStack({
   slots,
 }: {
@@ -315,6 +325,7 @@ export function SevenImageInteractiveStack({
 }) {
   const [activeSlot, setActiveSlot] = useState(0);
   const current = slots[activeSlot];
+  const currentImage = STACK_SLOT_IMAGES[activeSlot] ?? STACK_SLOT_IMAGES[0];
 
   return (
     <div className="mt-12 grid items-start gap-8 lg:mt-16 lg:grid-cols-12 lg:gap-12">
@@ -330,115 +341,17 @@ export function SevenImageInteractiveStack({
             </span>
           </div>
 
-          <svg
-            viewBox="0 0 320 230"
-            fill="none"
-            aria-label={`Gallery slot ${current.slot}: ${current.title}`}
-            className="mt-5 h-auto w-full rounded-2xl bg-surface p-3"
-          >
-            <rect x="8" y="8" width="304" height="214" rx="14" fill="#FFFFFF" />
-            {activeSlot === 0 && (
-              <>
-                <circle cx="160" cy="108" r="56" fill="#EBF5FB" />
-                <rect x="136" y="66" width="48" height="84" rx="12" fill="#2AABE2" />
-                <rect x="146" y="54" width="28" height="12" rx="4" fill="#111113" />
-                <text x="160" y="194" textAnchor="middle" fill="#232020" fontSize="11" fontWeight="800">
-                  Pure White RGB(255,255,255) · 85%+ Frame Fill
-                </text>
-              </>
-            )}
-            {activeSlot === 1 && (
-              <>
-                <rect x="24" y="24" width="272" height="44" rx="10" fill="#111113" />
-                <text x="160" y="50" textAnchor="middle" fill="#FFFFFF" fontSize="12" fontWeight="800">
-                  #1 Core Reason to Buy Headline
-                </text>
-                <rect x="24" y="80" width="272" height="124" rx="12" fill="#EBF5FB" />
-                <circle cx="96" cy="142" r="34" fill="#2AABE2" />
-                <rect x="148" y="118" width="124" height="14" rx="7" fill="#232020" />
-                <rect x="148" y="142" width="96" height="10" rx="5" fill="#2674BC" />
-                <rect x="148" y="160" width="110" height="10" rx="5" fill="#56B7E3" />
-              </>
-            )}
-            {activeSlot === 2 && (
-              <>
-                {[0, 1, 2, 3].map((k) => {
-                  const x = k % 2 === 0 ? 24 : 166;
-                  const y = k < 2 ? 26 : 118;
-                  return (
-                    <g key={k}>
-                      <rect x={x} y={y} width="130" height="80" rx="11" fill="#F4F4F4" />
-                      <circle cx={x + 22} cy={y + 26} r="9" fill="#2AABE2" />
-                      <rect x={x + 38} y={y + 20} width="74" height="8" rx="4" fill="#232020" />
-                      <rect x={x + 22} y={y + 46} width="92" height="7" rx="3.5" fill="#232020" fillOpacity="0.35" />
-                      <rect x={x + 22} y={y + 60} width="70" height="7" rx="3.5" fill="#2AABE2" />
-                    </g>
-                  );
-                })}
-              </>
-            )}
-            {activeSlot === 3 && (
-              <>
-                <rect x="24" y="24" width="272" height="182" rx="14" fill="#EBF5FB" />
-                <circle cx="242" cy="62" r="22" fill="#2AABE2" fillOpacity="0.25" />
-                <path d="M24 176 L108 118 L178 158 L236 112 L296 168 L296 206 L24 206 Z" fill="#56B7E3" fillOpacity="0.35" />
-                <rect x="40" y="156" width="164" height="32" rx="16" fill="#111113" />
-                <text x="122" y="176" textAnchor="middle" fill="#FFFFFF" fontSize="10.5" fontWeight="800">
-                  Real-Life Context &amp; Use
-                </text>
-              </>
-            )}
-            {activeSlot === 4 && (
-              <>
-                <rect x="92" y="42" width="136" height="132" rx="14" fill="#EBF5FB" stroke="#2AABE2" strokeWidth="2" />
-                <line x1="70" y1="42" x2="70" y2="174" stroke="#111113" strokeWidth="2" strokeDasharray="4 3" />
-                <text x="44" y="112" textAnchor="middle" fill="#232020" fontSize="10.5" fontWeight="800">
-                  8.4 in
-                </text>
-                <line x1="92" y1="194" x2="228" y2="194" stroke="#111113" strokeWidth="2" strokeDasharray="4 3" />
-                <text x="160" y="212" textAnchor="middle" fill="#232020" fontSize="10.5" fontWeight="800">
-                  4.2 in · Exact Scale
-                </text>
-              </>
-            )}
-            {activeSlot === 5 && (
-              <>
-                <rect x="24" y="28" width="130" height="174" rx="12" fill="#EBF5FB" stroke="#2AABE2" strokeWidth="1.75" />
-                <text x="89" y="52" textAnchor="middle" fill="#1E609E" fontSize="10.5" fontWeight="800">
-                  YOUR PRODUCT
-                </text>
-                {[78, 108, 138, 168].map((y) => (
-                  <g key={y}>
-                    <circle cx="52" cy={y} r="7" fill="#2AABE2" />
-                    <rect x="68" y={y - 4} width="68" height="8" rx="4" fill="#232020" />
-                  </g>
-                ))}
-                <rect x="166" y="28" width="130" height="174" rx="12" fill="#F4F4F4" />
-                <text x="231" y="52" textAnchor="middle" fill="#575555" fontSize="10.5" fontWeight="800">
-                  GENERIC OPTION
-                </text>
-                {[78, 108, 138, 168].map((y) => (
-                  <g key={y}>
-                    <circle cx="194" cy={y} r="7" fill="#232020" fillOpacity="0.18" />
-                    <rect x="210" y={y - 4} width="68" height="8" rx="4" fill="#232020" fillOpacity="0.25" />
-                  </g>
-                ))}
-              </>
-            )}
-            {activeSlot === 6 && (
-              <>
-                <rect x="24" y="28" width="272" height="174" rx="14" fill="#111113" />
-                <circle cx="160" cy="88" r="28" fill="#2AABE2" />
-                <path d="M149 88L156.5 95.5L172 80" stroke="#FFFFFF" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
-                <text x="160" y="142" textAnchor="middle" fill="#FFFFFF" fontSize="13" fontWeight="800">
-                  Quality · Materials · Brand Guarantee
-                </text>
-                <text x="160" y="164" textAnchor="middle" fill="#A3DBF2" fontSize="10" fontWeight="700">
-                  Closes Hesitation Before Add to Cart
-                </text>
-              </>
-            )}
-          </svg>
+          <div className="relative mt-5 aspect-[2000/1409] w-full overflow-hidden rounded-2xl border border-navy-950/10 bg-surface">
+            <Image
+              key={currentImage}
+              src={currentImage}
+              alt={`Gallery slot ${current.slot}: ${current.title}`}
+              width={2000}
+              height={1409}
+              unoptimized
+              className="block size-full object-contain"
+            />
+          </div>
 
           <h3 className="mt-5 font-display text-2xl font-extrabold text-navy-950">
             {current.slot}. {current.title}
