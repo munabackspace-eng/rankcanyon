@@ -2,7 +2,7 @@
 
 import { m, useReducedMotion, type Variants } from "framer-motion";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 
 const stageVariants: Variants = {
@@ -183,14 +183,40 @@ const SEO_PILLARS = [
   },
 ] as const;
 
+const SEO_CONSOLE_AUTOPLAY_MS = 3800;
+
 export function OrganicVelocityInteractive() {
   const [activeIdx, setActiveIdx] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const [interactionTick, setInteractionTick] = useState(0);
+  const prefersReducedMotion = Boolean(useReducedMotion());
   const active = SEO_PILLARS[activeIdx];
   const circumference = 176;
   const dashOffset = circumference * (1 - active.score / 100);
 
+  useEffect(() => {
+    if (SEO_PILLARS.length <= 1 || isPaused || prefersReducedMotion) return;
+
+    const timerId = window.setInterval(() => {
+      setActiveIdx((cur) => (cur + 1) % SEO_PILLARS.length);
+    }, SEO_CONSOLE_AUTOPLAY_MS);
+
+    return () => window.clearInterval(timerId);
+  }, [isPaused, prefersReducedMotion, interactionTick]);
+
+  const handleSelect = (idx: number) => {
+    setActiveIdx(idx);
+    setInteractionTick((t) => t + 1);
+  };
+
   return (
-    <div className="flex flex-col justify-between rounded-2xl border border-navy-950/10 bg-background p-5 shadow-[0_18px_42px_-14px_rgba(16,32,56,0.14)] sm:p-6">
+    <div
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onFocusCapture={() => setIsPaused(true)}
+      onBlurCapture={() => setIsPaused(false)}
+      className="flex flex-col justify-between rounded-2xl border border-navy-950/10 bg-background p-5 shadow-[0_18px_42px_-14px_rgba(16,32,56,0.14)] sm:p-6"
+    >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Organic ranking factors">
           {SEO_PILLARS.map((pillar, idx) => (
@@ -199,8 +225,8 @@ export function OrganicVelocityInteractive() {
               type="button"
               role="tab"
               aria-selected={idx === activeIdx}
-              onClick={() => setActiveIdx(idx)}
-              onMouseEnter={() => setActiveIdx(idx)}
+              onClick={() => handleSelect(idx)}
+              onMouseEnter={() => handleSelect(idx)}
               className={cn(
                 "cursor-pointer rounded-full px-3.5 py-1.5 font-display text-xs font-bold transition-all",
                 idx === activeIdx
@@ -477,12 +503,38 @@ const LAUNCH_STAGES = [
   },
 ] as const;
 
+const LAUNCH_CONSOLE_AUTOPLAY_MS = 3800;
+
 export function LaunchEndToEndConsole() {
   const [stageIdx, setStageIdx] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const [interactionTick, setInteractionTick] = useState(0);
+  const prefersReducedMotion = Boolean(useReducedMotion());
   const current = LAUNCH_STAGES[stageIdx];
 
+  useEffect(() => {
+    if (LAUNCH_STAGES.length <= 1 || isPaused || prefersReducedMotion) return;
+
+    const timerId = window.setInterval(() => {
+      setStageIdx((cur) => (cur + 1) % LAUNCH_STAGES.length);
+    }, LAUNCH_CONSOLE_AUTOPLAY_MS);
+
+    return () => window.clearInterval(timerId);
+  }, [isPaused, prefersReducedMotion, interactionTick]);
+
+  const handleSelect = (i: number) => {
+    setStageIdx(i);
+    setInteractionTick((t) => t + 1);
+  };
+
   return (
-    <div className="flex flex-col justify-between rounded-2xl border border-navy-950/10 bg-background p-5 shadow-[0_18px_42px_-14px_rgba(16,32,56,0.14)] sm:p-6">
+    <div
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onFocusCapture={() => setIsPaused(true)}
+      onBlurCapture={() => setIsPaused(false)}
+      className="flex flex-col justify-between rounded-2xl border border-navy-950/10 bg-background p-5 shadow-[0_18px_42px_-14px_rgba(16,32,56,0.14)] sm:p-6"
+    >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="End-to-end launch phases">
           {LAUNCH_STAGES.map((stage, i) => (
@@ -491,8 +543,8 @@ export function LaunchEndToEndConsole() {
               type="button"
               role="tab"
               aria-selected={i === stageIdx}
-              onClick={() => setStageIdx(i)}
-              onMouseEnter={() => setStageIdx(i)}
+              onClick={() => handleSelect(i)}
+              onMouseEnter={() => handleSelect(i)}
               className={cn(
                 "cursor-pointer rounded-full px-3.5 py-1.5 font-display text-xs font-bold transition-all",
                 i === stageIdx

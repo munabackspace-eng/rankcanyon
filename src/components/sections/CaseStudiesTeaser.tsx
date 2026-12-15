@@ -99,7 +99,7 @@ const featuredSlides: FeaturedCaseSlide[] = [
       "“Our brand is getting noticed by the right customers, and our listings are converting better than ever.”",
     statPrimary: {
       prefix: "+",
-      value: 157,
+      value: 316,
       suffix: "%",
       label: "Click-Through Rate (CTR)",
       trend: "up",
@@ -271,29 +271,50 @@ function FeaturedStatItem({
   );
 }
 
+const CASE_STUDY_AUTOPLAY_MS = 5000;
+
 export function CaseStudiesTeaser(_props?: CaseStudiesTeaserProps) {
   const [index, setIndex] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
+  const [isPaused, setIsPaused] = useState(false);
+  const [interactionTick, setInteractionTick] = useState(0);
   const prefersReducedMotion = Boolean(useReducedMotion());
   const sectionRef = useRef<HTMLElement>(null);
   const isInView = useInView(sectionRef, { once: true, amount: 0.3 });
 
   const slide = featuredSlides[index] ?? featuredSlides[0];
 
+  useEffect(() => {
+    if (featuredSlides.length <= 1 || isPaused || prefersReducedMotion) return;
+
+    const timerId = window.setInterval(() => {
+      setDirection(1);
+      setIndex((prev) => (prev + 1) % featuredSlides.length);
+    }, CASE_STUDY_AUTOPLAY_MS);
+
+    return () => window.clearInterval(timerId);
+  }, [isPaused, prefersReducedMotion, interactionTick]);
+
   const goPrev = () => {
     setDirection(-1);
     setIndex((prev) => (prev - 1 + featuredSlides.length) % featuredSlides.length);
+    setInteractionTick((prev) => prev + 1);
   };
 
   const goNext = () => {
     setDirection(1);
     setIndex((prev) => (prev + 1) % featuredSlides.length);
+    setInteractionTick((prev) => prev + 1);
   };
 
   return (
     <section
       ref={sectionRef}
       aria-label="Featured client case studies"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onFocusCapture={() => setIsPaused(true)}
+      onBlurCapture={() => setIsPaused(false)}
       className="relative z-10 overflow-x-clip bg-background pt-12 pb-16 sm:pt-16 sm:pb-24 lg:pt-8 xl:pt-6"
     >
       <Container>

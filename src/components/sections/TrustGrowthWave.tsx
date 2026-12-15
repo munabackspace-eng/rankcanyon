@@ -33,7 +33,7 @@ export function TrustGrowthWave({ metrics }: TrustGrowthWaveProps) {
 
   const m0 = metrics[0] ?? {
     category: "Revenue Growth",
-    value: "750M+",
+    value: "$750M+",
     label: "Revenue Generated",
     description: "Total revenue generated or managed for client brands.",
   };

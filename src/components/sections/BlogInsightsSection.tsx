@@ -29,6 +29,8 @@ function formatCardDate(iso: string): string {
   return `${monthLabel} ${day.padStart(2, "0")} ${year}`;
 }
 
+const BLOG_AUTOPLAY_MS = 4200;
+
 export function BlogInsightsSection({
   posts = getSortedPosts(),
 }: {
@@ -36,13 +38,13 @@ export function BlogInsightsSection({
 }) {
   const scrollerRef = useRef<HTMLDivElement>(null);
   const [canScrollPrev, setCanScrollPrev] = useState(false);
-  const [canScrollNext, setCanScrollNext] = useState(true);
+  const [isPaused, setIsPaused] = useState(false);
+  const [interactionTick, setInteractionTick] = useState(0);
 
   const updateScrollBounds = useCallback(() => {
     const el = scrollerRef.current;
     if (!el) return;
     setCanScrollPrev(el.scrollLeft > 12);
-    setCanScrollNext(el.scrollLeft + el.clientWidth < el.scrollWidth - 12);
   }, []);
 
   useEffect(() => {
@@ -58,25 +60,57 @@ export function BlogInsightsSection({
     };
   }, [updateScrollBounds]);
 
-  const scrollNext = () => {
+  const advanceNext = useCallback(() => {
     const el = scrollerRef.current;
     if (!el) return;
-    if (!canScrollNext) {
+    if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 12) {
       el.scrollTo({ left: 0, behavior: "smooth" });
       return;
     }
     el.scrollBy({ left: 400, behavior: "smooth" });
+  }, []);
+
+  useEffect(() => {
+    if (posts.length <= 1 || isPaused) return;
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+
+    const timerId = window.setInterval(() => {
+      advanceNext();
+    }, BLOG_AUTOPLAY_MS);
+
+    return () => window.clearInterval(timerId);
+  }, [posts.length, isPaused, interactionTick, advanceNext]);
+
+  const scrollNext = () => {
+    setInteractionTick((prev) => prev + 1);
+    advanceNext();
   };
 
   const scrollPrev = () => {
     const el = scrollerRef.current;
     if (!el) return;
+    setInteractionTick((prev) => prev + 1);
+    if (el.scrollLeft <= 12) {
+      el.scrollTo({ left: el.scrollWidth, behavior: "smooth" });
+      return;
+    }
     el.scrollBy({ left: -400, behavior: "smooth" });
   };
 
   return (
     <section
       aria-labelledby="blog-insights-heading"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onFocusCapture={() => setIsPaused(true)}
+      onBlurCapture={() => setIsPaused(false)}
+      onTouchStart={() => setIsPaused(true)}
+      onTouchEnd={() => setIsPaused(false)}
       className="relative w-full overflow-x-clip bg-background pt-12 pb-10 text-foreground sm:pt-16 sm:pb-14"
     >
       {/* Centered section header (no eyebrow) */}

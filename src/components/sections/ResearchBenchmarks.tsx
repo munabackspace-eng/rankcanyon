@@ -11,7 +11,7 @@ type BenchmarkItem = {
 
 const benchmarks: BenchmarkItem[] = [
   {
-    value: "19.0%",
+    value: "33.07%",
     label: "ACoS",
     description: "Across $671,757 in US Amazon advertising spend in November 2026.",
   },

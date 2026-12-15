@@ -315,7 +315,7 @@ export const marketplaceManagementPageData = {
           "Keyword research for new and existing listings",
           "PPC management (up to $10K ad spend)",
           "Account health monitoring",
-          "Monthly performance report",
+          "Monthly performance report (including weekly updates)",
           "Email support",
         ],
         ctaLabel: "Get Started →",

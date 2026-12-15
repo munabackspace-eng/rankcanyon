@@ -4,7 +4,7 @@ import type { Faq, Metric, ProcessStep, Testimonial } from "@/types";
 export const heroMetrics: Metric[] = [
   {
     category: "Revenue Growth",
-    value: "750M+",
+    value: "$750M+",
     label: "Revenue Generated",
     description: "Total revenue generated or managed for client brands.",
   },
@@ -170,12 +170,7 @@ export const homeFaqs: Faq[] = [
   {
     question: "Which marketplaces do you manage, and can you help me expand to a new one?",
     answer:
-      "We manage Amazon, Walmart, eBay, TikTok Shop and Shopify. For expansion, we handle account setup, catalog and listing migration, compliance requirements and a launch ad plan and adapt your listings to each marketplace’s own search and customer behavior, instead of copying your Amazon listings over.",
-  },
-  {
-    question: "How do we get started with RankCanyon?",
-    answer:
-      "Getting started is simple. Book a free consultation with our team, share your business goals and current challenges, and we'll assess your requirements before recommending a suitable growth strategy.",
+      "We manage Amazon, Walmart, Shopify, eBay, Etsy, Target Plus and TikTok Shop. For expansion, we handle account setup, catalog and listing migration, compliance requirements and a launch ad plan and adapt your listings to each marketplace’s own search and customer behavior, instead of copying your Amazon listings over.",
   },
   {
     question: "Do you help brands expand into new marketplaces?",
@@ -190,7 +185,7 @@ export const homeFaqs: Faq[] = [
   {
     question: "Do I have to sign a long-term contract?",
     answer:
-      "No. After a 3-month onboarding period, all plans are month-to-month with 30 days’ notice. One-time projects have no ongoing commitment.",
+      "No. All plans are month-to-month with 30 days’ notice. One-time projects have no ongoing commitment.",
   },
   {
     question: "Will I keep ownership of my accounts, listings and content?",
@@ -220,6 +215,6 @@ export const homeFaqs: Faq[] = [
   {
     question: "How do we get started?",
     answer:
-      "Book a free audit. We’ll review your listings, ads and account health across your marketplaces, then send you a written action plan within 3 days. If you decide to work with us, onboarding takes about 5 days.",
+      "Book a free audit. We’ll review your listings, ads and account health across your marketplaces, then send you a written action plan within 48 hours (2 business days). If you decide to work with us, onboarding takes about 5 days.",
   },
 ];

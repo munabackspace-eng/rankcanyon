@@ -38,7 +38,7 @@ export const caseStudies: EnrichedCaseStudy[] = [
     highlight: { value: "-40%", label: "Blended TACoS reduction" },
     metrics: [
       { value: "+62%", label: "Total revenue" },
-      { value: "4.9×", label: "Campaign ROAS" },
+      { value: "3.8×", label: "Campaign ROAS" },
       { value: "+44%", label: "Organic unit share" },
     ],
   },
@@ -89,7 +89,7 @@ export const caseStudies: EnrichedCaseStudy[] = [
     marketplace: "Amazon UK",
     image: "/images/case-studies/category-health-supplements.webp",
     headline:
-      "Lifting click-through rate 157% and conversion 71% with a rebuilt creative stack",
+      "Lifting click-through rate 316% and conversion 71% with a rebuilt creative stack",
     summary:
       "A UK supplement brand had steady search traffic, but shoppers scrolled past its listings to look-alike competitors and hesitated over ingredients, dosage, and quality.",
     challenge:
@@ -110,10 +110,10 @@ export const caseStudies: EnrichedCaseStudy[] = [
         href: "/services/a-plus-content-brand-store",
       },
     ],
-    highlight: { value: "+157%", label: "Click-through rate (CTR)" },
+    highlight: { value: "+316%", label: "Click-through rate (CTR)" },
     metrics: [
       { value: "+71%", label: "Conversion rate" },
-      { value: "+157%", label: "Main image CTR" },
+      { value: "+316%", label: "Main image CTR" },
       { value: "-18%", label: "Ad cost per order" },
     ],
   },
@@ -129,7 +129,7 @@ export const caseStudies: EnrichedCaseStudy[] = [
     challenge:
       "Nearly two-thirds of ad revenue was going back into advertising, and spend was scattered across broad, overlapping campaigns. Expansion to new marketplaces had stalled because listings, account setup, and ad structure couldn't be replicated profitably.",
     solution:
-      "We restructured campaigns by intent and match type, cut wasted spend, and tied bids to margin targets. In parallel, our account management team handled onboarding, listing localization, and catalog setup across Amazon CA, UK and EU applying the same ad structure from day one.",
+      "We restructured campaigns by intent and match type, cut wasted spend, and tied bids to margin targets. In parallel, our account management team handled onboarding, listing localization, and catalog setup across Amazon CA, UK, DE, FR and ES applying the same ad structure from day one.",
     services: [
       "Marketplace Account Management",
       "Marketplace PPC & Advertising",
@@ -162,7 +162,7 @@ export const caseStudies: EnrichedCaseStudy[] = [
     category: "Pet Supplies",
     marketplace: "Amazon & TikTok Shop",
     timeframe: "First 90 Days",
-    image: "/images/case-studies/category-pet-supplies.webp",
+    image: "/images/case-studies/category-pet-suplies.webp",
     headline: "Taking a new pet wellness SKU from zero reviews to page one in 90 days",
     summary:
       "Launching into a crowded pet supplement category required tight coordination across compliance, early reviews, and keyword-focused launch ads.",

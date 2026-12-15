@@ -93,7 +93,7 @@ function AmazonServiceSvgStage() {
           className="overflow-hidden rounded-2xl border border-navy-950/10 bg-background shadow-[0_16px_38px_-12px_rgba(16,32,56,0.14)]"
         >
           <Image
-            src="/images/hero/top-1.webp"
+            src="/images/hero/Top 1.webp"
             alt="Amazon PPC, DSP and TACoS campaign performance showing 4.2x ROAS and +62% sales"
             width={1209}
             height={967}

@@ -12,7 +12,7 @@ export const fullServicePlans = [
       "Up to 5 listing updates or fixes per month",
       "Inventory and FBA/WFS shipment tracking",
       "Seller Support case management",
-      "Monthly performance report",
+      "Monthly performance report (including weekly updates)",
     ],
     ctaLabel: "Get Started →",
     ctaHref: "https://go.rankcanyon.com/pricing-plan-starter",

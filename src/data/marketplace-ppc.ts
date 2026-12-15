@@ -324,7 +324,7 @@ export const marketplacePpcPageData = {
   },
 
   faqSection: {
-    headingLead: "Amazon PPC Management: Your Questions",
+    headingLead: "Marketplace PPC Management: Your Questions",
     headingAccent: "Answered",
     faqs: [
       {
@@ -335,7 +335,7 @@ export const marketplacePpcPageData = {
       {
         question: "Do I have to sign a long-term contract?",
         answer:
-          "No. After an initial 3-month onboarding period, it’s month-to-month with 30 days’ notice. We’d rather keep clients because of results than because of a contract.",
+          "No. All plans are month-to-month with 30 days’ notice. One-time projects have no ongoing commitment.",
       },
       {
         question: "Who will actually manage my account?",

@@ -21,6 +21,8 @@ type ServicesCarouselProps = {
   showAllLink: boolean;
 };
 
+const SERVICES_AUTOPLAY_MS = 3800;
+
 export function ServicesCarousel({
   services,
   title,
@@ -30,13 +32,13 @@ export function ServicesCarousel({
 }: ServicesCarouselProps) {
   const scrollerRef = useRef<HTMLUListElement>(null);
   const [canScrollPrev, setCanScrollPrev] = useState(false);
-  const [canScrollNext, setCanScrollNext] = useState(true);
+  const [isPaused, setIsPaused] = useState(false);
+  const [interactionTick, setInteractionTick] = useState(0);
 
   const updateScrollBounds = useCallback(() => {
     const el = scrollerRef.current;
     if (!el) return;
     setCanScrollPrev(el.scrollLeft > 12);
-    setCanScrollNext(el.scrollLeft + el.clientWidth < el.scrollWidth - 12);
   }, []);
 
   useEffect(() => {
@@ -52,32 +54,66 @@ export function ServicesCarousel({
     };
   }, [updateScrollBounds]);
 
-  const getStepWidth = () => {
+  const getStepWidth = useCallback(() => {
     const el = scrollerRef.current;
     if (!el) return 340;
     const firstCard = el.querySelector("li");
     if (!firstCard) return 340;
     return firstCard.getBoundingClientRect().width + 20;
-  };
+  }, []);
 
-  const scrollPrev = () => {
+  const advanceNext = useCallback(() => {
     const el = scrollerRef.current;
     if (!el) return;
-    el.scrollBy({ left: -getStepWidth(), behavior: "smooth" });
-  };
-
-  const scrollNext = () => {
-    const el = scrollerRef.current;
-    if (!el) return;
-    if (!canScrollNext) {
+    if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 12) {
       el.scrollTo({ left: 0, behavior: "smooth" });
       return;
     }
     el.scrollBy({ left: getStepWidth(), behavior: "smooth" });
+  }, [getStepWidth]);
+
+  useEffect(() => {
+    if (services.length <= 1 || isPaused) return;
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+
+    const timerId = window.setInterval(() => {
+      advanceNext();
+    }, SERVICES_AUTOPLAY_MS);
+
+    return () => window.clearInterval(timerId);
+  }, [services.length, isPaused, interactionTick, advanceNext]);
+
+  const scrollPrev = () => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    setInteractionTick((prev) => prev + 1);
+    if (el.scrollLeft <= 12) {
+      el.scrollTo({ left: el.scrollWidth, behavior: "smooth" });
+      return;
+    }
+    el.scrollBy({ left: -getStepWidth(), behavior: "smooth" });
+  };
+
+  const scrollNext = () => {
+    setInteractionTick((prev) => prev + 1);
+    advanceNext();
   };
 
   return (
-    <div className="relative w-full pt-16 pb-14 sm:pt-20 sm:pb-20 lg:pt-24">
+    <div
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onFocusCapture={() => setIsPaused(true)}
+      onBlurCapture={() => setIsPaused(false)}
+      onTouchStart={() => setIsPaused(true)}
+      onTouchEnd={() => setIsPaused(false)}
+      className="relative w-full pt-16 pb-14 sm:pt-20 sm:pb-20 lg:pt-24"
+    >
       {/* Lower full-width #4d4d4f backdrop (starts below the diagonal left edge so top stays cleanly cut along the ribbon) */}
       <div
         aria-hidden="true"
@@ -112,13 +148,10 @@ export function ServicesCarousel({
             <button
               type="button"
               onClick={scrollPrev}
-              disabled={!canScrollPrev}
               aria-label="Previous service"
               className={cn(
-                "inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-white/18 bg-black/30 text-white shadow-md transition-all duration-200 sm:size-12",
-                canScrollPrev
-                  ? "hover:-translate-y-0.5 hover:border-brand-500 hover:bg-brand-500 active:scale-95"
-                  : "cursor-not-allowed opacity-40",
+                "inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-white/18 bg-black/30 text-white shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-500 hover:bg-brand-500 active:scale-95 sm:size-12",
+                !canScrollPrev && "opacity-75",
               )}
             >
               <ArrowLeft className="size-4 sm:size-5" aria-hidden="true" />

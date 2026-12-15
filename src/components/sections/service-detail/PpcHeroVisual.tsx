@@ -2,7 +2,7 @@
 
 import { m, useReducedMotion } from "framer-motion";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 
 export function PpcHeroStage() {
@@ -166,12 +166,38 @@ const PPC_TABS = [
   },
 ] as const;
 
+const PPC_CONSOLE_AUTOPLAY_MS = 3800;
+
 export function PpcInteractiveConsole() {
   const [idx, setIdx] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const [interactionTick, setInteractionTick] = useState(0);
+  const prefersReducedMotion = Boolean(useReducedMotion());
   const current = PPC_TABS[idx];
 
+  useEffect(() => {
+    if (PPC_TABS.length <= 1 || isPaused || prefersReducedMotion) return;
+
+    const timerId = window.setInterval(() => {
+      setIdx((cur) => (cur + 1) % PPC_TABS.length);
+    }, PPC_CONSOLE_AUTOPLAY_MS);
+
+    return () => window.clearInterval(timerId);
+  }, [isPaused, prefersReducedMotion, interactionTick]);
+
+  const handleSelect = (i: number) => {
+    setIdx(i);
+    setInteractionTick((t) => t + 1);
+  };
+
   return (
-    <div className="flex h-full flex-col justify-between rounded-2xl border border-navy-950/10 bg-background p-5 shadow-[0_18px_42px_-14px_rgba(16,32,56,0.14)] sm:p-6">
+    <div
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onFocusCapture={() => setIsPaused(true)}
+      onBlurCapture={() => setIsPaused(false)}
+      className="flex h-full flex-col justify-between rounded-2xl border border-navy-950/10 bg-background p-5 shadow-[0_18px_42px_-14px_rgba(16,32,56,0.14)] sm:p-6"
+    >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="PPC metrics">
           {PPC_TABS.map((t, i) => (
@@ -180,8 +206,8 @@ export function PpcInteractiveConsole() {
               type="button"
               role="tab"
               aria-selected={i === idx}
-              onClick={() => setIdx(i)}
-              onMouseEnter={() => setIdx(i)}
+              onClick={() => handleSelect(i)}
+              onMouseEnter={() => handleSelect(i)}
               className={cn(
                 "cursor-pointer rounded-full px-3.5 py-1.5 font-display text-xs font-bold transition-all",
                 i === idx

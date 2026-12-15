@@ -15,9 +15,9 @@ import type { Metric } from "@/types";
 
 export const companyStats: Metric[] = [
   {
-    value: "6",
+    value: "7",
     label: "Marketplaces managed",
-    description: "Amazon, Walmart, eBay, Shopify, TikTok Shop & Etsy",
+    description: "Amazon, Walmart, Shopify, eBay, Etsy, Target Plus and TikTok Shop.",
   },
   {
     value: "96%",

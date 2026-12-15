@@ -1,9 +1,9 @@
 "use client";
 
-import { m, useReducedMotion, type Variants } from "framer-motion";
+import { AnimatePresence, m, useReducedMotion, type Variants } from "framer-motion";
 import { ChevronLeft, ChevronRight, Play } from "lucide-react";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 
 const stageVariants: Variants = {
@@ -204,16 +204,45 @@ const CREATIVE_SLIDES = [
   },
 ] as const;
 
+const CREATIVE_SLIDE_AUTOPLAY_MS = 4200;
+
 export function CreativeSlideConsole() {
   const [idx, setIdx] = useState(0);
+  const [direction, setDirection] = useState<1 | -1>(1);
+  const [isPaused, setIsPaused] = useState(false);
+  const [interactionTick, setInteractionTick] = useState(0);
+  const prefersReducedMotion = Boolean(useReducedMotion());
   const active = CREATIVE_SLIDES[idx];
 
+  useEffect(() => {
+    if (CREATIVE_SLIDES.length <= 1 || isPaused || prefersReducedMotion) return;
+
+    const timerId = window.setInterval(() => {
+      setDirection(1);
+      setIdx((cur) => (cur + 1) % CREATIVE_SLIDES.length);
+    }, CREATIVE_SLIDE_AUTOPLAY_MS);
+
+    return () => window.clearInterval(timerId);
+  }, [isPaused, prefersReducedMotion, interactionTick]);
+
+  const selectSlide = (nextIdx: number, dir?: 1 | -1) => {
+    setDirection(dir ?? (nextIdx >= idx ? 1 : -1));
+    setIdx(nextIdx);
+    setInteractionTick((t) => t + 1);
+  };
+
   const prev = () =>
-    setIdx((cur) => (cur - 1 + CREATIVE_SLIDES.length) % CREATIVE_SLIDES.length);
-  const next = () => setIdx((cur) => (cur + 1) % CREATIVE_SLIDES.length);
+    selectSlide((idx - 1 + CREATIVE_SLIDES.length) % CREATIVE_SLIDES.length, -1);
+  const next = () => selectSlide((idx + 1) % CREATIVE_SLIDES.length, 1);
 
   return (
-    <div className="overflow-hidden rounded-3xl border border-navy-950/10 bg-background p-4 shadow-[0_20px_50px_-16px_rgba(16,32,56,0.15)] sm:p-6">
+    <div
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onFocusCapture={() => setIsPaused(true)}
+      onBlurCapture={() => setIsPaused(false)}
+      className="overflow-hidden rounded-3xl border border-navy-950/10 bg-background p-4 shadow-[0_20px_50px_-16px_rgba(16,32,56,0.15)] sm:p-6"
+    >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div
           className="flex flex-wrap gap-1.5"
@@ -226,7 +255,7 @@ export function CreativeSlideConsole() {
               type="button"
               role="tab"
               aria-selected={i === idx}
-              onClick={() => setIdx(i)}
+              onClick={() => selectSlide(i)}
               className={cn(
                 "cursor-pointer rounded-full px-3.5 py-1.5 font-display text-xs font-bold transition-all",
                 i === idx
@@ -259,40 +288,57 @@ export function CreativeSlideConsole() {
         </div>
       </div>
 
-      {/* Full clean single-frame stage (zero cut-off adjacent slides) */}
+      {/* Full clean single-frame stage with smooth directional slide motion */}
       <div className="relative mt-4 aspect-[4/3] w-full overflow-hidden rounded-2xl border border-navy-950/10 bg-surface">
-        <Image
-          src={active.image}
-          alt={active.alt}
-          fill
-          sizes="(min-width: 1024px) 540px, 100vw"
-          unoptimized
-          className="object-cover transition-all duration-500"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent"
-        />
-
-        {"isVideo" in active && active.isVideo && (
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 flex items-center justify-center"
+        <AnimatePresence mode="wait" initial={false}>
+          <m.div
+            key={active.id}
+            initial={
+              prefersReducedMotion ? false : { opacity: 0, x: direction * 36 }
+            }
+            animate={{ opacity: 1, x: 0 }}
+            exit={
+              prefersReducedMotion
+                ? undefined
+                : { opacity: 0, x: direction * -36 }
+            }
+            transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute inset-0"
           >
-            <span className="inline-flex size-14 items-center justify-center rounded-full bg-brand-500 text-white shadow-lg ring-8 ring-white/25">
-              <Play className="ml-0.5 size-6 fill-white" />
-            </span>
-          </div>
-        )}
+            <Image
+              src={active.image}
+              alt={active.alt}
+              fill
+              sizes="(min-width: 1024px) 540px, 100vw"
+              unoptimized
+              className="object-cover"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent"
+            />
 
-        <div className="absolute inset-x-3 bottom-3 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-black/75 px-3.5 py-2 text-white backdrop-blur-xs">
-          <span className="font-display text-xs font-extrabold text-brand-400">
-            {active.badge}
-          </span>
-          <span className="text-[11px] text-white/85 sm:text-xs">
-            {active.caption}
-          </span>
-        </div>
+            {"isVideo" in active && active.isVideo && (
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 flex items-center justify-center"
+              >
+                <span className="inline-flex size-14 items-center justify-center rounded-full bg-brand-500 text-white shadow-lg ring-8 ring-white/25">
+                  <Play className="ml-0.5 size-6 fill-white" />
+                </span>
+              </div>
+            )}
+
+            <div className="absolute inset-x-3 bottom-3 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-black/75 px-3.5 py-2 text-white backdrop-blur-xs">
+              <span className="font-display text-xs font-extrabold text-brand-400">
+                {active.badge}
+              </span>
+              <span className="text-[11px] text-white/85 sm:text-xs">
+                {active.caption}
+              </span>
+            </div>
+          </m.div>
+        </AnimatePresence>
       </div>
     </div>
   );
@@ -318,17 +364,43 @@ const STACK_SLOT_IMAGES = [
   "/images/product-photography-video-ugc-production/Trust and brand.webp",
 ] as const;
 
+const SEVEN_STACK_AUTOPLAY_MS = 4000;
+
 export function SevenImageInteractiveStack({
   slots,
 }: {
   slots: readonly StackSlot[];
 }) {
   const [activeSlot, setActiveSlot] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const [interactionTick, setInteractionTick] = useState(0);
+  const prefersReducedMotion = Boolean(useReducedMotion());
   const current = slots[activeSlot];
   const currentImage = STACK_SLOT_IMAGES[activeSlot] ?? STACK_SLOT_IMAGES[0];
 
+  useEffect(() => {
+    if (slots.length <= 1 || isPaused || prefersReducedMotion) return;
+
+    const timerId = window.setInterval(() => {
+      setActiveSlot((cur) => (cur + 1) % slots.length);
+    }, SEVEN_STACK_AUTOPLAY_MS);
+
+    return () => window.clearInterval(timerId);
+  }, [slots.length, isPaused, prefersReducedMotion, interactionTick]);
+
+  const handleSelectSlot = (idx: number) => {
+    setActiveSlot(idx);
+    setInteractionTick((t) => t + 1);
+  };
+
   return (
-    <div className="mt-12 grid items-start gap-8 lg:mt-16 lg:grid-cols-12 lg:gap-12">
+    <div
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onFocusCapture={() => setIsPaused(true)}
+      onBlurCapture={() => setIsPaused(false)}
+      className="mt-12 grid items-start gap-8 lg:mt-16 lg:grid-cols-12 lg:gap-12"
+    >
       {/* Left Sticky Visual Preview of Selected Gallery Slot */}
       <div className="lg:sticky lg:top-28 lg:col-span-5">
         <div className="rounded-3xl border border-navy-950/12 bg-background p-6 shadow-[0_20px_50px_-18px_rgba(18,41,64,0.14)] sm:p-7">
@@ -342,15 +414,31 @@ export function SevenImageInteractiveStack({
           </div>
 
           <div className="relative mt-5 aspect-[2000/1409] w-full overflow-hidden rounded-2xl border border-navy-950/10 bg-surface">
-            <Image
-              key={currentImage}
-              src={currentImage}
-              alt={`Gallery slot ${current.slot}: ${current.title}`}
-              width={2000}
-              height={1409}
-              unoptimized
-              className="block size-full object-contain"
-            />
+            <AnimatePresence mode="wait" initial={false}>
+              <m.div
+                key={currentImage}
+                initial={
+                  prefersReducedMotion ? false : { opacity: 0, x: 28, scale: 0.98 }
+                }
+                animate={{ opacity: 1, x: 0, scale: 1 }}
+                exit={
+                  prefersReducedMotion
+                    ? undefined
+                    : { opacity: 0, x: -28, scale: 0.98 }
+                }
+                transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
+                className="size-full"
+              >
+                <Image
+                  src={currentImage}
+                  alt={`Gallery slot ${current.slot}: ${current.title}`}
+                  width={2000}
+                  height={1409}
+                  unoptimized
+                  className="block size-full object-contain"
+                />
+              </m.div>
+            </AnimatePresence>
           </div>
 
           <h3 className="mt-5 font-display text-2xl font-extrabold text-navy-950">
@@ -366,7 +454,7 @@ export function SevenImageInteractiveStack({
               <button
                 key={s.slot}
                 type="button"
-                onClick={() => setActiveSlot(idx)}
+                onClick={() => handleSelectSlot(idx)}
                 aria-label={`Select image ${s.slot}: ${s.title}`}
                 className={cn(
                   "h-2 cursor-pointer rounded-full transition-all",
@@ -388,8 +476,8 @@ export function SevenImageInteractiveStack({
             <li key={item.slot}>
               <button
                 type="button"
-                onClick={() => setActiveSlot(idx)}
-                onMouseEnter={() => setActiveSlot(idx)}
+                onClick={() => handleSelectSlot(idx)}
+                onMouseEnter={() => handleSelectSlot(idx)}
                 className={cn(
                   "group flex w-full cursor-pointer items-start gap-4 px-3 py-5 text-left transition-colors sm:gap-6 sm:px-5 sm:py-5.5",
                   isSelected ? "bg-background shadow-2xs" : "hover:bg-background/55",
