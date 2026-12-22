@@ -8,9 +8,24 @@ import { NextResponse } from "next/server";
  * webhook URL never ships in client JavaScript and CORS is never an issue.
  */
 
-const CRM_WEBHOOK_URL =
-  process.env.CRM_CONTACT_WEBHOOK_URL ??
+const DEFAULT_CRM_WEBHOOK_URL =
   "https://services.leadconnectorhq.com/hooks/oRu07nM4rkXTKt8yOPQG/webhook-trigger/3a40b621-d69b-47e8-b69b-7a7844314241";
+
+function resolveWebhookUrl(): string {
+  const raw = process.env.CRM_CONTACT_WEBHOOK_URL?.trim().replace(/^['"]|['"]$/g, "");
+  if (!raw) return DEFAULT_CRM_WEBHOOK_URL;
+  try {
+    const parsed = new URL(raw);
+    if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+      return parsed.toString();
+    }
+  } catch {
+    // Fall back to the verified default URL if the env var is malformed.
+  }
+  return DEFAULT_CRM_WEBHOOK_URL;
+}
+
+const CRM_WEBHOOK_URL = resolveWebhookUrl();
 
 const EMAIL_PATTERN =
   /^[a-zA-Z0-9_%+-]+(?:\.[a-zA-Z0-9_%+-]+)*@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*\.[a-zA-Z]{2,}$/;
