@@ -23,7 +23,7 @@ const FIELD_KEYS = [
 ] as const;
 
 const serviceOptions = [
-  "Amazon PPC Management",
+  "Marketplace PPC & Advertising Management",
   "Marketplace Account Management",
   "Organic Ranking & Sales Growth",
   "Product Launch & Growth",
