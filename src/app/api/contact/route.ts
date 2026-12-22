@@ -12,7 +12,10 @@ const CRM_WEBHOOK_URL =
   process.env.CRM_CONTACT_WEBHOOK_URL ??
   "https://services.leadconnectorhq.com/hooks/oRu07nM4rkXTKt8yOPQG/webhook-trigger/3a40b621-d69b-47e8-b69b-7a7844314241";
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EMAIL_PATTERN =
+  /^[a-zA-Z0-9_%+-]+(?:\.[a-zA-Z0-9_%+-]+)*@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*\.[a-zA-Z]{2,}$/;
+const VALID_NAME_PATTERN = /[\p{L}\p{N}]/u;
+const HOSTNAME_PATTERN = /^[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*\.[a-zA-Z]{2,}$/;
 const MAX_LENGTH = 5000;
 
 type ContactPayload = {
@@ -29,10 +32,27 @@ function clean(value: unknown): string {
   return typeof value === "string" ? value.trim().slice(0, MAX_LENGTH) : "";
 }
 
+function isValidStorefrontUrl(value: string): boolean {
+  if (!value) return true;
+  if (/[\s,]/.test(value) || value.includes("..")) return false;
+  try {
+    const candidate = /^https?:\/\//i.test(value) ? value : `https://${value}`;
+    const parsed = new URL(candidate);
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return false;
+    return HOSTNAME_PATTERN.test(parsed.hostname);
+  } catch {
+    return false;
+  }
+}
+
 export async function POST(request: Request) {
   let body: Record<string, unknown>;
   try {
-    body = (await request.json()) as Record<string, unknown>;
+    const parsed: unknown = await request.json();
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      return NextResponse.json({ ok: false, error: "Invalid request." }, { status: 400 });
+    }
+    body = parsed as Record<string, unknown>;
   } catch {
     return NextResponse.json({ ok: false, error: "Invalid request." }, { status: 400 });
   }
@@ -52,9 +72,28 @@ export async function POST(request: Request) {
     goals_message: clean(body.goals_message),
   };
 
-  if (!payload.full_name || !payload.email || !EMAIL_PATTERN.test(payload.email)) {
+  if (
+    !payload.full_name ||
+    !VALID_NAME_PATTERN.test(payload.full_name) ||
+    payload.full_name.includes(",") ||
+    payload.full_name.includes("..")
+  ) {
     return NextResponse.json(
-      { ok: false, error: "Please provide your name and a valid email address." },
+      { ok: false, error: "Please provide a valid name without commas or extra periods." },
+      { status: 422 },
+    );
+  }
+
+  if (!payload.email || !EMAIL_PATTERN.test(payload.email)) {
+    return NextResponse.json(
+      { ok: false, error: "Please provide a valid email address." },
+      { status: 422 },
+    );
+  }
+
+  if (!isValidStorefrontUrl(payload.storefront_url)) {
+    return NextResponse.json(
+      { ok: false, error: "Please provide a valid storefront URL." },
       { status: 422 },
     );
   }

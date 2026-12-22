@@ -7,7 +7,7 @@ import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 
-type Field = "full_name" | "email";
+type Field = "full_name" | "email" | "storefront_url";
 type Errors = Partial<Record<Field, string>>;
 type Status = "idle" | "submitting" | "success";
 
@@ -39,16 +39,47 @@ const revenueOptions = [
   "$5,000,000+",
 ];
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EMAIL_PATTERN =
+  /^[a-zA-Z0-9_%+-]+(?:\.[a-zA-Z0-9_%+-]+)*@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*\.[a-zA-Z]{2,}$/;
+const VALID_NAME_PATTERN = /[\p{L}\p{N}]/u;
+const HOSTNAME_PATTERN = /^[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*\.[a-zA-Z]{2,}$/;
+
+function isValidStorefrontUrl(value: string): boolean {
+  if (!value) return true;
+  if (/[\s,]/.test(value) || value.includes("..")) return false;
+  try {
+    const candidate = /^https?:\/\//i.test(value) ? value : `https://${value}`;
+    const parsed = new URL(candidate);
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return false;
+    return HOSTNAME_PATTERN.test(parsed.hostname);
+  } catch {
+    return false;
+  }
+}
 
 function validate(data: FormData): Errors {
   const errors: Errors = {};
   const get = (key: Field) => String(data.get(key) ?? "").trim();
 
-  if (!get("full_name")) errors.full_name = "Please enter your full name.";
-  if (!get("email")) errors.email = "Please enter your email.";
-  else if (!EMAIL_PATTERN.test(get("email")))
-    errors.email = "Please enter a valid email address.";
+  const fullName = get("full_name");
+  if (!fullName) {
+    errors.full_name = "Please enter your full name.";
+  } else if (!VALID_NAME_PATTERN.test(fullName) || fullName.includes(",") || fullName.includes("..")) {
+    errors.full_name = "Please enter a valid name without commas or extra periods.";
+  }
+
+  const email = get("email");
+  if (!email) {
+    errors.email = "Please enter your email.";
+  } else if (!EMAIL_PATTERN.test(email)) {
+    errors.email = "Please enter a valid email address (no commas or misplaced periods).";
+  }
+
+  const storefrontUrl = get("storefront_url");
+  if (storefrontUrl && !isValidStorefrontUrl(storefrontUrl)) {
+    errors.storefront_url =
+      "Please enter a valid storefront URL (e.g. https://www.amazon.com/stores/yourstore).";
+  }
 
   return errors;
 }
@@ -281,14 +312,14 @@ export function ContactForm() {
                   Storefront URL
                 </label>
                 <input
-                  id="storefront_url"
-                  name="storefront_url"
+                  {...fieldProps("storefront_url")}
                   type="url"
                   inputMode="url"
                   autoComplete="url"
                   placeholder="https://www.amazon.com/stores/yourstore"
                   className={inputClass}
                 />
+                {renderError("storefront_url")}
               </div>
             </div>
 
