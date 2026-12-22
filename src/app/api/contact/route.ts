@@ -57,8 +57,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: "Invalid request." }, { status: 400 });
   }
 
-  // Honeypot: real visitors never fill the hidden "company_website" field.
-  if (clean(body.company_website)) {
+  // Honeypot: real visitors and browser autofill never populate this field.
+  if (clean(body.rc_hp_field)) {
     return NextResponse.json({ ok: true });
   }
 
@@ -101,7 +101,10 @@ export async function POST(request: Request) {
   try {
     const res = await fetch(CRM_WEBHOOK_URL, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
       body: JSON.stringify(payload),
       cache: "no-store",
       signal: AbortSignal.timeout(10_000),

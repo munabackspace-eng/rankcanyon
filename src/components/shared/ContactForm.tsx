@@ -115,7 +115,7 @@ export function ContactForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...Object.fromEntries(FIELD_KEYS.map((key) => [key, get(key)])),
-          company_website: get("company_website"),
+          rc_hp_field: get("rc_hp_field"),
         }),
       });
       const result = (await res.json().catch(() => null)) as {
@@ -323,18 +323,19 @@ export function ContactForm() {
               </div>
             </div>
 
-            {/* Honeypot: hidden from people, filled by bots, dropped by the server */}
+            {/* Honeypot: non-semantic name so browser autofill never fills it */}
             <div
               aria-hidden="true"
-              className="absolute -left-[9999px] h-px w-px overflow-hidden"
+              className="pointer-events-none absolute -left-[9999px] h-px w-px overflow-hidden opacity-0"
             >
-              <label htmlFor="company_website">Leave this field empty</label>
+              <label htmlFor="rc_hp_field">Leave empty</label>
               <input
-                id="company_website"
-                name="company_website"
+                id="rc_hp_field"
+                name="rc_hp_field"
                 type="text"
                 tabIndex={-1}
-                autoComplete="off"
+                autoComplete="one-time-code"
+                defaultValue=""
               />
             </div>
 
