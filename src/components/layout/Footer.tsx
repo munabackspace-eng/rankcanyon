@@ -1,3 +1,4 @@
+import { Mail } from "lucide-react";
 import Link from "next/link";
 import { Container } from "@/components/layout/Container";
 import { Logo } from "@/components/shared/Logo";
@@ -9,7 +10,7 @@ import {
   YouTubeIcon,
 } from "@/components/shared/SocialIcons";
 import { footerLegalLinks, footerNav } from "@/data/navigation";
-import { SITE, SOCIAL } from "@/lib/constants";
+import { CONTACT, SITE, SOCIAL } from "@/lib/constants";
 
 const socials = [
   { label: "X (Twitter)", href: SOCIAL.x, icon: XIcon },
@@ -35,6 +36,14 @@ export function Footer() {
                 profitably across Amazon, Walmart, eBay, Shopify, TikTok Shop, and Etsy —
                 from product launch to category leadership.
               </p>
+
+              <a
+                href={`mailto:${CONTACT.email}`}
+                className="mt-4 inline-flex items-center gap-2.5 text-base font-medium text-white transition-colors duration-200 hover:text-brand-400"
+              >
+                <Mail className="size-4 shrink-0 text-brand-400" aria-hidden="true" />
+                <span>{CONTACT.email}</span>
+              </a>
             </div>
 
             <ul

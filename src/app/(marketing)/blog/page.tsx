@@ -69,10 +69,10 @@ export default function BlogPage() {
             </Reveal>
           )}
 
-          <ul className="mt-10 grid items-stretch gap-6 sm:mt-12 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4">
+          <ul className="mt-10 grid items-stretch gap-6 sm:mt-12 md:grid-cols-2 lg:gap-8">
             {rest.map((post, i) => (
               <li key={post.slug} className="flex">
-                <Reveal delay={(i % 4) * 0.06} className="flex w-full">
+                <Reveal delay={(i % 2) * 0.06} className="flex w-full">
                   <PostCard post={post} headingLevel="h3" />
                 </Reveal>
               </li>

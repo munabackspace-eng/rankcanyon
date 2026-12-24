@@ -80,7 +80,6 @@ export function organizationJsonLd() {
     url: SITE.url,
     description: SITE.description,
     email: CONTACT.email,
-    telephone: CONTACT.phone,
     logo: `${SITE.url}/favicon.png`,
     address: {
       "@type": "PostalAddress",

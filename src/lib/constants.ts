@@ -22,8 +22,6 @@ export const SITE = {
 
 export const CONTACT = {
   email: "hello@rankcanyon.com",
-  phone: "+1 (555) 014-2290",
-  phoneHref: "tel:+15550142290",
   address: {
     street: "1200 Canyon Ridge Blvd, Suite 400",
     city: "Austin",

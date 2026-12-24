@@ -38,6 +38,11 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/services/amazon-account-management",
+        destination: "/services/marketplace-account-management",
+        statusCode: 301,
+      },
+      {
         source: "/services/amazon-marketplace-management",
         destination: "/services/marketplace-account-management",
         permanent: true,

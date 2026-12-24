@@ -1,4 +1,4 @@
-import { Check, Clock, Mail, MapPin, Phone } from "lucide-react";
+import { Check, Clock, Mail, MapPin } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { BreadcrumbSchema } from "@/components/shared/BreadcrumbSchema";
 import { BookingCalendar } from "@/components/shared/BookingCalendar";
@@ -46,7 +46,6 @@ export default function ContactPage() {
   const { address } = CONTACT;
   const details = [
     { icon: Mail, label: "Email", value: CONTACT.email, href: `mailto:${CONTACT.email}` },
-    { icon: Phone, label: "Phone", value: CONTACT.phone, href: CONTACT.phoneHref },
     {
       icon: MapPin,
       label: "Office",
